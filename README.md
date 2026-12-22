@@ -8,11 +8,12 @@
 ![Stable-Baselines3](https://img.shields.io/badge/Stable--Baselines3-SAC-6A5ACD)
 ![Status](https://img.shields.io/badge/status-work%20in%20progress-orange)
 
-![obstacle](media/obstacle.gif)
+![The real Panda carries the cube around a standing plank, next to its digital twin](media/obstacle_real.gif)
 
-*Left: the real bench seen by a webcam. Right: its digital twin in MuJoCo, updated live. A plank is placed on the
-table, the twin picks it up from the cameras, a path around it is chosen and played in the twin, and only then does
-the real Franka Panda replay the same motion. [Full video](media/obstacle.mp4) (the ~70 s spent planning are cut).*
+***The real Franka Panda carries a cube around a 54 cm plank it has just located with its cameras.** Left: the real
+robot. Right: its MuJoCo digital twin, following it live. The motion was planned and checked for collisions in the
+twin first; the cube ended 8 mm from the target.*
+[Full video, from moving the plank to the real run](media/obstacle.mp4) (the ~70 s spent planning are cut).
 
 A **digital twin** of a real Franka Panda and its lab bench, built in MuJoCo: the robot, the tables (including
 their 2° slope and a cable hole), the cameras, the cube and the target, all calibrated in the robot's own frame.
@@ -25,7 +26,8 @@ network decides which way to go around it, and the same check-then-execute loop 
 
 The project also compares two ways of learning, **imitation learning** from an expert and **reinforcement
 learning** from a reward. They were first trained on the plain pick-and-place in a generic simulated scene, then on
-the obstacle task directly in the calibrated twin. The IL policy is the one used on the real robot.
+the obstacle task directly in the calibrated twin. On the real robot, the IL policy proposes the route,
+and the full planner takes over when none of its first choices is safe.
 
 This is my final-year engineering project (PFE) at Polytech Montpellier, with the company EuroDAO:
 *Digital twin and AI for autonomous robotic manipulation with a Franka Panda*.
@@ -245,6 +247,13 @@ the twin, where it competed with MuJoCo, the video and the D435 for the same Pyt
 26–27/11/2026, speed factor 0.1. 7 runs went to the end (plank on its edge 3 times, standing 4 times): the cube
 ended **2.4 to 8.2 mm** from the target, measured by the webcam, and no run was stopped by a collision. The log of
 every run is in `jumeau/results/`.
+
+In the 3 runs with the plank on its edge, the robot played the first choice of the IL network (go over). In the 4 runs
+with the standing plank, none of the network's first choices was safe and the full planner took over.
+
+![Live update, check in the twin, real run](media/obstacle.gif)
+
+*The whole loop: the plank is moved and the twin follows, the plan is checked in the twin, then the real robot runs it.*
 
 Other attempts, and what they taught:
 
