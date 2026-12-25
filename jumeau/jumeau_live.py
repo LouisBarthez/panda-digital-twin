@@ -14,7 +14,8 @@ poignet avec --d435, recalée à chaque photo sur le tag 0 et la table) et plac�
 qu'elle est stable. Touche O : le bras monte en pose « perchée » (vue d'ensemble pour la D435, tag
 visible), après vérification du trajet dans le jumeau puis R. E fait choisir le trajet par la
 politique (--politique il : réseau de l'IL + vérification dans le jumeau, planificateur complet en
-secours ; --politique expert : planificateur complet), avec retour à la pose de départ, puis le
+secours ; --politique rl : politique RL sur carte des hauteurs, même vérification, même secours ;
+--politique expert : planificateur complet), avec retour à la pose de départ, puis le
 rejoue dans MuJoCo (tout contact avec la planche = refus). R vérifie en plus que la planche n'a pas
 bougé depuis E.
 
@@ -23,17 +24,18 @@ Touches, dans la fenêtre « Jumeau » (cliquer dessus d'abord) :
     O = aller en pose perchée d'observation (avec --planche --d435), puis R pour y aller vraiment
     V = démarrer / arrêter l'enregistrement vidéo (réel | jumeau côte à côte -> jumeau/videos/)
     C = changer la vue du jumeau dans la vidéo (vue webcam -> vue 3/4 -> D435)
+    M = changer de modèle, IL <-> RL (avec --planche) ; refaire E ensuite
     Q / Échap = quitter
 Dans le viewer MuJoCo : flèches gauche/droite = caméra libre -> webcam -> d435.
 
-Usage (PowerShell, venv activé, à la racine du dépôt) :
+Usage (PowerShell, venv activé, dans C:\\Users\\louis\\pfe_mujoco) :
     python jumeau/jumeau_live.py --robot 10.254.79.65          -> avec le robot
     python jumeau/jumeau_live.py                               -> simulation seule (R désactivé)
     python jumeau/jumeau_live.py --image perception/vue_webcam.png   -> test sans webcam
     python jumeau/jumeau_live.py --robot 10.254.79.65 --planche          -> avec la planche (IL)
     python jumeau/jumeau_live.py --robot 10.254.79.65 --planche --d435   -> planche mesurée aussi par la D435
 Options : --vitesse 0.1 (facteur de vitesse libfranka, 0.02 à 0.3)   --accel 2 (rejeu sim 2x plus vite)
-          --politique il|expert (avec --planche)
+          --politique il|rl|expert (avec --planche ; la touche M change en cours de route)
 """
 import collections
 import datetime
@@ -290,6 +292,8 @@ def main():
     accel = arg("--accel", 1.0, float)
     avec_planche = "--planche" in sys.argv
     politique = arg("--politique", "il")
+    if politique not in ("il", "rl", "expert"):
+        raise SystemExit("--politique : il, rl ou expert")
     if avec_planche:
         import detection_planche as dpl
         from concurrent.futures import ProcessPoolExecutor
@@ -327,6 +331,7 @@ def main():
          "plan": None, "gen": None, "bilan": None, "exec": None, "exec_res": None,
          "mesure_apres": None, "ecart_fk": None, "video": None, "vue_video": 0,
          "ombre": None, "ligne_robot": "", "planche": None, "planche_masque": None,
+         "politique": politique,
          "planche_txt": "Planche : recherche...", "tache": None, "d435_txt": ""}
     os.makedirs(os.path.join(HERE, "essais_img"), exist_ok=True)
     os.makedirs(os.path.join(HERE, "videos"), exist_ok=True)
@@ -474,8 +479,8 @@ def main():
 
     def lancer_planif_planche(q0, cube, lacet, cible):
         S["mode"] = "planif"
-        S["msg"] = (f"Planification ({politique}) avec la planche... (jusqu'à ~30 s pour un poteau)", JAUNE)
-        fut = pool.submit(planifier_planche, q0, cube, lacet, cible, S["planche"], politique)
+        S["msg"] = (f"Planification ({S['politique'].upper()}) avec la planche... (jusqu'à ~30 s pour un poteau)", JAUNE)
+        fut = pool.submit(planifier_planche, q0, cube, lacet, cible, S["planche"], S["politique"])
 
         def fini(f):
             try:
@@ -513,7 +518,7 @@ def main():
         et, info, q0, cube, lacet, cible = val
         S["plan"] = {"cube": cube.tolist(), "lacet": lacet, "cible": cible.tolist(),
                      "q_depart": q0.tolist(), "etapes": et, "msg_plan": msg, "planche": S["planche"],
-                     "politique": politique, "info": info}
+                     "politique": info["politique"], "info": info}
         with open(os.path.join(HERE, "dernier_plan_planche.json"), "w") as fj:
             json.dump(vers_json(et, q0, vitesse, {"cube": cube.tolist(), "lacet": lacet, "cible": cible.tolist(),
                                                   "planche": S["planche"], "message": msg}), fj, indent=1)
@@ -620,6 +625,7 @@ def main():
         essais.append({"date": stamp, "cube": p["cube"], "lacet": p["lacet"], "cible": p["cible"],
                        "plan": p["msg_plan"], "vitesse": vitesse, "planche": p.get("planche"),
                        "politique": p.get("politique"), "choix": (p.get("info") or {}).get("choix"),
+                       "secours": (p.get("info") or {}).get("secours"),
                        "sim": {k: S["bilan"].get(k) for k in ("message", "erreur_depose_mm")},
                        "robot_ok": r.get("ok"), "robot_code": r.get("code"), "duree_s": r.get("duree_s"),
                        "erreur_reelle_mm": erreur_mm, "log": r.get("log", []), "mesures": r.get("mesures", []),
@@ -797,11 +803,13 @@ def main():
             rec = (f"REC {S['video'].duree():4.0f} s  (V = arreter, C = vue du jumeau : {VUES_VIDEO[S['vue_video']]})"
                    if S["video"] else "V = enregistrer une video")
             aide = (("O = pose perchee   " if avec_planche and robot else "") + "E = simuler   R = executer   L = vue en direct   "
+                    + ("M = IL/RL   " if avec_planche else "")
                     + rec + "   Q = quitter", ROUGE if S["video"] else GRIS)
             lignes_pl = []
             if avec_planche:
                 ok_pl = vp is not None and vp[1]
                 lignes_pl.append((S["planche_txt"], VERT if ok_pl else JAUNE))
+                lignes_pl.append((f"Modele : {S['politique'].upper()}   (M = changer)", BLANC))
                 if suivi_d:
                     lignes_pl.append((S["d435_txt"], VERT if img_d435 is not None else JAUNE))
                 if vue is not None and img_d435 is not None:      # vignette D435 en haut à droite
@@ -831,6 +839,11 @@ def main():
                 lancer_simulation()
             elif k == ord("o") and S["mode"] in ("live", "sim_fini", "fini"):
                 lancer_observation()
+            elif k == ord("m") and avec_planche and S["mode"] in ("live", "sim_fini", "fini"):
+                # l'ancien plan est oublié : R est refusé tant qu'on n'a pas refait E avec le nouveau modèle
+                S["politique"] = "rl" if S["politique"] == "il" else "il"
+                S["mode"], S["plan"], S["bilan"] = "live", None, None
+                S["msg"] = (f"Modele : {S['politique'].upper()}. E = simuler avec ce modele.", BLANC)
             elif k == ord("r"):
                 lancer_execution()
             elif k == ord("l") and S["mode"] in ("sim_fini", "fini", "sim"):

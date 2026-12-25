@@ -11,7 +11,7 @@ Nouveautés par rapport à l'ancien expert :
   - les hauteurs suivent la table rouge inclinée (red_z) ;
   - départ de la pose RÉELLE du robot, retour à cette pose à la fin (bras hors du champ de la webcam).
 
-Test sans webcam ni robot (PowerShell, venv activé, à la racine du dépôt) :
+Test sans webcam ni robot (PowerShell, venv activé, dans C:\\Users\\louis\\pfe_mujoco) :
     python jumeau/planif_expert.py                         -> positions de perception/detection.json
     python jumeau/planif_expert.py --cube 0.55 -0.10 30 --cible 0.60 0.15
     python jumeau/planif_expert.py --test 20               -> 20 tirages aléatoires, taux de réussite
@@ -103,6 +103,11 @@ class Jumeau:
         d.qvel[self.cube_d:self.cube_d + 6] = 0
         d.mocap_pos[self.cible_mocap] = [cible_xy[0], cible_xy[1], red_z(*cible_xy)]
         mujoco.mj_forward(self.model, d)
+
+    def consigne_pince(self, largeur):
+        """Consigne de l'actionneur de la pince (0-255) pour une ouverture donnée en m (80 mm -> 255)."""
+        a = self.model.actuator("actuator8")
+        return float(np.clip(-(a.biasprm[0] + a.biasprm[1] * largeur / 2) / a.gainprm[0], 0.0, 255.0))
 
     def tcp_fk(self, q):
         """Position du centre des doigts pour les angles q (pour comparer au O_T_EE du vrai robot)."""
@@ -270,7 +275,7 @@ def rejouer(j, q_depart, cube_xy, lacet_deg, cible_xy, etapes):
             yield from avancer(0.2)
             q_cmd = q1
         elif e["type"] == "ouvrir":
-            d.ctrl[7] = 255.0
+            d.ctrl[7] = j.consigne_pince(e.get("largeur", LARGEUR_OUVERTE))
             yield from avancer(1.0)
         elif e["type"] == "saisir":
             d.ctrl[7] = 0.0

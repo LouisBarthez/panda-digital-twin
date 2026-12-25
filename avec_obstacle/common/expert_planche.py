@@ -87,11 +87,52 @@ class Planificateur:
         self.jacp = np.zeros((3, m.nv))
         self.jacr = np.zeros((3, m.nv))
         self.porte = None            # pose du cube dans le repère du tcp quand il est tenu
+        # poids de la rotation du poignet (q7) dans le coût des chemins. 0 = comportement d'origine
+        # (démos, IL, RL, résultats publiés) ; jumeau/planif_planche.py met 2 pour le vrai robot
+        self.poids_poignet = 0.0
+        # idem pour l'inclinaison de la pince quand le cube est tenu (sinon : trajets par-dessus la planche,
+        # cube penché à 60°). 0 = origine
+        self.poids_inclinaison = 0.0
+        # ouvertures de pince essayées autour du cube, dans l'ordre. Ouvrir en grand (80 mm) à côté de
+        # la planche fait toucher un doigt : la bonne orientation était refusée et la pince tournait de
+        # 90° pour rien. planif_planche.py ajoute 62 mm. Par défaut : 80 mm seulement (origine)
+        self.largeurs = (LARGEUR_OUVERTE,)
+        # décalages (m) de la pince le long de la face du cube, essayés dans l'ordre. 0 = prise au centre (origine).
+        # Le boîtier de la D435 dépasse d'un côté de la main : à 7 mm près il entrait dans la marge de la planche,
+        # et la pince tournait de 90° pour rien. planif_planche.py ajoute +/- 5 et 10 mm (face de 40 mm)
+        self.decalages = (0.0,)
+        # marge à la planche rendue pendant les seuls segments verticaux (prise, dépose) : 0 = 20 mm partout (origine)
+        self.marge_rendue = 0.0
         self.n_tests = 0
         self.d_ik = mujoco.MjData(m)
         self._poser_bras(HOME_Q, LARGEUR_OUVERTE)
         mujoco.mj_kinematics(m, self.data)
         self.R_bas = self.data.site_xmat[ix.tcp].reshape(3, 3).copy()
+
+    def cout(self, chemin):
+        """cout() + poids_poignet x rotation totale de q7 le long du chemin."""
+        c = cout(chemin)
+        if self.poids_poignet:
+            c += self.poids_poignet * float(sum(abs(b[6] - a[6]) for a, b in zip(chemin[:-1], chemin[1:])))
+        return c
+
+    def inclinaison(self, chemin, pas=0.1):
+        """Plus grande inclinaison de la pince par rapport à la verticale le long du chemin (rad)."""
+        m, d, pire = self.model, self.d_ik, 0.0
+        for a, b in zip(chemin[:-1], chemin[1:]):
+            n = max(1, int(np.ceil(np.abs(b - a).max() / pas)))
+            for k in range(n + 1):
+                d.qpos[self.ix.qadr] = a + (b - a) * k / n
+                mujoco.mj_kinematics(m, d)
+                pire = max(pire, float(np.arccos(np.clip(-d.site_xmat[self.ix.tcp][8], -1.0, 1.0))))
+        return pire
+
+    def cout_chemin(self, chemin):
+        """self.cout, plus une pénalité si la pince penche alors qu'elle tient le cube."""
+        c = self.cout(chemin)
+        if self.poids_inclinaison and self.porte is not None:
+            c += self.poids_inclinaison * max(0.0, self.inclinaison(chemin) - np.radians(10))
+        return c
 
     # ---------------------------------------------------------------- scène
     def poser_scene(self, det):
@@ -145,7 +186,7 @@ class Planificateur:
             moi_b = b1 if autre == g2 else b2
             moi_cube = (g1 if autre == g2 else g2) == ix.cube_g
             if autre == ix.pl_g:
-                if c.dist < 0:                             # planche gonflée de MARGE_PLANCHE
+                if c.dist < (-self.marge_rendue if phase == "prise" else 0):      # planche gonflée de MARGE_PLANCHE
                     return False
             elif autre in ix.table_g:
                 lim = MARGE_TABLE if phase == "libre" else (-0.0005 if not moi_cube else -0.002)
@@ -351,7 +392,7 @@ class Planificateur:
                 candidats.append(self.raccourcir(ch, largeur, phase))
         if not candidats:
             return None
-        candidats.sort(key=cout)
+        candidats.sort(key=self.cout_chemin)
         return self.raccourcir(candidats[0], largeur, phase, n_essais=40)
 
     # ---------------------------------------------------------------- plan complet
@@ -393,7 +434,7 @@ class Planificateur:
         def cote_prise(R, porte):
             """Au-dessus du cube -> prise -> montée, sans collision (plusieurs postures du coude)."""
             meilleur_c, raison_c = None, "IK impossible au-dessus du cube"
-            for g, ref in self.graines(q0):
+            for g, ref in self.graines(q0, n=n_graines):
                 q1, ok = self.ik(p_au_dessus, R, g, q_ref=ref)
                 if not ok:
                     continue
@@ -401,7 +442,8 @@ class Planificateur:
                 if desc is None:
                     continue
                 self.porte = None
-                if not all(self.libre(q, LARGEUR_OUVERTE, "prise") for q in desc):
+                l_pr = next((l for l in self.largeurs if all(self.libre(q, l, "prise") for q in desc)), None)
+                if l_pr is None:
                     raison_c = "descente vers le cube en collision"
                     continue
                 if not self.libre(desc[-1], LARGEUR_CUBE, "prise"):
@@ -413,16 +455,16 @@ class Planificateur:
                 if not ok_m:
                     raison_c = "montée avec le cube en collision"
                     continue
-                c_ = cout([q0, q1])
+                c_ = self.cout([q0, q1])
                 if meilleur_c is None or c_ < meilleur_c[0]:
-                    meilleur_c = (c_, desc)
+                    meilleur_c = (c_, (desc, l_pr))
                 if ref is None:
                     break                                # la posture naturelle marche : on la garde
             return (meilleur_c[1] if meilleur_c else None), raison_c
 
         def cote_depose(R, porte, q_haut):
             meilleur_c, raison_c = None, "IK impossible au-dessus de la cible"
-            for g, ref in self.graines(q_haut):
+            for g, ref in self.graines(q_haut, n=n_graines):
                 q4, ok = self.ik(p_dessus_cible, R, g, q_ref=ref)
                 if not ok:
                     continue
@@ -436,40 +478,52 @@ class Planificateur:
                     raison_c = "dépose en collision"
                     continue
                 self.cube_pose = cube_sur_cible
-                ok_r = all(self.libre(q, LARGEUR_OUVERTE, "prise") for q in dep[::-1][1:])
+                l_la = next((l for l in self.largeurs
+                             if all(self.libre(q, l, "prise") for q in dep[::-1][1:])), None)
                 self.cube_pose = cube_depart
-                if not ok_r:
+                if l_la is None:
                     raison_c = "remontée en collision"
                     continue
-                c_ = cout([q_haut, q4])
+                c_ = self.cout([q_haut, q4])
                 if meilleur_c is None or c_ < meilleur_c[0]:
-                    meilleur_c = (c_, dep)
+                    meilleur_c = (c_, (dep, l_la))
                 if ref is None:
                     break
             return (meilleur_c[1] if meilleur_c else None), raison_c
 
         # 1. points clés sans collision pour chaque orientation de pince (lacet du cube à 90° près)
         candidats, raison = [], "aucune orientation de pince possible"
+        centres, n_graines = (p_au_dessus, p_prise, p_dessus_cible, p_depose), 10
         for a in [a0 + 90 * k for k in (-2, -1, 0, 1, 2)]:
             R = self.R_pince(np.radians(a))
-            porte = (R.T @ (self.cube_pose[:3] - p_prise), R.T @ Rc)
-            descente, r1 = cote_prise(R, porte)
-            if descente is None:
-                raison = r1
-                continue
-            depose, r2 = cote_depose(R, porte, descente[0])
-            if depose is None:
+            for dx in self.decalages:                       # prise au centre d'abord, puis un peu décalée
+                dec, n_graines = dx * R[:, 0], (2 if dx else 10)
+                p_au_dessus, p_prise, p_dessus_cible, p_depose = (p + dec for p in centres)
+                porte = (R.T @ (self.cube_pose[:3] - p_prise), R.T @ Rc)
+                depose = None
+                descente, r1 = cote_prise(R, porte)
+                if descente is None:
+                    raison = r1
+                    continue
+                descente, l_pr = descente
+                depose, r2 = cote_depose(R, porte, descente[0])
+                if depose is not None:
+                    break
                 raison = r2
+            if descente is None or depose is None:
                 continue
-            borne = cout([q0, descente[0]]) + 2 * cout(descente) + cout([descente[0], depose[0]]) + 2 * cout(depose)
-            candidats.append((borne, a, R, porte, descente, depose))
+            depose, l_la = depose
+            borne = self.cout([q0, descente[0]]) + 2 * self.cout(descente) + self.cout([descente[0], depose[0]]) + 2 * self.cout(depose)
+            if self.poids_poignet:                      # le retour défait la rotation : il compte aussi
+                borne += self.cout([depose[0], q0])
+            candidats.append((borne, a, R, porte, descente, depose, l_pr, l_la))
         if not candidats:
             return None, raison
         candidats.sort(key=lambda x: x[0])
 
         # 2. segments libres (approche, transport) pour les candidats, du plus prometteur au moins bon
         meilleur = None
-        for borne, a, R, porte, descente, depose in candidats:
+        for borne, a, R, porte, descente, depose, l_pr, l_la in candidats:
             if meilleur is not None and borne >= meilleur[0]:
                 break                                   # impossible de faire mieux
             q1, q4 = descente[0], depose[0]
@@ -480,21 +534,25 @@ class Planificateur:
             if ch_transport is None:
                 raison = "pas de chemin pour le transport"
                 continue
-            ch_approche = self.chemin_libre(q0, q1, LARGEUR_OUVERTE, R=R, z_bas=p_au_dessus[2] + 0.05)
+            ch_approche = self.chemin_libre(q0, q1, l_pr, R=R, z_bas=p_au_dessus[2] + 0.05)
             if ch_approche is None:
                 raison = "pas de chemin vers le cube"
                 continue
             remontee = depose[::-1]
-            plan = prefixe + [{"type": "ouvrir"},
-                    {"type": "chemin", "nom": "approche", "q": ch_approche, "largeur": LARGEUR_OUVERTE},
-                    {"type": "chemin", "nom": "descente", "q": descente, "largeur": LARGEUR_OUVERTE},
+            plan = prefixe + [{"type": "ouvrir", "largeur": l_pr},
+                    {"type": "chemin", "nom": "approche", "q": ch_approche, "largeur": l_pr},
+                    {"type": "chemin", "nom": "descente", "q": descente, "largeur": l_pr},
                     {"type": "saisir"},
                     {"type": "chemin", "nom": "montee", "q": descente[::-1], "largeur": LARGEUR_CUBE},
                     {"type": "chemin", "nom": "transport", "q": ch_transport, "largeur": LARGEUR_CUBE},
                     {"type": "chemin", "nom": "depose", "q": depose, "largeur": LARGEUR_CUBE},
-                    {"type": "ouvrir"},
-                    {"type": "chemin", "nom": "remontee", "q": remontee, "largeur": LARGEUR_OUVERTE}]
-            total = sum(cout(e["q"]) for e in plan if e["type"] == "chemin")
+                    {"type": "ouvrir", "largeur": l_la},
+                    {"type": "chemin", "nom": "remontee", "q": remontee, "largeur": l_la}]
+            total = sum(self.cout(e["q"]) for e in plan if e["type"] == "chemin")
+            if self.poids_poignet:
+                total += self.cout([depose[0], q0])
+            if self.poids_inclinaison:
+                total += self.poids_inclinaison * max(0.0, self.inclinaison(ch_transport) - np.radians(10))
             if meilleur is None or total < meilleur[0]:
                 meilleur = (total, a, plan, len(ch_transport) - 2, len(ch_approche) - 2)
         if meilleur is None:
@@ -633,7 +691,7 @@ def vers_etapes(plan):
         elif e["type"] == "saisir":
             etapes.append({"type": "saisir", "largeur": LARGEUR_CUBE, "force": 20.0})
         else:
-            etapes.append({"type": "ouvrir", "largeur": LARGEUR_OUVERTE})
+            etapes.append({"type": "ouvrir", "largeur": e.get("largeur", LARGEUR_OUVERTE)})
     return etapes
 
 

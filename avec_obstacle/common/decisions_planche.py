@@ -143,6 +143,15 @@ class Generateur:
         return [a0 + 90 * k for k in (-2, -1, 0, 1, 2)]
 
     def poses_cles(self, det, q0, k):
+        """Poses clés de l'orientation k (voir _poses_cles). Si la prise au centre est refusée, on essaie de
+        décaler la pince de quelques mm le long de la face du cube (pl.decalages, réglé par le jumeau)."""
+        for dx in self.pl.decalages:
+            pc = self._poses_cles(det, q0, k, dx)
+            if pc is not None:
+                return pc
+        return None
+
+    def _poses_cles(self, det, q0, k, dx=0.0):
         """Pour l'orientation k : (R, porte, descente, depose) accessibles sans collision, ou None.
         Même logique que l'expert (plusieurs postures du coude si la naturelle touche)."""
         pl = self.pl
@@ -151,13 +160,17 @@ class Generateur:
         pl.rng = np.random.default_rng(abs(hash(tuple(cle.tolist()))) % 2 ** 32)
         P, zd = self._poses(det, q0)
         R = pl.R_pince(np.radians(self.angles_pince(det)[k]))
+        if dx:                                             # même décalage à la prise et à la dépose
+            for nom in ("dessus_cube", "prise", "dessus_cible", "depose"):
+                P[nom] = P[nom] + dx * R[:, 0]
+        n_graines = 2 if dx else 10
         Rc = np.zeros(9)
         mujoco.mju_quat2Mat(Rc, pl.cube_pose[3:])
         porte = (R.T @ (pl.cube_pose[:3] - P["prise"]), R.T @ Rc.reshape(3, 3))
         cube_depart = pl.cube_pose.copy()
-        cube_sur_cible = np.r_[det["cible"][:2], zd - Z_LACHER, cube_depart[3:]]
+        cube_sur_cible = np.r_[det["cible"][:2], zd - Z_LACHER, cube_depart[3:]]   # (le cube, lui, reste centré sur la cible)
         descente = None
-        for g, ref in pl.graines(q0, n=10):
+        for g, ref in pl.graines(q0, n=n_graines):
             q1, ok = pl.ik(P["dessus_cube"], R, g, q_ref=ref)
             if not ok:
                 continue
@@ -165,18 +178,19 @@ class Generateur:
             if d is None:
                 continue
             pl.porte = None
-            if not (all(pl.libre(q, LARGEUR_OUVERTE, "prise") for q in d) and pl.libre(d[-1], LARGEUR_CUBE, "prise")):
+            l_pr = next((l for l in pl.largeurs if all(pl.libre(q, l, "prise") for q in d)), None)
+            if l_pr is None or not pl.libre(d[-1], LARGEUR_CUBE, "prise"):
                 continue
             pl.porte = porte
             ok_m = all(pl.libre(q, LARGEUR_CUBE, "prise") for q in d[::-1][1:])
             pl.porte = None
             if ok_m:
-                descente = d
+                descente, l_prise = d, l_pr
                 break
         if descente is None:
             return None
         depose = None
-        for g, ref in pl.graines(descente[0], n=10):
+        for g, ref in pl.graines(descente[0], n=n_graines):
             q4, ok = pl.ik(P["dessus_cible"], R, g, q_ref=ref)
             if not ok:
                 continue
@@ -187,14 +201,16 @@ class Generateur:
             ok_d = all(pl.libre(q, LARGEUR_CUBE, "prise") for q in d[:-1])
             pl.porte = None
             pl.cube_pose = cube_sur_cible
-            ok_r = ok_d and all(pl.libre(q, LARGEUR_OUVERTE, "prise") for q in d[::-1][1:])
+            l_la = next((l for l in pl.largeurs if all(pl.libre(q, l, "prise") for q in d[::-1][1:])),
+                        None) if ok_d else None
             pl.cube_pose = cube_depart
-            if ok_r:
+            if l_la is not None:
                 depose = d
                 break
         if depose is None:
             return None
-        return {"R": R, "porte": porte, "descente": descente, "depose": depose, "P": P}
+        return {"R": R, "porte": porte, "descente": descente, "depose": depose, "P": P,
+                "l_prise": l_prise, "l_lacher": l_la, "decalage": dx}
 
     # ---------------------------------------------------------------- toutes les options
     def evaluer_options(self, det, q0):
@@ -258,7 +274,7 @@ class Generateur:
         if pc is None:
             return None, f"orientation {k} : prise ou dépose inaccessible"
         P, R, d, dp = pc["P"], pc["R"], pc["descente"], pc["depose"]
-        app = self.chemin_route(q0, d[0], P["depart"], P["dessus_cube"], LARGEUR_OUVERTE, R, ROUTES[r_app],
+        app = self.chemin_route(q0, d[0], P["depart"], P["dessus_cube"], pc["l_prise"], R, ROUTES[r_app],
                                 P["dessus_cube"][2] + 0.05, verifier=verifier)
         pl.porte = pc["porte"]
         tr = self.chemin_route(d[0], dp[0], P["dessus_cube"], P["dessus_cible"], LARGEUR_CUBE, R, ROUTES[r_tr],
@@ -266,15 +282,15 @@ class Generateur:
         pl.porte = None
         if app is None or tr is None:
             return None, ("trajectoire en collision dans le jumeau" if verifier else "point de passage sans IK")
-        plan = [{"type": "ouvrir"},
-                {"type": "chemin", "nom": "approche", "q": app, "largeur": LARGEUR_OUVERTE},
-                {"type": "chemin", "nom": "descente", "q": d, "largeur": LARGEUR_OUVERTE},
+        plan = [{"type": "ouvrir", "largeur": pc["l_prise"]},
+                {"type": "chemin", "nom": "approche", "q": app, "largeur": pc["l_prise"]},
+                {"type": "chemin", "nom": "descente", "q": d, "largeur": pc["l_prise"]},
                 {"type": "saisir"},
                 {"type": "chemin", "nom": "montee", "q": d[::-1], "largeur": LARGEUR_CUBE},
                 {"type": "chemin", "nom": "transport", "q": tr, "largeur": LARGEUR_CUBE},
                 {"type": "chemin", "nom": "depose", "q": dp, "largeur": LARGEUR_CUBE},
-                {"type": "ouvrir"},
-                {"type": "chemin", "nom": "remontee", "q": dp[::-1], "largeur": LARGEUR_OUVERTE}]
+                {"type": "ouvrir", "largeur": pc["l_lacher"]},
+                {"type": "chemin", "nom": "remontee", "q": dp[::-1], "largeur": pc["l_lacher"]}]
         return plan, f"k={k}, approche {ROUTES[r_app]}, transport {ROUTES[r_tr]}"
 
 
