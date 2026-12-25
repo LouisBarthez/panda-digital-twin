@@ -1,6 +1,6 @@
 """Utilisation de la politique RL : carte de la scène -> points de passage articulaires vérifiés.
 
-    pol = PolitiqueCarte()
+    pol = PolitiqueCarte()                                  # rl_carte_v2.pt (25/12) ; "rl_carte.pt" = v1
     tr = pol.trajet(boites, q_depart, q_but, angle_pince)   # points articulaires, ou None
 
 La politique propose, le jumeau vérifie : 1 essai glouton, puis des essais tirés au hasard selon ses
@@ -20,7 +20,7 @@ FIN = 0.01
 
 
 class PolitiqueCarte:
-    def __init__(self, modele="rl_carte.pt", n=1, env=None):
+    def __init__(self, modele="rl_carte_v2.pt", n=1, env=None):
         self.env = env or EnvCarte(n, 12345)
         self.R_bas = self.env.reels[21:30].reshape(3, 3)
         self.net = Reseau()
