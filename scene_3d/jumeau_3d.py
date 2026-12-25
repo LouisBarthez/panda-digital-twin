@@ -52,9 +52,12 @@ for p in (HERE, PERCEPTION, os.path.join(RACINE, "common"), os.path.join(RACINE,
     sys.path.insert(0, p)
 import objets_d435 as od  # noqa: E402
 import objets_scan as osc  # noqa: E402
+from recalage_objet import recaler_objet  # noqa: E402
 from twin_scene import build_twin_spec, red_z  # noqa: E402
 
 DIST_SCAN = 0.03          # m : un scan est réutilisé si l'objet n'a pas bougé de plus de 3 cm
+MIN_Z = 0.33              # m : sommet à moins de 33 cm de la D435 = hors de portée, hauteur mesurée trop petite
+H_INCONNUE = 0.65         # m : hauteur prise pour les collisions dans ce cas (infranchissable par le dessus)
 DOSSIER_SCANS = os.path.join(HERE, "scans")
 
 
@@ -88,11 +91,30 @@ def charger_scans(mode):
 
 
 def scan_pour(objet, scans):
+    """Scan utilisable pour cet objet, ou None. Après recaler_objets(), un scan qui ne colle pas est refusé."""
+    if objet.get("pose_scan") and not objet["pose_scan"]["ok"]:
+        return None
     c = np.array(objet["centre_xyz"][:2])
     for s in scans:
         if np.linalg.norm(s["centre_xy"] - c) < DIST_SCAN and abs(s["dims_cm"][2] / 100 - objet["dims_m"][2]) < 0.03:
             return s
     return None
+
+
+def recaler_objets(objets, scans, vue, T_bc):
+    """Cale chaque objet scanné sur la photo (translation + rotation à plat), résultat dans objet["pose_scan"].
+    Sans ça, le centre vu de dessus place l'objet à environ 1 cm de sa vraie position."""
+    for o in objets:
+        s = scan_pour(o, scans or [])
+        if s is None:
+            continue
+        r = recaler_objet(o, s, vue["prof_m"], vue["K"], T_bc)
+        if r is None:
+            continue
+        o["pose_scan"] = r
+        print(f"  objet {o['id']} calé sur la photo : erreur {r['erreur_avant_mm']} -> {r['erreur_mm']} mm, "
+              f"tourné de {np.degrees(r['angle']):.0f}° depuis le scan"
+              + ("" if r["ok"] else "  -> ne colle pas : scan ignoré, à rescanner"))
 
 
 # =============================================================================== scène MuJoCo
@@ -125,7 +147,13 @@ def construire_scene(objets, scans, T_bc, K, img_wh):
         s = scan_pour(o, scans) if scans is not None else None
         if s is not None:
             d = np.r_[np.array([cx, cy]) - s["centre_xy"], 0.0]          # translation depuis le scan
-            base = s["base"] + d
+            p_ = o.get("pose_scan")
+            angle = 0.0
+            if p_:                                                       # calé sur la photo (recalage_objet.py)
+                d, angle = np.array([p_["dx"], p_["dy"], 0.0]), p_["angle"]
+            piv = np.r_[s["centre_xy"], s["base"][2]]
+            ca, sa = np.cos(angle), np.sin(angle)
+            base = np.array([[ca, -sa, 0], [sa, ca, 0], [0, 0, 1.0]]) @ (s["base"] - piv) + piv + d
             base[2] = float(red_z(base[0], base[1]))
             noms = {}
             for k, (mn_, (V, F)) in enumerate(s["meshes"].items()):
@@ -135,7 +163,7 @@ def construire_scene(objets, scans, T_bc, K, img_wh):
                     kw["userface"] = F.ravel().tolist()
                     kw["inertia"] = mujoco.mjtMeshInertia.mjMESH_INERTIA_CONVEX
                 spec.add_mesh(**kw)
-            b = spec.worldbody.add_body(name=nom, pos=base.tolist())
+            b = spec.worldbody.add_body(name=nom, pos=base.tolist(), quat=[np.cos(angle / 2), 0, 0, np.sin(angle / 2)])
             visuel_fait = False
             for gk, g in enumerate(s["geoms"]):
                 coll = g.get("contype", "1") != "0"
@@ -147,7 +175,8 @@ def construire_scene(objets, scans, T_bc, K, img_wh):
                            rgba=rgba if gnom == nom else [1, 0.5, 0, 0.4])
             infos.append({"id": o["id"], "source": f"scan {s['dossier']}",
                           "forme": "maillage détaillé" if s["detaille"] else "enveloppe convexe",
-                          "decalage_depuis_scan_mm": round(float(np.linalg.norm(d)) * 1000, 1)})
+                          "decalage_depuis_scan_mm": round(float(np.linalg.norm(d)) * 1000, 1),
+                          "rotation_depuis_scan_deg": round(float(np.degrees(angle)), 1)})
             continue
         z0 = float(red_z(cx, cy))
         a = np.radians(o["lacet_deg"])
@@ -156,7 +185,12 @@ def construire_scene(objets, scans, T_bc, K, img_wh):
             b.add_geom(name=nom, type=mujoco.mjtGeom.mjGEOM_CYLINDER, size=[(L + l) / 4, hh / 2, 0], rgba=rgba)
         else:
             b.add_geom(name=nom, type=mujoco.mjtGeom.mjGEOM_BOX, size=[L / 2, l / 2, hh / 2], rgba=rgba)
-        infos.append({"id": o["id"], "source": "vue de dessus", "forme": o["forme"]})
+        # sommet trop près de la caméra : la D435 ne le mesure pas (planche debout vue à 48 cm au lieu de 54)
+        trop_haut = T_bc[2, 3] - (z0 + hh) < MIN_Z
+        if trop_haut:                                    # volume de sécurité au-dessus, invisible (groupe 3)
+            b.add_geom(name=f"{nom}_haut", type=mujoco.mjtGeom.mjGEOM_BOX, size=[L / 2, l / 2, (H_INCONNUE - hh) / 2],
+                       pos=[0, 0, H_INCONNUE / 2], group=3, rgba=[1, 0, 0, 0.3])
+        infos.append({"id": o["id"], "source": "vue de dessus", "forme": o["forme"], "sommet_hors_portee": bool(trop_haut)})
     return spec, infos
 
 
@@ -274,6 +308,7 @@ def main():
         vue, T_bc, objets, carte_info = osc.vue_dessus(ctx)
         info_rc = {"ok": True}
         scans = None if args.sans_scan else charger_scans(mode)
+        recaler_objets(objets, scans, vue, T_bc)
         if args.scanner_nouveaux and not args.sans_scan:
             nouveaux = objets_a_scanner(objets, scans)
             print(f"\n{len(nouveaux)} objet(s) sans scan : {[o['id'] for o in nouveaux]}")
@@ -285,6 +320,9 @@ def main():
                         continue
                 osc.scanner(ctx, o, objets, vue, T_bc, carte_info, args)
             scans = charger_scans(mode)
+            for o in objets:
+                o.pop("pose_scan", None)
+            recaler_objets(objets, scans, vue, T_bc)
     elif args.hors_ligne:
         z = np.load(args.hors_ligne)
         vue = {k: z[k] for k in z.files}
@@ -294,6 +332,7 @@ def main():
         print(f"recalage tag + table : {info_rc}")
         objets, carte_info, _ = od.detecter_objets(vue["prof_m"], vue["couleur"], vue["K"], T_bc)
         scans = None if args.sans_scan else charger_scans(mode)
+        recaler_objets(objets, scans, vue, T_bc)
     else:
         raise SystemExit("[ERREUR] --ip, --hors-ligne ou --sim")
 

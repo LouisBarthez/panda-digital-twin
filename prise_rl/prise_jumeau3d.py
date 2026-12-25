@@ -35,7 +35,7 @@ from twin_scene import red_z  # noqa: E402
 class BrasJumeau3D(BrasObjet):
     """Panda complet dans la scène perçue ; l'objet n° `num` est mobile."""
 
-    def __init__(self, objets, scans, T_bc, K, wh, num, frottement=.6, masse=.3, dec=(0., 0.)):
+    def __init__(self, objets, scans, T_bc, K, wh, num, frottement=.6, masse=.3):
         s, self.infos = j3.construire_scene(objets, scans, T_bc, K, wh)
         for n in CORPS_ROBOT:
             s.body(n).gravcomp = 1.0
@@ -53,42 +53,7 @@ class BrasJumeau3D(BrasObjet):
             g.mass = masse / len(solides) if g.contype else 0.0
             g.friction, g.condim = [frottement, .005, .0001], 4
         self.n_corps = np.array([0., 0., 1.])
-        b.pos = [b.pos[0] + dec[0], b.pos[1] + dec[1], b.pos[2]]
         self._preparer(s, np.r_[b.pos, b.quat])
-
-    def recaler_sur_photo(self, z, T_bc, centre, n=400, portee=.02):
-        """Décalage (dx, dy) qui colle le mieux l'objet virtuel à la profondeur mesurée.
-
-        Le jumeau place le scan d'après le centre vu de dessus, biaisé de 1 cm environ (on ne voit qu'une face).
-        On lance les rayons de la caméra sur l'objet virtuel et on compare les distances à la photo."""
-        m, d = self.m, self.d
-        d.qpos[self.qo:self.qo + 7] = self.pose0
-        mujoco.mj_forward(m, d)
-        P, _, _ = nuage_base(z["prof_m"], z["K"], T_bc)
-        P = P[(np.abs(P[:, :2] - centre) < .10).all(1)]
-        P = P[P[:, 2] - red_z(P[:, 0], P[:, 1]) > .02]
-        P = P[np.random.default_rng(0).choice(len(P), min(n, len(P)), False)]
-        G = [g for g in range(m.ngeom) if m.geom_bodyid[g] == self.o and m.geom_contype[g]
-             and m.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH]
-        if not G:
-            return np.zeros(2), None, None
-        cam = T_bc[:3, 3]
-        L = np.linalg.norm(P - cam, axis=1)
-        dirs = (P - cam) / L[:, None]
-
-        def ecart(dx, dy):
-            o, e = cam - [dx, dy, 0], 0.0
-            for u, li in zip(dirs, L):
-                t = [x for x in (mujoco.mj_rayMesh(m, d, g, o, u) for g in G) if x >= 0]
-                e += min(abs(min(t) - li), .03) if t else .03
-            return 1000 * e / len(L)
-        e0, best = ecart(0, 0), (np.inf, 0., 0.)
-        for pas, larg in ((.005, portee), (.002, .004)):
-            c = best[1:]
-            for x in np.arange(-larg, larg + 1e-6, pas):
-                for y in np.arange(-larg, larg + 1e-6, pas):
-                    best = min(best, (ecart(c[0] + x, c[1] + y), c[0] + x, c[1] + y))
-        return np.array(best[1:]), e0, best[0]
 
 
 class SceneVue:
@@ -149,13 +114,10 @@ def main():
         print(f"objet {o['id']} : {o['forme']}, dims {[round(100 * x, 1) for x in o['dims_m']]} cm, centre {o['centre_xyz'][:2]}")
     objet = next(o for o in objets if o["id"] == a.objet)
     scans = None if a.sans_scan else j3.charger_scans("reel")
+    j3.recaler_objets(objets, scans, z, T_bc)            # position et rotation du scan calées sur la photo
     wh = z["prof_m"].shape[::-1]
     bras = BrasJumeau3D(objets, scans, T_bc, z["K"], wh, a.objet)
     print("jumeau :", next(i for i in bras.infos if i["id"] == a.objet), "| recalage", rec.get("ok"))
-    dec, e0, e1 = bras.recaler_sur_photo(z, T_bc, np.array(objet["centre_xyz"][:2]))
-    if e0 is not None:
-        print(f"objet recalé sur la photo de {1000 * np.linalg.norm(dec):.0f} mm (écart moyen {e0:.1f} -> {e1:.1f} mm)")
-        bras = BrasJumeau3D(objets, scans, T_bc, z["K"], wh, a.objet, dec=dec)
     t = time.time()
     P = propositions(PolitiquePrise(a.modele), SceneVue(z, T_bc, objet), bras, a.depose, a.candidats)
     if not P:
@@ -165,7 +127,7 @@ def main():
         """n essais dans le jumeau, frottement et masse tirés au hasard."""
         rng, R = np.random.default_rng(graine), []
         for _ in range(n):
-            b = BrasJumeau3D(objets, scans, T_bc, z["K"], wh, a.objet, rng.uniform(.4, .9), rng.uniform(.1, .7), dec)
+            b = BrasJumeau3D(objets, scans, T_bc, z["K"], wh, a.objet, rng.uniform(.4, .9), rng.uniform(.1, .7))
             r = b.executer(pl)
             R.append((r[0], getattr(b, "largeur", np.nan), r[1]))
         return R

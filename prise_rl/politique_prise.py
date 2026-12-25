@@ -65,9 +65,12 @@ def candidats(carte, pas=2):
 
 class PolitiquePrise:
     def __init__(self, modele="prise_rl.pt", net=None):
-        self.net = net or ReseauPrise.depuis(torch.load(os.path.join(HERE, modele), map_location="cpu"))
+        # "a.pt+b.pt" : moyenne des notes de plusieurs réseaux
+        self.nets = [net] if net else [ReseauPrise.depuis(torch.load(os.path.join(HERE, f), map_location="cpu")) for f in modele.split("+")]
+        self.net = self.nets[0]
         self.ns = self.net.tete[2].out_features
-        self.net.eval()
+        for r in self.nets:
+            r.eval()
 
     def valeurs(self, carte, pas=2, rng=None, n_max=30):
         """(cases, Q) avec Q (n_cases, NA, sorties) dans [0, 1]. rng : seulement n_max cases au hasard (apprentissage)."""
@@ -82,7 +85,8 @@ class PolitiquePrise:
         with torch.no_grad():
             for k in range(0, len(C), 2048):
                 x, h = imagettes(carte, C[k:k + 2048], A[k:k + 2048])
-                out.append(torch.sigmoid(self.net(torch.from_numpy(x), torch.from_numpy(h.astype(np.float32)))).numpy())
+                x, h = torch.from_numpy(x), torch.from_numpy(h.astype(np.float32))
+                out.append(sum(torch.sigmoid(r(x, h)) for r in self.nets).numpy() / len(self.nets))
         return ij, np.concatenate(out).reshape(len(ij), NA, self.ns)
 
     def classer(self, carte, n=1, pas=2):

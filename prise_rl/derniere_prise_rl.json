@@ -42,7 +42,7 @@
   },
   {
    "type": "saisir",
-   "largeur": 0.0418,
+   "largeur": 0.042,
    "force": 20.0
   },
   {
@@ -86,7 +86,7 @@
   },
   {
    "type": "ouvrir",
-   "largeur": 0.0618
+   "largeur": 0.062
   },
   {
    "type": "q",

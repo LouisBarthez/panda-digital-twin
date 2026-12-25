@@ -140,8 +140,8 @@
     <geom name="floor" size="0 0 0.05" pos="0 0 -0.75" type="plane" rgba="0.45 0.45 0.45 1"/>
     <geom name="table_blanche" size="0.225 0.23 0.015" pos="-0.025 0.01 -0.015" type="box" rgba="0.92 0.9 0.85 1"/>
     <camera name="webcam" quat="0.0721436 0.0313963 0.305537 0.948924" pos="0.4963 0.5717 0.8036" fovy="35.97"/>
-    <camera name="d435_reel" quat="0.69877 0.00305438 -0.0021344 -0.715337" pos="0.483522 -0.00659877 0.797125" fovy="43.2362"/>
-    <light name="top" pos="0 0 2" mode="trackcom"/>
+    <camera name="d435_reel" quat="0.700779 -0.00325736 0.00279004 -0.713365" pos="0.475481 -0.0113383 0.792501" fovy="43.2362"/>
+    <light pos="0 0 2"/>
     <light pos="0 0 1.5" type="directional"/>
     <body name="link0" childclass="panda">
       <inertial pos="-0.041018 -0.00014 0.049974" quat="0.00630474 0.751245 0.00741775 0.659952" mass="0.629769" diaginertia="0.00430465 0.00387984 0.00313051"/>
@@ -325,7 +325,7 @@
     <body name="target" pos="0.5 0 -0.6" mocap="true">
       <geom name="target_mark" size="0.03 0.00075" pos="0 0 0.00075" type="cylinder" contype="0" conaffinity="0" rgba="0.05 0.65 0.4 1"/>
     </body>
-    <body name="objet1" pos="0.5307 -0.0264 -0.00161915">
+    <body name="objet1" pos="0.523714 -0.0160601 -0.00142546" quat="0.999848 0 0 0.0174524">
       <geom name="objet1" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.749412 1 1 1" mesh="objet1_m0"/>
       <geom name="objet1_c1" quat="1 0 0 0" type="mesh" group="3" rgba="1 0.5 0 0.4" mesh="objet1_m1"/>
       <geom name="objet1_c2" quat="1 0 0 0" type="mesh" group="3" rgba="1 0.5 0 0.4" mesh="objet1_m2"/>

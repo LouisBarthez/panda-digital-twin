@@ -23,7 +23,7 @@ JEUX = {"simples": {}, "mug": {"famille": "mug"}, "spray_etoile": None, "reels":
 def bloc(a):
     jeu, graines, modeles = a
     torch.set_num_threads(1)
-    pol, R = {m: PolitiquePrise(f"prise_rl_{m}.pt") for m in modeles}, []
+    pol, R = {m: PolitiquePrise("+".join(f"prise_rl_{x}.pt" for x in m.split("+"))) for m in modeles}, []
     for g in graines:
         rng = np.random.default_rng(5 * 10 ** 8 + g)
         kw = JEUX[jeu] if JEUX[jeu] is not None else {"famille": ("spray", "etoile")[g // 2 % 2]}
@@ -52,13 +52,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=300)
     ap.add_argument("--jeux", nargs="+", default=["simples", "mug", "spray_etoile", "reels"])
-    ap.add_argument("--modeles", nargs="+", default=["v2", "v3"], help="v3 -> prise_rl_v3.pt")
+    ap.add_argument("--modeles", nargs="+", default=["v2", "v3"], help="v3 -> prise_rl_v3.pt ; v4+v5 -> moyenne des deux")
     ap.add_argument("--sortie", default="resultats_v3.json")
+    ap.add_argument("--debut", type=int, default=0, help="premier tirage (0 à 599 déjà utilisés pour choisir la v4)")
     a = ap.parse_args()
     B, f = {}, os.path.join(HERE, a.sortie)
     with mp.get_context("spawn").Pool(2) as pool:
         for jeu in a.jeux:
-            R = sum(pool.map(bloc, [(jeu, list(range(k, a.n, 2)), a.modeles) for k in range(2)]), [])
+            R = sum(pool.map(bloc, [(jeu, list(range(a.debut + k, a.debut + a.n, 2)), a.modeles) for k in range(2)]), [])
             B[jeu] = R
             print(f"{jeu} ({len(R)} objets) : reposé dans la même position / au moins tenu")
             for nom in ("centre", "geometrique", *a.modeles):

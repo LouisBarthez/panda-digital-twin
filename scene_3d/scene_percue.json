@@ -1,27 +1,35 @@
 {
- "date": "2026-11-27 18:27:54",
+ "date": "2026-12-25 19:47:05",
  "mode": "reel",
  "recalage": {
-  "ok": true
+  "ok": true,
+  "tag_vu": true,
+  "points_table": 3000,
+  "correction_mm": 2.5,
+  "correction_deg": 0.35,
+  "decalage_table_mm": 1.8,
+  "tag_px_moy": 0.7,
+  "plan_mm_med": 1.57
  },
  "objets": [
   {
    "id": 1,
    "source": "scan 2026-11-27_18-01-12",
    "forme": "maillage détaillé",
-   "decalage_depuis_scan_mm": 11.9,
+   "decalage_depuis_scan_mm": 0.4,
+   "rotation_depuis_scan_deg": 2.0,
    "centre_xyz": [
-    0.5265,
-    -0.0374,
-    0.1425
+    0.5249,
+    -0.0372,
+    0.141
    ],
    "dims_m": [
-    0.0835,
-    0.0471,
-    0.2879
+    0.0851,
+    0.046,
+    0.2847
    ],
-   "lacet_deg": 126.0,
-   "iou": 0.744
+   "lacet_deg": 125.0,
+   "iou": 0.851
   }
  ]
 }
