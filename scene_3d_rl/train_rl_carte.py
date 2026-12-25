@@ -4,6 +4,8 @@
 
 Récompense : progrès vers le but, moins la longueur articulaire, +5 si le but est atteint,
 -3 si le bras ou le cube touche un objet (à 2 cm près) ou la table. --sans-carte : ablation.
+    python scene_3d_rl/train_rl_carte.py --pas 4e6 --depart rl_carte.pt --hauts 0.6 --graine 2 --sortie rl_carte_v2.pt
+        v2 : repart de la v1, avec plus d'objets hauts (> 30 cm) sur la table, le cas où la v1 échouait le plus
 """
 import argparse
 import csv
@@ -53,12 +55,29 @@ def main():
     ap.add_argument("--sans-carte", action="store_true")
     ap.add_argument("--sortie", default="rl_carte.pt")
     ap.add_argument("--graine", type=int, default=1)
+    ap.add_argument("--depart", help="poids de départ")
+    ap.add_argument("--hauts", type=float, default=0.0, help="part des scènes sans objet > 30 cm retirées au sort")
+    ap.add_argument("--lr", type=float, default=5e-4)
     a = ap.parse_args()
     torch.manual_seed(a.graine)
     torch.set_flush_denormal(True)
     N, T, GAMMA, LAM = 256, 32, 0.98, 0.95
     env, net = EnvCarte(N, a.graine), Reseau()
-    opt = torch.optim.Adam(net.parameters(), lr=5e-4, eps=1e-5)
+    if a.depart:
+        net.load_state_dict(torch.load(os.path.join(HERE, a.depart)))
+    opt = torch.optim.Adam(net.parameters(), lr=a.lr, eps=1e-5)
+    hasard = np.random.default_rng(a.graine)
+
+    def plus_de_hauts(ids):
+        """Retire au sort une part des nouvelles scènes qui n'ont aucun objet haut."""
+        for i in map(int, ids):
+            if hasard.random() < a.hauts and env.etat(i)["ob"][:, 5].max() < 0.30:
+                for _ in range(20):
+                    env.L.ec_reset(i, 0)
+                    if env.etat(i)["ob"][:, 5].max() >= 0.30:
+                        break
+    if a.hauts:
+        plus_de_hauts(range(N))
     n_maj = int(a.pas // (N * T))
     log = csv.writer(open(os.path.join(HERE, a.sortie.replace(".pt", "_log.csv")), "w", newline=""))
     log.writerow(["pas", "reussite", "collision", "temps_ecoule", "longueur_rad", "minutes"])
@@ -67,7 +86,7 @@ def main():
     t0, codes, lons = time.time(), [], []
     for maj in range(n_maj):
         f = 1 - maj / n_maj
-        opt.param_groups[0]["lr"] = 5e-4 * max(f, 0.05)
+        opt.param_groups[0]["lr"] = a.lr * max(f, 0.05)
         C, V, A, LP, VAL, R, F = [], [], [], [], [], [], []
         for _ in range(T):
             with torch.no_grad():
@@ -80,6 +99,9 @@ def main():
             i = env.fin > 0
             codes += env.code[i].tolist()
             lons += env.lon[env.code == 1].tolist()
+            if a.hauts and i.any():
+                plus_de_hauts(np.flatnonzero(i))
+                env.obs()
             c, v = torch.from_numpy(env.c.copy()), torch.from_numpy(env.v.copy())
         with torch.no_grad():
             suiv = net(c * masque, v)[1]

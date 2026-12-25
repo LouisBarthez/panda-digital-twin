@@ -9,6 +9,9 @@
     python prise_rl/train_prise.py --essais 100000 --coeurs 2 --deforme --grand --depart prise_rl_v3.pt --historique prise_rl_v3_memoire.pt.fini
                                    --maj 80 --eps0 0.2 --graine 4 --sortie prise_rl_v4
         v4 : 75 % de vrais objets, étirés / aplatis / en miroir au hasard, contre le surapprentissage
+    python prise_rl/train_prise.py --essais 120000 --coeurs 2 --deforme --grand --depart prise_rl_v4.pt --maj 160 --eps0 0.2 --graine 5 --sortie prise_rl_v5
+        v5 : 120 000 essais de plus depuis la v4 ; sans l'ancienne mémoire, les mises à jour montent progressivement
+        (sinon le réseau apprend par coeur les premiers essais et perd en réussite)
 Sorties : <sortie>.pt, <sortie>_log.csv
 """
 import argparse
@@ -124,7 +127,7 @@ def main():
                 g["lr"] = 1e-3 * (1 - 0.9 * frac)
             net.train()
             pertes = []
-            for _ in range(a.maj if n > 2000 else 30):
+            for _ in range(max(20, int(a.maj * min(1, n / 30000))) if V is None and a.depart else a.maj if n > 2000 else 30):
                 # moitié récent, moitié tout l'historique ; réussites et échecs équilibrés
                 k = np.r_[rng.integers(max(0, n - 20000), n, 128), rng.integers(0, n, 128)]
                 xk, hk, ak, rk = X[k], H[k], A[k], Rr[k]
