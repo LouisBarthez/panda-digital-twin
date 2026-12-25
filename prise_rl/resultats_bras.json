@@ -1,0 +1,1302 @@
+[
+{
+"famille": "cylindre",
+"premier": [
+1.0,
+"reposé debout (1 mm)",
+71.35684136238395
+],
+"moins_tourne": [
+1.0,
+"reposé debout (1 mm)",
+36.64372458316918
+]
+},
+{
+"famille": "cylindre",
+"premier": [
+1.0,
+"reposé debout (5 mm)",
+29.88683092799378
+],
+"moins_tourne": [
+1.0,
+"reposé debout (5 mm)",
+0.035617856777465005
+]
+},
+{
+"famille": "boite",
+"premier": [
+1.0,
+"reposé debout (1 mm)",
+141.10553768057184
+],
+"moins_tourne": [
+1.0,
+"reposé debout (3 mm)",
+36.5175299313076
+]
+},
+{
+"famille": "T",
+"premier": [
+1.0,
+"reposé debout (7 mm)",
+11.797620533315786
+],
+"moins_tourne": [
+1.0,
+"reposé debout (4 mm)",
+2.472794610966594
+]
+},
+{
+"famille": "boite",
+"premier": [
+1.0,
+"reposé debout (10 mm)",
+135.82829079369114
+],
+"moins_tourne": [
+1.0,
+"reposé debout (2 mm)",
+26.857319714708378
+]
+},
+{
+"famille": "bouteille",
+"premier": [
+1.0,
+"reposé debout (6 mm)",
+74.47422338721721
+],
+"moins_tourne": [
+1.0,
+"reposé debout (3 mm)",
+1.238139173158761
+]
+},
+{
+"famille": "T",
+"premier": [
+1.0,
+"reposé debout (4 mm)",
+130.21466158940373
+],
+"moins_tourne": [
+1.0,
+"reposé debout (9 mm)",
+32.537216764093884
+]
+},
+{
+"famille": "bouteille",
+"premier": [
+1.0,
+"reposé debout (6 mm)",
+100.7436268601356
+],
+"moins_tourne": [
+1.0,
+"reposé debout (12 mm)",
+3.42741316729188
+]
+},
+{
+"famille": "pile",
+"premier": [
+1.0,
+"reposé debout (6 mm)",
+51.434563425151076
+],
+"moins_tourne": [
+1.0,
+"reposé debout (9 mm)",
+21.025308737354077
+]
+},
+{
+"famille": "L",
+"premier": [
+1.0,
+"reposé debout (8 mm)",
+88.95931604859997
+],
+"moins_tourne": [
+0.4,
+"tenu, mal reposé (penché 0°, 29 mm)",
+4.7347311440325415
+]
+},
+{
+"famille": "bouteille",
+"premier": [
+1.0,
+"reposé debout (5 mm)",
+59.35038939020864
+],
+"moins_tourne": [
+1.0,
+"reposé debout (8 mm)",
+0.9442062191895684
+]
+},
+{
+"famille": "pile",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+105.42604030835388
+],
+"moins_tourne": [
+1.0,
+"reposé debout (2 mm)",
+31.15620240533661
+]
+},
+{
+"famille": "boite",
+"premier": [
+1.0,
+"reposé debout (10 mm)",
+90.01240512367508
+],
+"moins_tourne": [
+0.4,
+"tenu, mal reposé (penché 0°, 79 mm)",
+66.45145836557002
+]
+},
+{
+"famille": "pile",
+"premier": [
+1.0,
+"reposé debout (10 mm)",
+41.94964494450765
+],
+"moins_tourne": [
+1.0,
+"reposé debout (7 mm)",
+2.4050461879729323
+]
+},
+{
+"famille": "L",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+3.661708487491974
+],
+"moins_tourne": [
+1.0,
+"reposé debout (2 mm)",
+2.937637717242309
+]
+},
+{
+"famille": "boite",
+"premier": [
+1.0,
+"reposé debout (1 mm)",
+50.40729310271365
+],
+"moins_tourne": [
+1.0,
+"reposé debout (8 mm)",
+19.44142592651639
+]
+},
+{
+"famille": "boite",
+"premier": [
+1.0,
+"reposé debout (4 mm)",
+28.74363285998549
+],
+"moins_tourne": [
+1.0,
+"reposé debout (4 mm)",
+13.602416993310074
+]
+},
+{
+"famille": "bouteille",
+"premier": [
+1.0,
+"reposé debout (5 mm)",
+84.5344390704787
+],
+"moins_tourne": [
+1.0,
+"reposé debout (9 mm)",
+6.468277345754491
+]
+},
+{
+"famille": "cylindre",
+"premier": [
+0.0,
+"pas tenu",
+70.61600693651685
+],
+"moins_tourne": [
+0.0,
+"pas tenu",
+6.480128197056934
+]
+},
+{
+"famille": "L",
+"premier": [
+1.0,
+"reposé debout (6 mm)",
+4.591472686334491
+],
+"moins_tourne": [
+1.0,
+"reposé debout (10 mm)",
+3.349925105679162
+]
+},
+{
+"famille": "boite",
+"premier": [
+1.0,
+"reposé debout (1 mm)",
+34.277997843139765
+],
+"moins_tourne": [
+1.0,
+"reposé debout (2 mm)",
+33.73259709062893
+]
+},
+{
+"famille": "cylindre",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+13.37928281062786
+],
+"moins_tourne": [
+1.0,
+"reposé debout (4 mm)",
+1.7882420299652062
+]
+},
+{
+"famille": "T",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+79.48966047672222
+],
+"moins_tourne": [
+1.0,
+"reposé debout (8 mm)",
+54.62094903677231
+]
+},
+{
+"famille": "bouteille",
+"premier": [
+1.0,
+"reposé debout (3 mm)",
+3.6583066063372502
+],
+"moins_tourne": [
+1.0,
+"reposé debout (3 mm)",
+3.6583066063372502
+]
+},
+{
+"famille": "T",
+"premier": [
+1.0,
+"reposé debout (6 mm)",
+82.60286855684208
+],
+"moins_tourne": [
+1.0,
+"reposé debout (10 mm)",
+65.31056520765036
+]
+},
+{
+"famille": "L",
+"premier": [
+1.0,
+"reposé debout (6 mm)",
+64.69262821309819
+],
+"moins_tourne": [
+1.0,
+"reposé debout (2 mm)",
+36.16244376587613
+]
+},
+{
+"famille": "T",
+"premier": [
+1.0,
+"reposé debout (3 mm)",
+61.64988672103507
+],
+"moins_tourne": [
+1.0,
+"reposé debout (3 mm)",
+46.56532804704757
+]
+},
+{
+"famille": "pile",
+"premier": [
+1.0,
+"reposé debout (5 mm)",
+32.885382635435995
+],
+"moins_tourne": [
+1.0,
+"reposé debout (1 mm)",
+17.25945579515824
+]
+},
+{
+"famille": "pile",
+"premier": [
+1.0,
+"reposé debout (5 mm)",
+105.3814022521815
+],
+"moins_tourne": [
+1.0,
+"reposé debout (10 mm)",
+1.8078511774321377
+]
+},
+{
+"famille": "cylindre",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+114.79311589718344
+],
+"moins_tourne": [
+1.0,
+"reposé debout (5 mm)",
+8.493985429150475
+]
+},
+{
+"famille": "boite",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+87.62217535890089
+],
+"moins_tourne": [
+1.0,
+"reposé debout (3 mm)",
+71.82421120051366
+]
+},
+{
+"famille": "T",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+93.39361654252073
+],
+"moins_tourne": [
+1.0,
+"reposé debout (12 mm)",
+62.973730684693265
+]
+},
+{
+"famille": "T",
+"premier": [
+1.0,
+"reposé debout (9 mm)",
+50.1862591367171
+],
+"moins_tourne": [
+1.0,
+"reposé debout (16 mm)",
+33.82678209721793
+]
+},
+{
+"famille": "cylindre",
+"premier": [
+0.0,
+"pas tenu",
+19.498854821243345
+],
+"moins_tourne": [
+0.0,
+"pas tenu",
+0.8909441160882808
+]
+},
+{
+"famille": "T",
+"premier": [
+1.0,
+"reposé debout (9 mm)",
+59.7403260539266
+],
+"moins_tourne": [
+0.4,
+"tenu, mal reposé (penché 0°, 20 mm)",
+44.7382888999974
+]
+},
+{
+"famille": "boite",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+27.94826940563456
+],
+"moins_tourne": [
+1.0,
+"reposé debout (5 mm)",
+27.08842005312782
+]
+},
+{
+"famille": "boite",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+5.225373158746171
+],
+"moins_tourne": [
+1.0,
+"reposé debout (6 mm)",
+4.548151806373663
+]
+},
+{
+"famille": "L",
+"premier": [
+1.0,
+"reposé debout (3 mm)",
+119.76969405601535
+],
+"moins_tourne": [
+1.0,
+"reposé debout (2 mm)",
+51.91798058225676
+]
+},
+{
+"famille": "boite",
+"premier": [
+1.0,
+"reposé debout (1 mm)",
+49.23313149972235
+],
+"moins_tourne": [
+1.0,
+"reposé debout (2 mm)",
+33.516858618184266
+]
+},
+{
+"famille": "T",
+"premier": [
+1.0,
+"reposé debout (3 mm)",
+143.55745770311833
+],
+"moins_tourne": [
+1.0,
+"reposé debout (2 mm)",
+20.024754238205805
+]
+},
+{
+"famille": "boite",
+"premier": [
+1.0,
+"reposé debout (3 mm)",
+73.96201573432946
+],
+"moins_tourne": [
+1.0,
+"reposé debout (3 mm)",
+73.96201573432946
+]
+},
+{
+"famille": "cylindre",
+"premier": [
+0.0,
+"lâché en route",
+58.938731060068584
+],
+"moins_tourne": [
+0.0,
+"lâché en route",
+58.938731060068584
+]
+},
+{
+"famille": "pile",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+47.24858835234563
+],
+"moins_tourne": [
+1.0,
+"reposé debout (5 mm)",
+2.5768002789317364
+]
+},
+{
+"famille": "pile",
+"premier": [
+1.0,
+"reposé debout (3 mm)",
+20.630947890676968
+],
+"moins_tourne": [
+1.0,
+"reposé debout (2 mm)",
+5.805295021007937
+]
+},
+{
+"famille": "pile",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+69.26263353942313
+],
+"moins_tourne": [
+1.0,
+"reposé debout (11 mm)",
+6.445888949460455
+]
+},
+{
+"famille": "L",
+"premier": [
+1.0,
+"reposé debout (1 mm)",
+12.273985191217893
+],
+"moins_tourne": [
+0.4,
+"tenu, mal reposé (penché 13°, 30 mm)",
+10.352223858503848
+]
+},
+{
+"famille": "T",
+"premier": [
+1.0,
+"reposé debout (1 mm)",
+19.81111320392953
+],
+"moins_tourne": [
+1.0,
+"reposé debout (3 mm)",
+3.557881487828993
+]
+},
+{
+"famille": "L",
+"premier": [
+1.0,
+"reposé debout (17 mm)",
+72.08986661044528
+],
+"moins_tourne": [
+1.0,
+"reposé debout (4 mm)",
+25.196091622253018
+]
+},
+{
+"famille": "L",
+"premier": [
+1.0,
+"reposé debout (1 mm)",
+149.34491898687776
+],
+"moins_tourne": [
+1.0,
+"reposé debout (2 mm)",
+13.882065190943875
+]
+},
+{
+"famille": "pile",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+6.664865056234935
+],
+"moins_tourne": [
+1.0,
+"reposé debout (2 mm)",
+5.939895089230637
+]
+},
+{
+"famille": "pile",
+"premier": [
+1.0,
+"reposé debout (4 mm)",
+29.571376048229304
+],
+"moins_tourne": [
+0.4,
+"tenu, mal reposé (penché 0°, 23 mm)",
+2.0913890287759282
+]
+},
+{
+"famille": "pile",
+"premier": [
+1.0,
+"reposé debout (3 mm)",
+15.262558064330658
+],
+"moins_tourne": [
+1.0,
+"reposé debout (6 mm)",
+14.21772108445452
+]
+},
+{
+"famille": "pile",
+"premier": [
+1.0,
+"reposé debout (3 mm)",
+73.9079976805023
+],
+"moins_tourne": [
+1.0,
+"reposé debout (5 mm)",
+71.60095135701792
+]
+},
+{
+"famille": "boite",
+"premier": [
+1.0,
+"reposé debout (5 mm)",
+58.60267622087101
+],
+"moins_tourne": [
+1.0,
+"reposé debout (4 mm)",
+43.89149526818239
+]
+},
+{
+"famille": "boite",
+"premier": [
+1.0,
+"reposé debout (16 mm)",
+41.319460843089516
+],
+"moins_tourne": [
+0.0,
+"pas tenu",
+5.474126382600342
+]
+},
+{
+"famille": "cylindre",
+"premier": [
+1.0,
+"reposé debout (9 mm)",
+173.6078256685405
+],
+"moins_tourne": [
+1.0,
+"reposé debout (1 mm)",
+22.57631485503389
+]
+},
+{
+"famille": "boite",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+15.094716080201648
+],
+"moins_tourne": [
+1.0,
+"reposé debout (2 mm)",
+13.834588838061716
+]
+},
+{
+"famille": "bouteille",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+90.71176464955722
+],
+"moins_tourne": [
+1.0,
+"reposé debout (5 mm)",
+29.317659865862808
+]
+},
+{
+"famille": "cylindre",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+70.37065069755904
+],
+"moins_tourne": [
+1.0,
+"reposé debout (8 mm)",
+6.697013163253634
+]
+},
+{
+"famille": "L",
+"premier": [
+1.0,
+"reposé debout (8 mm)",
+85.70902096423386
+],
+"moins_tourne": [
+1.0,
+"reposé debout (2 mm)",
+11.265828528987683
+]
+},
+{
+"famille": "pile",
+"premier": [
+1.0,
+"reposé debout (1 mm)",
+47.637071631442076
+],
+"moins_tourne": [
+1.0,
+"reposé debout (3 mm)",
+31.778221099493866
+]
+},
+{
+"famille": "T",
+"premier": [
+1.0,
+"reposé debout (4 mm)",
+44.058850786703296
+],
+"moins_tourne": [
+1.0,
+"reposé debout (5 mm)",
+28.1773639871464
+]
+},
+{
+"famille": "L",
+"premier": [
+1.0,
+"reposé debout (1 mm)",
+3.648620591516185
+],
+"moins_tourne": [
+1.0,
+"reposé debout (0 mm)",
+3.63847831063703
+]
+},
+{
+"famille": "bouteille",
+"premier": [
+0.4,
+"tenu, mal reposé (penché 0°, 22 mm)",
+110.88749911856128
+],
+"moins_tourne": [
+1.0,
+"reposé debout (4 mm)",
+5.832943945213202
+]
+},
+{
+"famille": "cylindre",
+"premier": [
+1.0,
+"reposé debout (1 mm)",
+78.53430811757931
+],
+"moins_tourne": [
+1.0,
+"reposé debout (3 mm)",
+1.6238779262887921
+]
+},
+{
+"famille": "L",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+49.43884061730403
+],
+"moins_tourne": [
+1.0,
+"reposé debout (3 mm)",
+12.219596004026624
+]
+},
+{
+"famille": "L",
+"premier": [
+1.0,
+"reposé debout (3 mm)",
+87.6836292576685
+],
+"moins_tourne": [
+1.0,
+"reposé debout (4 mm)",
+0.36779427640552037
+]
+},
+{
+"famille": "bouteille",
+"premier": [
+1.0,
+"reposé debout (12 mm)",
+50.26245110969807
+],
+"moins_tourne": [
+1.0,
+"reposé debout (15 mm)",
+5.903777694323293
+]
+},
+{
+"famille": "pile",
+"premier": [
+1.0,
+"reposé debout (3 mm)",
+63.23525372918914
+],
+"moins_tourne": [
+1.0,
+"reposé debout (3 mm)",
+41.96997043488674
+]
+},
+{
+"famille": "boite",
+"premier": [
+1.0,
+"reposé debout (1 mm)",
+61.65353471124761
+],
+"moins_tourne": [
+1.0,
+"reposé debout (1 mm)",
+32.42045324936725
+]
+},
+{
+"famille": "cylindre",
+"premier": [
+1.0,
+"reposé debout (5 mm)",
+99.37898422805345
+],
+"moins_tourne": [
+1.0,
+"reposé debout (5 mm)",
+2.238504984711855
+]
+},
+{
+"famille": "boite",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+110.22898292755782
+],
+"moins_tourne": [
+1.0,
+"reposé debout (2 mm)",
+38.128986971213166
+]
+},
+{
+"famille": "pile",
+"premier": [
+1.0,
+"reposé debout (4 mm)",
+1.5483597094769999
+],
+"moins_tourne": [
+1.0,
+"reposé debout (4 mm)",
+0.09509313300926298
+]
+},
+{
+"famille": "L",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+82.97728936706028
+],
+"moins_tourne": [
+1.0,
+"reposé debout (2 mm)",
+1.5296376618256788
+]
+},
+{
+"famille": "boite",
+"premier": [
+1.0,
+"reposé debout (7 mm)",
+40.1063903958449
+],
+"moins_tourne": [
+1.0,
+"reposé debout (5 mm)",
+21.301595349848515
+]
+},
+{
+"famille": "L",
+"premier": [
+1.0,
+"reposé debout (3 mm)",
+19.513499426230574
+],
+"moins_tourne": [
+1.0,
+"reposé debout (11 mm)",
+4.1598700095719146
+]
+},
+{
+"famille": "L",
+"premier": [
+0.4,
+"tenu, mal reposé (penché 0°, 23 mm)",
+31.56352030927262
+],
+"moins_tourne": [
+0.4,
+"tenu, mal reposé (penché 0°, 23 mm)",
+30.930722270215934
+]
+},
+{
+"famille": "L",
+"premier": [
+1.0,
+"reposé debout (1 mm)",
+115.35012308831739
+],
+"moins_tourne": [
+1.0,
+"reposé debout (3 mm)",
+10.981954712948768
+]
+},
+{
+"famille": "pile",
+"premier": [
+1.0,
+"reposé debout (5 mm)",
+116.03580549855545
+],
+"moins_tourne": [
+1.0,
+"reposé debout (3 mm)",
+10.224656697808113
+]
+},
+{
+"famille": "T",
+"premier": [
+1.0,
+"reposé debout (4 mm)",
+38.993900977952876
+],
+"moins_tourne": [
+1.0,
+"reposé debout (4 mm)",
+36.956659992445665
+]
+},
+{
+"famille": "pile",
+"premier": [
+1.0,
+"reposé debout (4 mm)",
+149.7509967835714
+],
+"moins_tourne": [
+0.4,
+"tenu, mal reposé (penché 0°, 27 mm)",
+0.48909168229827826
+]
+},
+{
+"famille": "T",
+"premier": [
+1.0,
+"reposé debout (6 mm)",
+46.03787511451903
+],
+"moins_tourne": [
+1.0,
+"reposé debout (11 mm)",
+16.45280843966534
+]
+},
+{
+"famille": "L",
+"premier": [
+1.0,
+"reposé debout (9 mm)",
+76.02105361245935
+],
+"moins_tourne": [
+1.0,
+"reposé debout (1 mm)",
+8.159792579674042
+]
+},
+{
+"famille": "boite",
+"premier": [
+1.0,
+"reposé debout (1 mm)",
+22.956521506910477
+],
+"moins_tourne": [
+1.0,
+"reposé debout (2 mm)",
+7.06386407644575
+]
+},
+{
+"famille": "L",
+"premier": [
+1.0,
+"reposé debout (3 mm)",
+183.07795791289752
+],
+"moins_tourne": [
+1.0,
+"reposé debout (4 mm)",
+5.24622690042485
+]
+},
+{
+"famille": "pile",
+"premier": [
+1.0,
+"reposé debout (4 mm)",
+101.8081761858738
+],
+"moins_tourne": [
+1.0,
+"reposé debout (4 mm)",
+8.850061917451312
+]
+},
+{
+"famille": "bouteille",
+"premier": [
+0.4,
+"tenu, mal reposé (penché 0°, 29 mm)",
+100.29682564091463
+],
+"moins_tourne": [
+0.4,
+"tenu, mal reposé (penché 19°, 36 mm)",
+4.100467806651739
+]
+},
+{
+"famille": "T",
+"premier": [
+0.4,
+"tenu, mal reposé (penché 0°, 59 mm)",
+88.05302203415683
+],
+"moins_tourne": [
+0.4,
+"tenu, mal reposé (penché 0°, 41 mm)",
+73.55171546562734
+]
+},
+{
+"famille": "T",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+100.65950476120067
+],
+"moins_tourne": [
+1.0,
+"reposé debout (11 mm)",
+67.26277397171162
+]
+},
+{
+"famille": "T",
+"premier": [
+1.0,
+"reposé debout (1 mm)",
+11.827681986820803
+],
+"moins_tourne": [
+1.0,
+"reposé debout (3 mm)",
+2.7413982243356996
+]
+},
+{
+"famille": "T",
+"premier": [
+1.0,
+"reposé debout (6 mm)",
+16.850987746099026
+],
+"moins_tourne": [
+1.0,
+"reposé debout (4 mm)",
+0.6597434408096237
+]
+},
+{
+"famille": "T",
+"premier": [
+1.0,
+"reposé debout (5 mm)",
+91.39448507429407
+],
+"moins_tourne": [
+1.0,
+"reposé debout (14 mm)",
+60.81431668209374
+]
+},
+{
+"famille": "pile",
+"premier": [
+1.0,
+"reposé debout (3 mm)",
+99.12887751303764
+],
+"moins_tourne": [
+1.0,
+"reposé debout (4 mm)",
+66.35141960272504
+]
+},
+{
+"famille": "bouteille",
+"premier": [
+1.0,
+"reposé debout (4 mm)",
+15.523322135893023
+],
+"moins_tourne": [
+1.0,
+"reposé debout (4 mm)",
+0.8115531481609963
+]
+},
+{
+"famille": "T",
+"premier": [
+1.0,
+"reposé debout (3 mm)",
+54.00554874067381
+],
+"moins_tourne": [
+1.0,
+"reposé debout (3 mm)",
+52.01854455692711
+]
+},
+{
+"famille": "boite",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+90.5748893245906
+],
+"moins_tourne": [
+1.0,
+"reposé debout (7 mm)",
+56.8603199303367
+]
+},
+{
+"famille": "T",
+"premier": [
+1.0,
+"reposé debout (3 mm)",
+86.80950537040746
+],
+"moins_tourne": [
+1.0,
+"reposé debout (2 mm)",
+19.008684711985456
+]
+},
+{
+"famille": "bouteille",
+"premier": [
+1.0,
+"reposé debout (13 mm)",
+36.51915800505506
+],
+"moins_tourne": [
+1.0,
+"reposé debout (3 mm)",
+5.862494611727003
+]
+},
+{
+"famille": "pile",
+"premier": [
+1.0,
+"reposé debout (4 mm)",
+35.58524978738171
+],
+"moins_tourne": [
+1.0,
+"reposé debout (4 mm)",
+35.58524978738171
+]
+},
+{
+"famille": "bouteille",
+"premier": [
+1.0,
+"reposé debout (1 mm)",
+148.75783215098033
+],
+"moins_tourne": [
+1.0,
+"reposé debout (7 mm)",
+0.154609150550719
+]
+}
+]

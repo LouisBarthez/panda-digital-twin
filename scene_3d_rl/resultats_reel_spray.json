@@ -1,0 +1,26 @@
+[
+ {
+  "capture": "2026-11-27_18-01-12/vue_00.npz",
+  "n": 60,
+  "accord_1cm_pct": 98.94736842105263,
+  "cases_differentes": 6,
+  "vu_reel_pct": 85.01983880996704,
+  "vu_sim_pct": 87.79761791229248,
+  "carte réelle": {
+   "reussis": 51,
+   "premier_essai": 47,
+   "ms_median": 510.93339920043945,
+   "dist_nuage_min_mm": 14.596769007823223,
+   "touche_nuage": 0,
+   "moins_de_1cm": 0
+  },
+  "carte simulée": {
+   "reussis": 52,
+   "premier_essai": 49,
+   "ms_median": 18.277287483215332,
+   "dist_nuage_min_mm": 14.596769007823223,
+   "touche_nuage": 0,
+   "moins_de_1cm": 0
+  }
+ }
+]

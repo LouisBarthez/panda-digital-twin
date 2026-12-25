@@ -1,0 +1,6302 @@
+[
+{
+"graine": 0,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9892783164978027
+},
+{
+"graine": 2,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9999269247055054
+},
+{
+"graine": 4,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 8 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9997535347938538
+},
+{
+"graine": 6,
+"famille": "T",
+"hasard": [
+1.0,
+"reposé à 18 mm"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (51 mm, penché de 0°)"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9993374943733215
+},
+{
+"graine": 8,
+"famille": "T",
+"hasard": [
+1.0,
+"reposé à 3 mm"
+],
+"centre": [
+1.0,
+"reposé à 12 mm"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (37 mm, penché de 0°)"
+],
+"rl": [
+1.0,
+"reposé à 11 mm"
+],
+"q": 0.9988123178482056
+},
+{
+"graine": 10,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 19 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.999016284942627
+},
+{
+"graine": 12,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 10 mm"
+],
+"q": 0.9998303651809692
+},
+{
+"graine": 14,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (30 mm, penché de 0°)"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9997726082801819
+},
+{
+"graine": 16,
+"famille": "T",
+"hasard": [
+0.4,
+"tenu, mal reposé (40 mm, penché de 0°)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9990671277046204
+},
+{
+"graine": 18,
+"famille": "bouteille",
+"hasard": [
+1.0,
+"reposé à 6 mm"
+],
+"centre": [
+1.0,
+"reposé à 9 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9959073066711426
+},
+{
+"graine": 20,
+"famille": "T",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9993613362312317
+},
+{
+"graine": 22,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (23 mm, penché de 0°)"
+],
+"geometrique": [
+1.0,
+"reposé à 9 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9999557733535767
+},
+{
+"graine": 24,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 6 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9982554316520691
+},
+{
+"graine": 26,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (22 mm, penché de 0°)"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9999285936355591
+},
+{
+"graine": 28,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9999679327011108
+},
+{
+"graine": 30,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (88 mm, penché de 90°)"
+],
+"q": 0.956104576587677
+},
+{
+"graine": 32,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 0 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 9 mm"
+],
+"q": 0.9997480511665344
+},
+{
+"graine": 34,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9993270635604858
+},
+{
+"graine": 36,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9999947547912598
+},
+{
+"graine": 38,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (30 mm, penché de 0°)"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9998043179512024
+},
+{
+"graine": 40,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 25 mm)"
+],
+"q": 0.4954001009464264
+},
+{
+"graine": 42,
+"famille": "pile",
+"hasard": [
+1.0,
+"reposé à 5 mm"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9997691512107849
+},
+{
+"graine": 44,
+"famille": "T",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (141 mm, penché de 90°)"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9997929930686951
+},
+{
+"graine": 46,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9997639060020447
+},
+{
+"graine": 48,
+"famille": "T",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 13 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 7 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9970664381980896
+},
+{
+"graine": 50,
+"famille": "boite",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 11 mm"
+],
+"q": 0.9999383687973022
+},
+{
+"graine": 52,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 30 mm)"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9953216910362244
+},
+{
+"graine": 54,
+"famille": "T",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (42 mm, penché de 90°)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (22 mm, penché de 0°)"
+],
+"rl": [
+1.0,
+"reposé à 16 mm"
+],
+"q": 0.9996166229248047
+},
+{
+"graine": 56,
+"famille": "T",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 11 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9999605417251587
+},
+{
+"graine": 58,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 12 mm"
+],
+"q": 0.996263325214386
+},
+{
+"graine": 60,
+"famille": "T",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 15 mm"
+],
+"q": 0.9817731976509094
+},
+{
+"graine": 62,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 30 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9988545179367065
+},
+{
+"graine": 64,
+"famille": "pile",
+"hasard": [
+1.0,
+"reposé à 12 mm"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9998518228530884
+},
+{
+"graine": 66,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 15 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 16 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.999854326248169
+},
+{
+"graine": 68,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9940902590751648
+},
+{
+"graine": 70,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 16 mm"
+],
+"q": 0.9907028675079346
+},
+{
+"graine": 72,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9999376535415649
+},
+{
+"graine": 74,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 7 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9937584400177002
+},
+{
+"graine": 76,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 7 mm"
+],
+"rl": [
+1.0,
+"reposé à 17 mm"
+],
+"q": 0.9999203681945801
+},
+{
+"graine": 78,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 8 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (34 mm, penché de 0°)"
+],
+"q": 0.9924038052558899
+},
+{
+"graine": 80,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (35 mm, penché de 0°)"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9999891519546509
+},
+{
+"graine": 82,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9983824491500854
+},
+{
+"graine": 84,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 0 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9999806880950928
+},
+{
+"graine": 86,
+"famille": "bouteille",
+"hasard": [
+0.4,
+"tenu, mal reposé (15 mm, penché de 13°)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9989724159240723
+},
+{
+"graine": 88,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9991899132728577
+},
+{
+"graine": 90,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+0.0,
+"raté"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9994779229164124
+},
+{
+"graine": 92,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9999961853027344
+},
+{
+"graine": 94,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.6358364224433899
+},
+{
+"graine": 96,
+"famille": "L",
+"hasard": [
+0.4,
+"tenu, mal reposé (22 mm, penché de 0°)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 13 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9999802112579346
+},
+{
+"graine": 98,
+"famille": "T",
+"hasard": [
+1.0,
+"reposé à 12 mm"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (37 mm, penché de 0°)"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9996832609176636
+},
+{
+"graine": 100,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 8 mm"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (237 mm, penché de 90°)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9140466451644897
+},
+{
+"graine": 102,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 3 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"lâché pendant le déplacement"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9998123049736023
+},
+{
+"graine": 104,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 9 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9999910593032837
+},
+{
+"graine": 106,
+"famille": "boite",
+"hasard": [
+0.4,
+"tenu, mal reposé (20 mm, penché de 0°)"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 7 mm"
+],
+"rl": [
+1.0,
+"reposé à 12 mm"
+],
+"q": 0.9999892711639404
+},
+{
+"graine": 108,
+"famille": "L",
+"hasard": [
+1.0,
+"reposé à 11 mm"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 18 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.999523401260376
+},
+{
+"graine": 110,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (30 mm, penché de 0°)"
+],
+"geometrique": [
+1.0,
+"reposé à 7 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9992584586143494
+},
+{
+"graine": 112,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9999802112579346
+},
+{
+"graine": 114,
+"famille": "cylindre",
+"hasard": [
+1.0,
+"reposé à 12 mm"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9998741149902344
+},
+{
+"graine": 116,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9999586343765259
+},
+{
+"graine": 118,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9999867677688599
+},
+{
+"graine": 120,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 8 mm"
+],
+"q": 0.9997535347938538
+},
+{
+"graine": 122,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"raté"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 8 mm"
+],
+"q": 0.9945822358131409
+},
+{
+"graine": 124,
+"famille": "L",
+"hasard": [
+0.4,
+"tenu, mal reposé (38 mm, penché de 0°)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 19 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9999556541442871
+},
+{
+"graine": 126,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.999751627445221
+},
+{
+"graine": 128,
+"famille": "pile",
+"hasard": [
+0.0,
+"lâché pendant le déplacement"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 0 mm"
+],
+"q": 0.9999127388000488
+},
+{
+"graine": 130,
+"famille": "T",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 11 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9999454021453857
+},
+{
+"graine": 132,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9998791217803955
+},
+{
+"graine": 134,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 3 mm)"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 10 mm"
+],
+"q": 0.9999432563781738
+},
+{
+"graine": 136,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9999674558639526
+},
+{
+"graine": 138,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 7 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9986448884010315
+},
+{
+"graine": 140,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 9 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 13 mm"
+],
+"rl": [
+1.0,
+"reposé à 8 mm"
+],
+"q": 0.9874649047851562
+},
+{
+"graine": 142,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 15 mm"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (39 mm, penché de 12°)"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9998065829277039
+},
+{
+"graine": 144,
+"famille": "T",
+"hasard": [
+0.4,
+"tenu, mal reposé (67 mm, penché de 0°)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9993778467178345
+},
+{
+"graine": 146,
+"famille": "cylindre",
+"hasard": [
+1.0,
+"reposé à 3 mm"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9999443292617798
+},
+{
+"graine": 148,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (23 mm, penché de 0°)"
+],
+"geometrique": [
+1.0,
+"reposé à 17 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9999127388000488
+},
+{
+"graine": 150,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9998983144760132
+},
+{
+"graine": 152,
+"famille": "bouteille",
+"hasard": [
+1.0,
+"reposé à 9 mm"
+],
+"centre": [
+1.0,
+"reposé à 10 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 10 mm"
+],
+"q": 0.9992042183876038
+},
+{
+"graine": 154,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9998650550842285
+},
+{
+"graine": 156,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"lâché pendant le déplacement"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9998900890350342
+},
+{
+"graine": 158,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9999195337295532
+},
+{
+"graine": 160,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9999786615371704
+},
+{
+"graine": 162,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9488472938537598
+},
+{
+"graine": 164,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9993719458580017
+},
+{
+"graine": 166,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 9 mm"
+],
+"q": 0.9994226694107056
+},
+{
+"graine": 168,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 10 mm"
+],
+"q": 0.9728266000747681
+},
+{
+"graine": 170,
+"famille": "bouteille",
+"hasard": [
+1.0,
+"reposé à 5 mm"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9952101111412048
+},
+{
+"graine": 172,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9999009370803833
+},
+{
+"graine": 174,
+"famille": "pile",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+1.0,
+"reposé à 11 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9998420476913452
+},
+{
+"graine": 176,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 13 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 8 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9999890327453613
+},
+{
+"graine": 178,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 12 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 12 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.998461127281189
+},
+{
+"graine": 180,
+"famille": "T",
+"hasard": [
+0.4,
+"tenu, mal reposé (28 mm, penché de 0°)"
+],
+"centre": [
+1.0,
+"reposé à 8 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9998555183410645
+},
+{
+"graine": 182,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 0 mm"
+],
+"q": 0.9997990727424622
+},
+{
+"graine": 184,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.628239631652832
+},
+{
+"graine": 186,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 2 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9989142417907715
+},
+{
+"graine": 188,
+"famille": "cylindre",
+"hasard": [
+1.0,
+"reposé à 1 mm"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9997362494468689
+},
+{
+"graine": 190,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9998294115066528
+},
+{
+"graine": 192,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 12 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9997392296791077
+},
+{
+"graine": 194,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"raté"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9999092817306519
+},
+{
+"graine": 196,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9999282360076904
+},
+{
+"graine": 198,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 12 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 10 mm"
+],
+"q": 0.9999817609786987
+},
+{
+"graine": 200,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9999641180038452
+},
+{
+"graine": 202,
+"famille": "bouteille",
+"hasard": [
+0.4,
+"tenu, mal reposé (35 mm, penché de 0°)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9985634684562683
+},
+{
+"graine": 204,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 20 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 12 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9999903440475464
+},
+{
+"graine": 206,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9996402263641357
+},
+{
+"graine": 208,
+"famille": "T",
+"hasard": [
+1.0,
+"reposé à 9 mm"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 8 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9990696310997009
+},
+{
+"graine": 210,
+"famille": "boite",
+"hasard": [
+1.0,
+"reposé à 17 mm"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+0.0,
+"lâché pendant le déplacement"
+],
+"rl": [
+0.0,
+"lâché pendant le déplacement"
+],
+"q": 0.9871010780334473
+},
+{
+"graine": 212,
+"famille": "T",
+"hasard": [
+0.0,
+"pas tenu (poussé de 7 mm)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 11 mm"
+],
+"q": 0.9996592998504639
+},
+{
+"graine": 214,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 7 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9999575614929199
+},
+{
+"graine": 216,
+"famille": "pile",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+1.0,
+"reposé à 10 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9999284744262695
+},
+{
+"graine": 218,
+"famille": "pile",
+"hasard": [
+0.0,
+"main dans l'objet au départ"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9999200105667114
+},
+{
+"graine": 220,
+"famille": "T",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (24 mm, penché de 0°)"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9997110962867737
+},
+{
+"graine": 222,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9929303526878357
+},
+{
+"graine": 224,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 24 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (37 mm, penché de 0°)"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9999421834945679
+},
+{
+"graine": 226,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9999696016311646
+},
+{
+"graine": 228,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.999946117401123
+},
+{
+"graine": 230,
+"famille": "bouteille",
+"hasard": [
+0.4,
+"tenu, mal reposé (21 mm, penché de 0°)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (39 mm, penché de 14°)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (38 mm, penché de 11°)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (43 mm, penché de 15°)"
+],
+"q": 0.9964070916175842
+},
+{
+"graine": 232,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 12 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9999921321868896
+},
+{
+"graine": 234,
+"famille": "T",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9988717436790466
+},
+{
+"graine": 236,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"raté"
+],
+"geometrique": [
+1.0,
+"reposé à 11 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9999822378158569
+},
+{
+"graine": 238,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 21 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 9 mm"
+],
+"q": 0.9998278617858887
+},
+{
+"graine": 240,
+"famille": "T",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 9 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9919712543487549
+},
+{
+"graine": 242,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 6 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 8 mm"
+],
+"q": 0.9976811408996582
+},
+{
+"graine": 244,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9998335838317871
+},
+{
+"graine": 246,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"raté"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9999650716781616
+},
+{
+"graine": 248,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (25 mm, penché de 0°)"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9999673366546631
+},
+{
+"graine": 250,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 0 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 0 mm"
+],
+"q": 0.9999176263809204
+},
+{
+"graine": 252,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 6 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.999923586845398
+},
+{
+"graine": 254,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 12 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9985520243644714
+},
+{
+"graine": 256,
+"famille": "pile",
+"hasard": [
+1.0,
+"reposé à 10 mm"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 8 mm"
+],
+"q": 0.9999570846557617
+},
+{
+"graine": 258,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 10 mm)"
+],
+"centre": [
+1.0,
+"reposé à 7 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9940581321716309
+},
+{
+"graine": 260,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 11 mm)"
+],
+"centre": [
+1.0,
+"reposé à 11 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 8 mm"
+],
+"rl": [
+1.0,
+"reposé à 8 mm"
+],
+"q": 0.9996211528778076
+},
+{
+"graine": 262,
+"famille": "T",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 8 mm"
+],
+"q": 0.9998414516448975
+},
+{
+"graine": 264,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 19 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 9 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9999076128005981
+},
+{
+"graine": 266,
+"famille": "T",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (41 mm, penché de 0°)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9999450445175171
+},
+{
+"graine": 268,
+"famille": "L",
+"hasard": [
+0.4,
+"tenu, mal reposé (58 mm, penché de 6°)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (82 mm, penché de 96°)"
+],
+"geometrique": [
+1.0,
+"reposé à 16 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9999905824661255
+},
+{
+"graine": 270,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 10 mm"
+],
+"q": 0.9998906850814819
+},
+{
+"graine": 272,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 2 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9998942613601685
+},
+{
+"graine": 274,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.999504566192627
+},
+{
+"graine": 276,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9994801878929138
+},
+{
+"graine": 278,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9998615980148315
+},
+{
+"graine": 280,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 8 mm"
+],
+"q": 0.9999227523803711
+},
+{
+"graine": 282,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (10 mm, penché de 90°)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (68 mm, penché de 50°)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (31 mm, penché de 1°)"
+],
+"q": 0.9997254014015198
+},
+{
+"graine": 284,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+1.0,
+"reposé à 14 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 14 mm"
+],
+"q": 0.996220052242279
+},
+{
+"graine": 286,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9797102212905884
+},
+{
+"graine": 288,
+"famille": "L",
+"hasard": [
+1.0,
+"reposé à 9 mm"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.999829888343811
+},
+{
+"graine": 290,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 11 mm"
+],
+"q": 0.9988179802894592
+},
+{
+"graine": 292,
+"famille": "T",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (40 mm, penché de 0°)"
+],
+"geometrique": [
+1.0,
+"reposé à 13 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9983117580413818
+},
+{
+"graine": 294,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 7 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 8 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9998316764831543
+},
+{
+"graine": 296,
+"famille": "cylindre",
+"hasard": [
+1.0,
+"reposé à 18 mm"
+],
+"centre": [
+1.0,
+"reposé à 7 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 13 mm"
+],
+"q": 0.999812662601471
+},
+{
+"graine": 298,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9996298551559448
+},
+{
+"graine": 1,
+"famille": "cylindre",
+"hasard": [
+1.0,
+"reposé à 15 mm"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9997801184654236
+},
+{
+"graine": 3,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (51 mm, penché de 90°)"
+],
+"geometrique": [
+1.0,
+"reposé à 9 mm"
+],
+"rl": [
+1.0,
+"reposé à 14 mm"
+],
+"q": 0.997068464756012
+},
+{
+"graine": 5,
+"famille": "cylindre",
+"hasard": [
+0.4,
+"tenu, mal reposé (27 mm, penché de 0°)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9994490742683411
+},
+{
+"graine": 7,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 2 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 14 mm"
+],
+"rl": [
+1.0,
+"reposé à 11 mm"
+],
+"q": 0.9977225661277771
+},
+{
+"graine": 9,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 11 mm)"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9999403953552246
+},
+{
+"graine": 11,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 2 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9982818365097046
+},
+{
+"graine": 13,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9999071359634399
+},
+{
+"graine": 15,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 32 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 10 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9993500113487244
+},
+{
+"graine": 17,
+"famille": "T",
+"hasard": [
+0.4,
+"tenu, mal reposé (32 mm, penché de 0°)"
+],
+"centre": [
+0.0,
+"raté"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9998377561569214
+},
+{
+"graine": 19,
+"famille": "T",
+"hasard": [
+0.0,
+"pas tenu (poussé de 6 mm)"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 8 mm"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (38 mm, penché de 0°)"
+],
+"q": 0.9980936646461487
+},
+{
+"graine": 21,
+"famille": "cylindre",
+"hasard": [
+1.0,
+"reposé à 15 mm"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 0 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.998316764831543
+},
+{
+"graine": 23,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 9 mm"
+],
+"q": 0.999351441860199
+},
+{
+"graine": 25,
+"famille": "T",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9998550415039062
+},
+{
+"graine": 27,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9996999502182007
+},
+{
+"graine": 29,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 9 mm"
+],
+"q": 0.9998929500579834
+},
+{
+"graine": 31,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9993317723274231
+},
+{
+"graine": 33,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.998940646648407
+},
+{
+"graine": 35,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 0 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9999419450759888
+},
+{
+"graine": 37,
+"famille": "L",
+"hasard": [
+0.4,
+"tenu, mal reposé (41 mm, penché de 0°)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (22 mm, penché de 0°)"
+],
+"geometrique": [
+1.0,
+"reposé à 7 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9999639987945557
+},
+{
+"graine": 39,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 8 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (63 mm, penché de 7°)"
+],
+"q": 0.9966959953308105
+},
+{
+"graine": 41,
+"famille": "L",
+"hasard": [
+1.0,
+"reposé à 14 mm"
+],
+"centre": [
+0.0,
+"raté"
+],
+"geometrique": [
+1.0,
+"reposé à 11 mm"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9997346997261047
+},
+{
+"graine": 43,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9987033605575562
+},
+{
+"graine": 45,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9994747042655945
+},
+{
+"graine": 47,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9451770782470703
+},
+{
+"graine": 49,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 8 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 9 mm"
+],
+"q": 0.9993246793746948
+},
+{
+"graine": 51,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 3 mm)"
+],
+"centre": [
+1.0,
+"reposé à 10 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 9 mm"
+],
+"rl": [
+1.0,
+"reposé à 10 mm"
+],
+"q": 0.9999239444732666
+},
+{
+"graine": 53,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.999982476234436
+},
+{
+"graine": 55,
+"famille": "boite",
+"hasard": [
+1.0,
+"reposé à 1 mm"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 8 mm"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9998676776885986
+},
+{
+"graine": 57,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9999793767929077
+},
+{
+"graine": 59,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9998844861984253
+},
+{
+"graine": 61,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9993256330490112
+},
+{
+"graine": 63,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 7 mm)"
+],
+"centre": [
+1.0,
+"reposé à 7 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 8 mm"
+],
+"q": 0.9999068975448608
+},
+{
+"graine": 65,
+"famille": "pile",
+"hasard": [
+0.4,
+"tenu, mal reposé (31 mm, penché de 0°)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 15 mm"
+],
+"q": 0.997982382774353
+},
+{
+"graine": 67,
+"famille": "T",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 18 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9999223947525024
+},
+{
+"graine": 69,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 11 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 10 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9998923540115356
+},
+{
+"graine": 71,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 19 mm)"
+],
+"centre": [
+1.0,
+"reposé à 17 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 10 mm"
+],
+"q": 0.9986258745193481
+},
+{
+"graine": 73,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9999487400054932
+},
+{
+"graine": 75,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 18 mm"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (22 mm, penché de 0°)"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9992536902427673
+},
+{
+"graine": 77,
+"famille": "cylindre",
+"hasard": [
+0.4,
+"tenu, mal reposé (320 mm, penché de 90°)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9839231371879578
+},
+{
+"graine": 79,
+"famille": "pile",
+"hasard": [
+1.0,
+"reposé à 7 mm"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.999182403087616
+},
+{
+"graine": 81,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (23 mm, penché de 0°)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 11 mm"
+],
+"q": 0.9996393918991089
+},
+{
+"graine": 83,
+"famille": "cylindre",
+"hasard": [
+1.0,
+"reposé à 18 mm"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.999284565448761
+},
+{
+"graine": 85,
+"famille": "pile",
+"hasard": [
+0.4,
+"tenu, mal reposé (33 mm, penché de 0°)"
+],
+"centre": [
+1.0,
+"reposé à 16 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9999127388000488
+},
+{
+"graine": 87,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"raté"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (30 mm, penché de 0°)"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9998701810836792
+},
+{
+"graine": 89,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 10 mm"
+],
+"q": 0.8173536062240601
+},
+{
+"graine": 91,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.8101984858512878
+},
+{
+"graine": 93,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 2 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (28 mm, penché de 0°)"
+],
+"geometrique": [
+1.0,
+"reposé à 7 mm"
+],
+"rl": [
+0.0,
+"lâché pendant le déplacement"
+],
+"q": 0.9976704716682434
+},
+{
+"graine": 95,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 16 mm)"
+],
+"centre": [
+1.0,
+"reposé à 6 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 7 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9804399609565735
+},
+{
+"graine": 97,
+"famille": "bouteille",
+"hasard": [
+0.4,
+"tenu, mal reposé (26 mm, penché de 0°)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9939444661140442
+},
+{
+"graine": 99,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9997729659080505
+},
+{
+"graine": 101,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 12 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 8 mm"
+],
+"q": 0.9998518228530884
+},
+{
+"graine": 103,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.998849630355835
+},
+{
+"graine": 105,
+"famille": "boite",
+"hasard": [
+0.0,
+"lâché pendant le déplacement"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9999959468841553
+},
+{
+"graine": 107,
+"famille": "pile",
+"hasard": [
+0.4,
+"tenu, mal reposé (76 mm, penché de 96°)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 12 mm"
+],
+"q": 0.9987385869026184
+},
+{
+"graine": 109,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.930033802986145
+},
+{
+"graine": 111,
+"famille": "L",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 10 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9998243451118469
+},
+{
+"graine": 113,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.999937891960144
+},
+{
+"graine": 115,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9999281167984009
+},
+{
+"graine": 117,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.25159960985183716
+},
+{
+"graine": 119,
+"famille": "cylindre",
+"hasard": [
+1.0,
+"reposé à 10 mm"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.999927282333374
+},
+{
+"graine": 121,
+"famille": "boite",
+"hasard": [
+0.4,
+"tenu, mal reposé (24 mm, penché de 0°)"
+],
+"centre": [
+1.0,
+"reposé à 0 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 0 mm"
+],
+"rl": [
+1.0,
+"reposé à 8 mm"
+],
+"q": 0.9999839067459106
+},
+{
+"graine": 123,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 56 mm)"
+],
+"centre": [
+1.0,
+"reposé à 15 mm"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (173 mm, penché de 91°)"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9999086856842041
+},
+{
+"graine": 125,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9993770718574524
+},
+{
+"graine": 127,
+"famille": "T",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"raté"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+1.0,
+"reposé à 10 mm"
+],
+"q": 0.9999492168426514
+},
+{
+"graine": 129,
+"famille": "bouteille",
+"hasard": [
+1.0,
+"reposé à 3 mm"
+],
+"centre": [
+1.0,
+"reposé à 8 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (81 mm, penché de 90°)"
+],
+"q": 0.9928619265556335
+},
+{
+"graine": 131,
+"famille": "T",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"raté"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.999985933303833
+},
+{
+"graine": 133,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (85 mm, penché de 14°)"
+],
+"geometrique": [
+1.0,
+"reposé à 10 mm"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9999358654022217
+},
+{
+"graine": 135,
+"famille": "bouteille",
+"hasard": [
+1.0,
+"reposé à 12 mm"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 16 mm"
+],
+"q": 0.9987161159515381
+},
+{
+"graine": 137,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+0.0,
+"lâché pendant le déplacement"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 11 mm"
+],
+"q": 0.9895243048667908
+},
+{
+"graine": 139,
+"famille": "bouteille",
+"hasard": [
+1.0,
+"reposé à 10 mm"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9994733929634094
+},
+{
+"graine": 141,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9594713449478149
+},
+{
+"graine": 143,
+"famille": "T",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9998757839202881
+},
+{
+"graine": 145,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"raté"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9998237490653992
+},
+{
+"graine": 147,
+"famille": "pile",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+1.0,
+"reposé à 13 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 13 mm"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9999055862426758
+},
+{
+"graine": 149,
+"famille": "pile",
+"hasard": [
+1.0,
+"reposé à 3 mm"
+],
+"centre": [
+0.0,
+"raté"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9996680021286011
+},
+{
+"graine": 151,
+"famille": "boite",
+"hasard": [
+0.4,
+"tenu, mal reposé (21 mm, penché de 0°)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9999858140945435
+},
+{
+"graine": 153,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 9 mm"
+],
+"rl": [
+1.0,
+"reposé à 9 mm"
+],
+"q": 0.9994538426399231
+},
+{
+"graine": 155,
+"famille": "L",
+"hasard": [
+0.4,
+"tenu, mal reposé (38 mm, penché de 0°)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (31 mm, penché de 0°)"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9995654225349426
+},
+{
+"graine": 157,
+"famille": "T",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 16 mm"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9999080896377563
+},
+{
+"graine": 159,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9983404874801636
+},
+{
+"graine": 161,
+"famille": "pile",
+"hasard": [
+1.0,
+"reposé à 20 mm"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 12 mm"
+],
+"q": 0.9996316432952881
+},
+{
+"graine": 163,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 7 mm"
+],
+"rl": [
+1.0,
+"reposé à 8 mm"
+],
+"q": 0.9998743534088135
+},
+{
+"graine": 165,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9997827410697937
+},
+{
+"graine": 167,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+1.0,
+"reposé à 11 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.997784435749054
+},
+{
+"graine": 169,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 29 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9982761144638062
+},
+{
+"graine": 171,
+"famille": "T",
+"hasard": [
+0.4,
+"tenu, mal reposé (67 mm, penché de 90°)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 7 mm"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9995025396347046
+},
+{
+"graine": 173,
+"famille": "T",
+"hasard": [
+1.0,
+"reposé à 17 mm"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 8 mm"
+],
+"rl": [
+1.0,
+"reposé à 15 mm"
+],
+"q": 0.9985901713371277
+},
+{
+"graine": 175,
+"famille": "L",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (25 mm, penché de 0°)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (56 mm, penché de 12°)"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9998761415481567
+},
+{
+"graine": 177,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9986914992332458
+},
+{
+"graine": 179,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 9 mm"
+],
+"q": 0.9998989105224609
+},
+{
+"graine": 181,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9985169768333435
+},
+{
+"graine": 183,
+"famille": "L",
+"hasard": [
+0.4,
+"tenu, mal reposé (34 mm, penché de 0°)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (97 mm, penché de 15°)"
+],
+"geometrique": [
+1.0,
+"reposé à 18 mm"
+],
+"rl": [
+1.0,
+"reposé à 9 mm"
+],
+"q": 0.9997329115867615
+},
+{
+"graine": 185,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (18 mm, penché de 90°)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (18 mm, penché de 90°)"
+],
+"q": 0.7065014839172363
+},
+{
+"graine": 187,
+"famille": "boite",
+"hasard": [
+1.0,
+"reposé à 18 mm"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9998629093170166
+},
+{
+"graine": 189,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (29 mm, penché de 1°)"
+],
+"geometrique": [
+1.0,
+"reposé à 17 mm"
+],
+"rl": [
+1.0,
+"reposé à 11 mm"
+],
+"q": 0.998440682888031
+},
+{
+"graine": 191,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (31 mm, penché de 0°)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (20 mm, penché de 4°)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (22 mm, penché de 0°)"
+],
+"q": 0.9942671656608582
+},
+{
+"graine": 193,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 8 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.999901533126831
+},
+{
+"graine": 195,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 17 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 11 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.999904990196228
+},
+{
+"graine": 197,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9999678134918213
+},
+{
+"graine": 199,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (283 mm, penché de 90°)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (265 mm, penché de 90°)"
+],
+"q": 0.9758120179176331
+},
+{
+"graine": 201,
+"famille": "L",
+"hasard": [
+0.4,
+"tenu, mal reposé (37 mm, penché de 0°)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (11 mm, penché de 11°)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (30 mm, penché de 0°)"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.999964714050293
+},
+{
+"graine": 203,
+"famille": "T",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"raté"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.999858021736145
+},
+{
+"graine": 205,
+"famille": "pile",
+"hasard": [
+1.0,
+"reposé à 3 mm"
+],
+"centre": [
+1.0,
+"reposé à 10 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9998513460159302
+},
+{
+"graine": 207,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9998939037322998
+},
+{
+"graine": 209,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (58 mm, penché de 12°)"
+],
+"q": 0.9968352913856506
+},
+{
+"graine": 211,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9939226508140564
+},
+{
+"graine": 213,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9999474287033081
+},
+{
+"graine": 215,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 10 mm"
+],
+"q": 0.9998874664306641
+},
+{
+"graine": 217,
+"famille": "pile",
+"hasard": [
+1.0,
+"reposé à 12 mm"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 2 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (20 mm, penché de 0°)"
+],
+"q": 0.9996416568756104
+},
+{
+"graine": 219,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9991115927696228
+},
+{
+"graine": 221,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9991409778594971
+},
+{
+"graine": 223,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9997223019599915
+},
+{
+"graine": 225,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 4 mm)"
+],
+"centre": [
+1.0,
+"reposé à 10 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9972977042198181
+},
+{
+"graine": 227,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (21 mm, penché de 0°)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (22 mm, penché de 0°)"
+],
+"rl": [
+1.0,
+"reposé à 0 mm"
+],
+"q": 0.9995492100715637
+},
+{
+"graine": 229,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 6 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9998069405555725
+},
+{
+"graine": 231,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 14 mm"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (30 mm, penché de 0°)"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9996911287307739
+},
+{
+"graine": 233,
+"famille": "cylindre",
+"hasard": [
+1.0,
+"reposé à 7 mm"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9855915307998657
+},
+{
+"graine": 235,
+"famille": "boite",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9996157884597778
+},
+{
+"graine": 237,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9999539852142334
+},
+{
+"graine": 239,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 7 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 15 mm"
+],
+"q": 0.9990429282188416
+},
+{
+"graine": 241,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (17 mm, penché de 90°)"
+],
+"q": 0.6672948002815247
+},
+{
+"graine": 243,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9390577077865601
+},
+{
+"graine": 245,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 4 mm)"
+],
+"centre": [
+1.0,
+"reposé à 10 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 10 mm"
+],
+"q": 0.9932358860969543
+},
+{
+"graine": 247,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9964954257011414
+},
+{
+"graine": 249,
+"famille": "T",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9999450445175171
+},
+{
+"graine": 251,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9999042749404907
+},
+{
+"graine": 253,
+"famille": "T",
+"hasard": [
+1.0,
+"reposé à 10 mm"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9999656677246094
+},
+{
+"graine": 255,
+"famille": "L",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9999873638153076
+},
+{
+"graine": 257,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 13 mm"
+],
+"q": 0.99703049659729
+},
+{
+"graine": 259,
+"famille": "boite",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9999626874923706
+},
+{
+"graine": 261,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9997121691703796
+},
+{
+"graine": 263,
+"famille": "L",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 8 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9999805688858032
+},
+{
+"graine": 265,
+"famille": "T",
+"hasard": [
+1.0,
+"reposé à 12 mm"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (22 mm, penché de 0°)"
+],
+"geometrique": [
+1.0,
+"reposé à 15 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9999809265136719
+},
+{
+"graine": 267,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (41 mm, penché de 3°)"
+],
+"geometrique": [
+1.0,
+"reposé à 7 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9950771927833557
+},
+{
+"graine": 269,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (3 mm, penché de 90°)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (2 mm, penché de 90°)"
+],
+"q": 0.9234767556190491
+},
+{
+"graine": 271,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 12 mm"
+],
+"q": 0.9978159666061401
+},
+{
+"graine": 273,
+"famille": "boite",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9994720816612244
+},
+{
+"graine": 275,
+"famille": "T",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.999964714050293
+},
+{
+"graine": 277,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9998536109924316
+},
+{
+"graine": 279,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 10 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (24 mm, penché de 0°)"
+],
+"q": 0.9998499155044556
+},
+{
+"graine": 281,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 0 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.998578667640686
+},
+{
+"graine": 283,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9996771812438965
+},
+{
+"graine": 285,
+"famille": "bouteille",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9983219504356384
+},
+{
+"graine": 287,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9997738003730774
+},
+{
+"graine": 289,
+"famille": "T",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+1.0,
+"reposé à 14 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9998646974563599
+},
+{
+"graine": 291,
+"famille": "boite",
+"hasard": [
+1.0,
+"reposé à 1 mm"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9992018342018127
+},
+{
+"graine": 293,
+"famille": "boite",
+"hasard": [
+0.4,
+"tenu, mal reposé (45 mm, penché de 90°)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 15 mm"
+],
+"q": 0.9988314509391785
+},
+{
+"graine": 295,
+"famille": "cylindre",
+"hasard": [
+0.0,
+"pas tenu (poussé de 3 mm)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9999039173126221
+},
+{
+"graine": 297,
+"famille": "cylindre",
+"hasard": [
+1.0,
+"reposé à 10 mm"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9999260902404785
+},
+{
+"graine": 299,
+"famille": "pile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9879706501960754
+}
+]

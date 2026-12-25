@@ -1,0 +1,6302 @@
+[
+{
+"graine": 0,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (88 mm, penché de 13°)"
+],
+"geometrique": [
+1.0,
+"reposé à 14 mm"
+],
+"rl": [
+1.0,
+"reposé à 8 mm"
+],
+"q": 0.9999606609344482
+},
+{
+"graine": 2,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (32 mm, penché de 9°)"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9648345112800598
+},
+{
+"graine": 4,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.99017733335495
+},
+{
+"graine": 6,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 17 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (39 mm, penché de 12°)"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9941003918647766
+},
+{
+"graine": 8,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 2 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (40 mm, penché de 11°)"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9866206645965576
+},
+{
+"graine": 10,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (58 mm, penché de 90°)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (116 mm, penché de 90°)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9999639987945557
+},
+{
+"graine": 12,
+"famille": "mug",
+"hasard": [
+0.4,
+"tenu, mal reposé (22 mm, penché de 0°)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9979313611984253
+},
+{
+"graine": 14,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (332 mm, penché de 90°)"
+],
+"q": 0.9999721050262451
+},
+{
+"graine": 16,
+"famille": "etoile",
+"hasard": [
+1.0,
+"reposé à 4 mm"
+],
+"centre": [
+1.0,
+"reposé à 12 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9970452189445496
+},
+{
+"graine": 18,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 6 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (92 mm, penché de 90°)"
+],
+"q": 0.9999443292617798
+},
+{
+"graine": 20,
+"famille": "etoile",
+"hasard": [
+0.4,
+"tenu, mal reposé (35 mm, penché de 0°)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 15 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9966819882392883
+},
+{
+"graine": 22,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 6 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+1.0,
+"reposé à 11 mm"
+],
+"q": 0.9999701976776123
+},
+{
+"graine": 24,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (261 mm, penché de 90°)"
+],
+"geometrique": [
+1.0,
+"reposé à 10 mm"
+],
+"rl": [
+1.0,
+"reposé à 11 mm"
+],
+"q": 0.9999587535858154
+},
+{
+"graine": 26,
+"famille": "spray",
+"hasard": [
+0.4,
+"tenu, mal reposé (286 mm, penché de 85°)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 9 mm"
+],
+"q": 0.9999938011169434
+},
+{
+"graine": 28,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 6 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"raté"
+],
+"q": 0.9956018924713135
+},
+{
+"graine": 30,
+"famille": "mug",
+"hasard": [
+0.4,
+"tenu, mal reposé (46 mm, penché de 3°)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 9 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9857898354530334
+},
+{
+"graine": 32,
+"famille": "mug",
+"hasard": [
+1.0,
+"reposé à 13 mm"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9962175488471985
+},
+{
+"graine": 34,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (29 mm, penché de 14°)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9979864358901978
+},
+{
+"graine": 36,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 7 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 0 mm"
+],
+"q": 0.9902931451797485
+},
+{
+"graine": 38,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (78 mm, penché de 19°)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (24 mm, penché de 0°)"
+],
+"rl": [
+1.0,
+"reposé à 8 mm"
+],
+"q": 0.999980092048645
+},
+{
+"graine": 40,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (27 mm, penché de 15°)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (29 mm, penché de 5°)"
+],
+"q": 0.9712346196174622
+},
+{
+"graine": 42,
+"famille": "etoile",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 13 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9978569149971008
+},
+{
+"graine": 44,
+"famille": "etoile",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+0.0,
+"raté"
+],
+"geometrique": [
+1.0,
+"reposé à 8 mm"
+],
+"rl": [
+1.0,
+"reposé à 8 mm"
+],
+"q": 0.9993122816085815
+},
+{
+"graine": 46,
+"famille": "mug",
+"hasard": [
+1.0,
+"reposé à 9 mm"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9923324584960938
+},
+{
+"graine": 48,
+"famille": "etoile",
+"hasard": [
+1.0,
+"reposé à 3 mm"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (43 mm, penché de 11°)"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9979599714279175
+},
+{
+"graine": 50,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.993039608001709
+},
+{
+"graine": 52,
+"famille": "mug",
+"hasard": [
+0.4,
+"tenu, mal reposé (44 mm, penché de 0°)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9820642471313477
+},
+{
+"graine": 54,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (31 mm, penché de 2°)"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (47 mm, penché de 9°)"
+],
+"q": 0.9959672689437866
+},
+{
+"graine": 56,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (45 mm, penché de 12°)"
+],
+"geometrique": [
+1.0,
+"reposé à 10 mm"
+],
+"rl": [
+1.0,
+"reposé à 9 mm"
+],
+"q": 0.9988024234771729
+},
+{
+"graine": 58,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 2 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 2 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9991080164909363
+},
+{
+"graine": 60,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (30 mm, penché de 10°)"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+1.0,
+"reposé à 0 mm"
+],
+"q": 0.9743140339851379
+},
+{
+"graine": 62,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.99997878074646
+},
+{
+"graine": 64,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (48 mm, penché de 12°)"
+],
+"geometrique": [
+1.0,
+"reposé à 9 mm"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9994542002677917
+},
+{
+"graine": 66,
+"famille": "spray",
+"hasard": [
+1.0,
+"reposé à 11 mm"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 9 mm"
+],
+"q": 0.9999579191207886
+},
+{
+"graine": 68,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (416 mm, penché de 96°)"
+],
+"q": 0.9999964237213135
+},
+{
+"graine": 70,
+"famille": "spray",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (174 mm, penché de 57°)"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9999784231185913
+},
+{
+"graine": 72,
+"famille": "mug",
+"hasard": [
+0.4,
+"tenu, mal reposé (27 mm, penché de 0°)"
+],
+"centre": [
+1.0,
+"reposé à 6 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9934006929397583
+},
+{
+"graine": 74,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (23 mm, penché de 0°)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (80 mm, penché de 90°)"
+],
+"q": 0.9999655485153198
+},
+{
+"graine": 76,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"q": 0.9956320524215698
+},
+{
+"graine": 78,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 9 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 12 mm"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (34 mm, penché de 0°)"
+],
+"q": 0.9830846190452576
+},
+{
+"graine": 80,
+"famille": "spray",
+"hasard": [
+0.4,
+"tenu, mal reposé (293 mm, penché de 90°)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (108 mm, penché de 90°)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (25 mm, penché de 0°)"
+],
+"rl": [
+1.0,
+"reposé à 8 mm"
+],
+"q": 0.9999819993972778
+},
+{
+"graine": 82,
+"famille": "mug",
+"hasard": [
+1.0,
+"reposé à 18 mm"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9924301505088806
+},
+{
+"graine": 84,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 2 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 3 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (52 mm, penché de 2°)"
+],
+"q": 0.9964876174926758
+},
+{
+"graine": 86,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (258 mm, penché de 90°)"
+],
+"rl": [
+1.0,
+"reposé à 8 mm"
+],
+"q": 0.9999598264694214
+},
+{
+"graine": 88,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (39 mm, penché de 10°)"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (44 mm, penché de 14°)"
+],
+"q": 0.9963300824165344
+},
+{
+"graine": 90,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (257 mm, penché de 90°)"
+],
+"rl": [
+1.0,
+"reposé à 13 mm"
+],
+"q": 0.9999741315841675
+},
+{
+"graine": 92,
+"famille": "mug",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+1.0,
+"reposé à 9 mm"
+],
+"geometrique": [
+0.0,
+"raté"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (15 mm, penché de 11°)"
+],
+"q": 0.9875656962394714
+},
+{
+"graine": 94,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (39 mm, penché de 22°)"
+],
+"q": 0.9995496869087219
+},
+{
+"graine": 96,
+"famille": "spray",
+"hasard": [
+1.0,
+"reposé à 16 mm"
+],
+"centre": [
+1.0,
+"reposé à 6 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 9 mm"
+],
+"rl": [
+1.0,
+"reposé à 8 mm"
+],
+"q": 0.9999836683273315
+},
+{
+"graine": 98,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (39 mm, penché de 8°)"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 18 mm"
+],
+"q": 0.9933874607086182
+},
+{
+"graine": 100,
+"famille": "mug",
+"hasard": [
+0.4,
+"tenu, mal reposé (16 mm, penché de 22°)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (28 mm, penché de 17°)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (20 mm, penché de 21°)"
+],
+"q": 0.9987395405769348
+},
+{
+"graine": 102,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (43 mm, penché de 11°)"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9968993663787842
+},
+{
+"graine": 104,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (170 mm, penché de 90°)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (162 mm, penché de 90°)"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9999548196792603
+},
+{
+"graine": 106,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 13 mm"
+],
+"q": 0.9898049831390381
+},
+{
+"graine": 108,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 11 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+1.0,
+"reposé à 8 mm"
+],
+"q": 0.9999401569366455
+},
+{
+"graine": 110,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 10 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 9 mm"
+],
+"rl": [
+1.0,
+"reposé à 10 mm"
+],
+"q": 0.9999867677688599
+},
+{
+"graine": 112,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9976262450218201
+},
+{
+"graine": 114,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9983202815055847
+},
+{
+"graine": 116,
+"famille": "etoile",
+"hasard": [
+1.0,
+"reposé à 17 mm"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (37 mm, penché de 14°)"
+],
+"geometrique": [
+1.0,
+"reposé à 10 mm"
+],
+"rl": [
+1.0,
+"reposé à 10 mm"
+],
+"q": 0.9983024597167969
+},
+{
+"graine": 118,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (40 mm, penché de 32°)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9995920062065125
+},
+{
+"graine": 120,
+"famille": "etoile",
+"hasard": [
+1.0,
+"reposé à 16 mm"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (35 mm, penché de 4°)"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9988206028938293
+},
+{
+"graine": 122,
+"famille": "etoile",
+"hasard": [
+1.0,
+"reposé à 7 mm"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9987221360206604
+},
+{
+"graine": 124,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (25 mm, penché de 2°)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (100 mm, penché de 90°)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9999582767486572
+},
+{
+"graine": 126,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (115 mm, penché de 90°)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9999237060546875
+},
+{
+"graine": 128,
+"famille": "etoile",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (42 mm, penché de 13°)"
+],
+"geometrique": [
+1.0,
+"reposé à 7 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9982882142066956
+},
+{
+"graine": 130,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 17 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 9 mm"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9980531930923462
+},
+{
+"graine": 132,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.996404767036438
+},
+{
+"graine": 134,
+"famille": "mug",
+"hasard": [
+0.4,
+"tenu, mal reposé (18 mm, penché de 47°)"
+],
+"centre": [
+1.0,
+"reposé à 7 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (21 mm, penché de 8°)"
+],
+"q": 0.9965882301330566
+},
+{
+"graine": 136,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9962336421012878
+},
+{
+"graine": 138,
+"famille": "mug",
+"hasard": [
+1.0,
+"reposé à 2 mm"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 2 mm)"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9968124032020569
+},
+{
+"graine": 140,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (36 mm, penché de 0°)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (26 mm, penché de 0°)"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9999300241470337
+},
+{
+"graine": 142,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 9 mm"
+],
+"q": 0.9999891519546509
+},
+{
+"graine": 144,
+"famille": "etoile",
+"hasard": [
+0.4,
+"tenu, mal reposé (34 mm, penché de 0°)"
+],
+"centre": [
+1.0,
+"reposé à 10 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (29 mm, penché de 0°)"
+],
+"q": 0.9841235280036926
+},
+{
+"graine": 146,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"raté"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9950178265571594
+},
+{
+"graine": 148,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (26 mm, penché de 0°)"
+],
+"q": 0.999962568283081
+},
+{
+"graine": 150,
+"famille": "mug",
+"hasard": [
+0.4,
+"tenu, mal reposé (127 mm, penché de 90°)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9988383650779724
+},
+{
+"graine": 152,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (54 mm, penché de 13°)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9999916553497314
+},
+{
+"graine": 154,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"raté"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 9 mm"
+],
+"q": 0.999497652053833
+},
+{
+"graine": 156,
+"famille": "mug",
+"hasard": [
+1.0,
+"reposé à 13 mm"
+],
+"centre": [
+1.0,
+"reposé à 6 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (63 mm, penché de 0°)"
+],
+"q": 0.9948769211769104
+},
+{
+"graine": 158,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 6 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 19 mm"
+],
+"q": 0.990401566028595
+},
+{
+"graine": 160,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (226 mm, penché de 81°)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (311 mm, penché de 92°)"
+],
+"q": 0.999990701675415
+},
+{
+"graine": 162,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (67 mm, penché de 0°)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9958009123802185
+},
+{
+"graine": 164,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 10 mm"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9999788999557495
+},
+{
+"graine": 166,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (328 mm, penché de 91°)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9999949932098389
+},
+{
+"graine": 168,
+"famille": "spray",
+"hasard": [
+1.0,
+"reposé à 4 mm"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (30 mm, penché de 0°)"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9999706745147705
+},
+{
+"graine": 170,
+"famille": "spray",
+"hasard": [
+1.0,
+"reposé à 8 mm"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9999803304672241
+},
+{
+"graine": 172,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 10 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (22 mm, penché de 9°)"
+],
+"q": 0.993536114692688
+},
+{
+"graine": 174,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (21 mm, penché de 0°)"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.992345929145813
+},
+{
+"graine": 176,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (43 mm, penché de 0°)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9999817609786987
+},
+{
+"graine": 178,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9992495179176331
+},
+{
+"graine": 180,
+"famille": "etoile",
+"hasard": [
+1.0,
+"reposé à 12 mm"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (45 mm, penché de 7°)"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9871459007263184
+},
+{
+"graine": 182,
+"famille": "spray",
+"hasard": [
+0.4,
+"tenu, mal reposé (418 mm, penché de 90°)"
+],
+"centre": [
+1.0,
+"reposé à 8 mm"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (75 mm, penché de 91°)"
+],
+"rl": [
+1.0,
+"reposé à 11 mm"
+],
+"q": 0.9999473094940186
+},
+{
+"graine": 184,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (40 mm, penché de 0°)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (51 mm, penché de 0°)"
+],
+"q": 0.9929152727127075
+},
+{
+"graine": 186,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 9 mm"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (37 mm, penché de 0°)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9996383190155029
+},
+{
+"graine": 188,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 2 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9924448132514954
+},
+{
+"graine": 190,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9918652176856995
+},
+{
+"graine": 192,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 20 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (53 mm, penché de 0°)"
+],
+"q": 0.9999794960021973
+},
+{
+"graine": 194,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 8 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 8 mm"
+],
+"rl": [
+1.0,
+"reposé à 10 mm"
+],
+"q": 0.99989914894104
+},
+{
+"graine": 196,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 2 mm)"
+],
+"centre": [
+1.0,
+"reposé à 8 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9878711700439453
+},
+{
+"graine": 198,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (299 mm, penché de 83°)"
+],
+"rl": [
+1.0,
+"reposé à 11 mm"
+],
+"q": 0.9999864101409912
+},
+{
+"graine": 200,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (29 mm, penché de 14°)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9987590312957764
+},
+{
+"graine": 202,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 7 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 10 mm"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.999980092048645
+},
+{
+"graine": 204,
+"famille": "spray",
+"hasard": [
+1.0,
+"reposé à 11 mm"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (28 mm, penché de 0°)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (40 mm, penché de 4°)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (313 mm, penché de 90°)"
+],
+"q": 0.9999899864196777
+},
+{
+"graine": 206,
+"famille": "spray",
+"hasard": [
+0.4,
+"tenu, mal reposé (59 mm, penché de 0°)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (442 mm, penché de 90°)"
+],
+"q": 0.9999874830245972
+},
+{
+"graine": 208,
+"famille": "etoile",
+"hasard": [
+0.4,
+"tenu, mal reposé (49 mm, penché de 0°)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (46 mm, penché de 15°)"
+],
+"geometrique": [
+1.0,
+"reposé à 8 mm"
+],
+"rl": [
+1.0,
+"reposé à 0 mm"
+],
+"q": 0.99753737449646
+},
+{
+"graine": 210,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9918469190597534
+},
+{
+"graine": 212,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (44 mm, penché de 13°)"
+],
+"geometrique": [
+1.0,
+"reposé à 7 mm"
+],
+"rl": [
+1.0,
+"reposé à 15 mm"
+],
+"q": 0.9989319443702698
+},
+{
+"graine": 214,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (24 mm, penché de 0°)"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9929473400115967
+},
+{
+"graine": 216,
+"famille": "etoile",
+"hasard": [
+1.0,
+"reposé à 7 mm"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (34 mm, penché de 6°)"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9935000538825989
+},
+{
+"graine": 218,
+"famille": "etoile",
+"hasard": [
+1.0,
+"reposé à 7 mm"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (20 mm, penché de 0°)"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 12 mm"
+],
+"q": 0.9988425970077515
+},
+{
+"graine": 220,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 24 mm)"
+],
+"q": 0.9963387250900269
+},
+{
+"graine": 222,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9999407529830933
+},
+{
+"graine": 224,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 6 mm"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (86 mm, penché de 90°)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (373 mm, penché de 90°)"
+],
+"q": 0.9998558759689331
+},
+{
+"graine": 226,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 2 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9954257607460022
+},
+{
+"graine": 228,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 9 mm)"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9963985681533813
+},
+{
+"graine": 230,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (273 mm, penché de 90°)"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9999765157699585
+},
+{
+"graine": 232,
+"famille": "spray",
+"hasard": [
+0.0,
+"main dans l'objet au départ"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 7 mm"
+],
+"rl": [
+1.0,
+"reposé à 8 mm"
+],
+"q": 0.9999964237213135
+},
+{
+"graine": 234,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (24 mm, penché de 0°)"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 39 mm)"
+],
+"q": 0.9874326586723328
+},
+{
+"graine": 236,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (25 mm, penché de 91°)"
+],
+"rl": [
+1.0,
+"reposé à 8 mm"
+],
+"q": 0.9999961853027344
+},
+{
+"graine": 238,
+"famille": "etoile",
+"hasard": [
+1.0,
+"reposé à 12 mm"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 7 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9987003803253174
+},
+{
+"graine": 240,
+"famille": "etoile",
+"hasard": [
+0.4,
+"tenu, mal reposé (32 mm, penché de 10°)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (46 mm, penché de 14°)"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9689712524414062
+},
+{
+"graine": 242,
+"famille": "mug",
+"hasard": [
+1.0,
+"reposé à 11 mm"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9868642687797546
+},
+{
+"graine": 244,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 6 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9918118715286255
+},
+{
+"graine": 246,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (24 mm, penché de 0°)"
+],
+"q": 0.9999877214431763
+},
+{
+"graine": 248,
+"famille": "spray",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (27 mm, penché de 0°)"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9999958276748657
+},
+{
+"graine": 250,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 6 mm)"
+],
+"centre": [
+1.0,
+"reposé à 9 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 11 mm"
+],
+"q": 0.9970019459724426
+},
+{
+"graine": 252,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 49 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (42 mm, penché de 12°)"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 0 mm"
+],
+"q": 0.9954311847686768
+},
+{
+"graine": 254,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (52 mm, penché de 1°)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (108 mm, penché de 77°)"
+],
+"q": 0.9999626874923706
+},
+{
+"graine": 256,
+"famille": "etoile",
+"hasard": [
+1.0,
+"reposé à 4 mm"
+],
+"centre": [
+1.0,
+"reposé à 14 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 8 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9962847232818604
+},
+{
+"graine": 258,
+"famille": "spray",
+"hasard": [
+0.4,
+"tenu, mal reposé (353 mm, penché de 90°)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (365 mm, penché de 90°)"
+],
+"q": 0.9999728202819824
+},
+{
+"graine": 260,
+"famille": "spray",
+"hasard": [
+0.4,
+"tenu, mal reposé (58 mm, penché de 0°)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 9 mm"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.999992847442627
+},
+{
+"graine": 262,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 4 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (39 mm, penché de 11°)"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9969303011894226
+},
+{
+"graine": 264,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (229 mm, penché de 90°)"
+],
+"rl": [
+1.0,
+"reposé à 9 mm"
+],
+"q": 0.9999921321868896
+},
+{
+"graine": 266,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (41 mm, penché de 12°)"
+],
+"geometrique": [
+1.0,
+"reposé à 13 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.997568666934967
+},
+{
+"graine": 268,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (258 mm, penché de 96°)"
+],
+"geometrique": [
+1.0,
+"reposé à 10 mm"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9999663829803467
+},
+{
+"graine": 270,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9954168796539307
+},
+{
+"graine": 272,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 9 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9990888833999634
+},
+{
+"graine": 274,
+"famille": "spray",
+"hasard": [
+0.0,
+"main dans l'objet au départ"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9999769926071167
+},
+{
+"graine": 276,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 3 mm)"
+],
+"centre": [
+1.0,
+"reposé à 6 mm"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (39 mm, penché de 0°)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9919251799583435
+},
+{
+"graine": 278,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9982428550720215
+},
+{
+"graine": 280,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.998706579208374
+},
+{
+"graine": 282,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 10 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 7 mm"
+],
+"rl": [
+1.0,
+"reposé à 10 mm"
+],
+"q": 0.9917272329330444
+},
+{
+"graine": 284,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9357163310050964
+},
+{
+"graine": 286,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (17 mm, penché de 17°)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (29 mm, penché de 0°)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (50 mm, penché de 4°)"
+],
+"q": 0.9981603026390076
+},
+{
+"graine": 288,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 13 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 11 mm"
+],
+"rl": [
+1.0,
+"reposé à 9 mm"
+],
+"q": 0.9999856948852539
+},
+{
+"graine": 290,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (370 mm, penché de 90°)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9999603033065796
+},
+{
+"graine": 292,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (41 mm, penché de 10°)"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9883268475532532
+},
+{
+"graine": 294,
+"famille": "spray",
+"hasard": [
+1.0,
+"reposé à 9 mm"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 8 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.999992847442627
+},
+{
+"graine": 296,
+"famille": "mug",
+"hasard": [
+1.0,
+"reposé à 9 mm"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9925243258476257
+},
+{
+"graine": 298,
+"famille": "spray",
+"hasard": [
+0.4,
+"tenu, mal reposé (21 mm, penché de 0°)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 16 mm"
+],
+"rl": [
+1.0,
+"reposé à 10 mm"
+],
+"q": 0.9999345541000366
+},
+{
+"graine": 1,
+"famille": "mug",
+"hasard": [
+0.4,
+"tenu, mal reposé (41 mm, penché de 3°)"
+],
+"centre": [
+1.0,
+"reposé à 6 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9922167062759399
+},
+{
+"graine": 3,
+"famille": "spray",
+"hasard": [
+0.4,
+"tenu, mal reposé (22 mm, penché de 0°)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 7 mm"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9999938011169434
+},
+{
+"graine": 5,
+"famille": "mug",
+"hasard": [
+1.0,
+"reposé à 9 mm"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9919490814208984
+},
+{
+"graine": 7,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 8 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 8 mm"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (23 mm, penché de 0°)"
+],
+"q": 0.9999572038650513
+},
+{
+"graine": 9,
+"famille": "etoile",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+0.0,
+"raté"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9989770650863647
+},
+{
+"graine": 11,
+"famille": "spray",
+"hasard": [
+0.4,
+"tenu, mal reposé (29 mm, penché de 0°)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (47 mm, penché de 1°)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (63 mm, penché de 9°)"
+],
+"q": 0.9999877214431763
+},
+{
+"graine": 13,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 8 mm"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (472 mm, penché de 90°)"
+],
+"q": 0.9999731779098511
+},
+{
+"graine": 15,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (179 mm, penché de 90°)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (300 mm, penché de 90°)"
+],
+"q": 0.9999827146530151
+},
+{
+"graine": 17,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 8 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.998386025428772
+},
+{
+"graine": 19,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (46 mm, penché de 14°)"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9964247345924377
+},
+{
+"graine": 21,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 7 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9853927493095398
+},
+{
+"graine": 23,
+"famille": "mug",
+"hasard": [
+0.4,
+"tenu, mal reposé (23 mm, penché de 0°)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9802443981170654
+},
+{
+"graine": 25,
+"famille": "etoile",
+"hasard": [
+1.0,
+"reposé à 13 mm"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (48 mm, penché de 90°)"
+],
+"geometrique": [
+1.0,
+"reposé à 8 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9991806149482727
+},
+{
+"graine": 27,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 6 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9982118606567383
+},
+{
+"graine": 29,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (52 mm, penché de 14°)"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9958744645118713
+},
+{
+"graine": 31,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (36 mm, penché de 0°)"
+],
+"geometrique": [
+1.0,
+"reposé à 10 mm"
+],
+"rl": [
+1.0,
+"reposé à 9 mm"
+],
+"q": 0.999976634979248
+},
+{
+"graine": 33,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 2 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (37 mm, penché de 14°)"
+],
+"q": 0.9954656958580017
+},
+{
+"graine": 35,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9986157417297363
+},
+{
+"graine": 37,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 16 mm"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (181 mm, penché de 90°)"
+],
+"q": 0.9999879598617554
+},
+{
+"graine": 39,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (259 mm, penché de 90°)"
+],
+"q": 0.9999589920043945
+},
+{
+"graine": 41,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 8 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 8 mm"
+],
+"q": 0.9999788999557495
+},
+{
+"graine": 43,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (27 mm, penché de 74°)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (48 mm, penché de 11°)"
+],
+"q": 0.9902104139328003
+},
+{
+"graine": 45,
+"famille": "mug",
+"hasard": [
+0.4,
+"tenu, mal reposé (25 mm, penché de 8°)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 5 mm)"
+],
+"q": 0.9985815286636353
+},
+{
+"graine": 47,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (34 mm, penché de 6°)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (54 mm, penché de 0°)"
+],
+"q": 0.972088098526001
+},
+{
+"graine": 49,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 2 mm)"
+],
+"centre": [
+1.0,
+"reposé à 11 mm"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (375 mm, penché de 117°)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (22 mm, penché de 3°)"
+],
+"q": 0.9999698400497437
+},
+{
+"graine": 51,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9999121427536011
+},
+{
+"graine": 53,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9984837174415588
+},
+{
+"graine": 55,
+"famille": "mug",
+"hasard": [
+0.4,
+"tenu, mal reposé (21 mm, penché de 7°)"
+],
+"centre": [
+1.0,
+"reposé à 7 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 2 mm)"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9996453523635864
+},
+{
+"graine": 57,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.967828631401062
+},
+{
+"graine": 59,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 4 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9999921321868896
+},
+{
+"graine": 61,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (68 mm, penché de 90°)"
+],
+"rl": [
+1.0,
+"reposé à 0 mm"
+],
+"q": 0.9999732971191406
+},
+{
+"graine": 63,
+"famille": "etoile",
+"hasard": [
+1.0,
+"reposé à 11 mm"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (23 mm, penché de 0°)"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9957418441772461
+},
+{
+"graine": 65,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (37 mm, penché de 0°)"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9984121322631836
+},
+{
+"graine": 67,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 11 mm"
+],
+"q": 0.9969943761825562
+},
+{
+"graine": 69,
+"famille": "spray",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (146 mm, penché de 90°)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (491 mm, penché de 90°)"
+],
+"q": 0.9999856948852539
+},
+{
+"graine": 71,
+"famille": "etoile",
+"hasard": [
+1.0,
+"reposé à 2 mm"
+],
+"centre": [
+1.0,
+"reposé à 14 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 7 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9957200884819031
+},
+{
+"graine": 73,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 9 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9884802103042603
+},
+{
+"graine": 75,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 8 mm"
+],
+"q": 0.9999784231185913
+},
+{
+"graine": 77,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (37 mm, penché de 20°)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 2 mm)"
+],
+"q": 0.9950098991394043
+},
+{
+"graine": 79,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 6 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 11 mm"
+],
+"q": 0.9986481070518494
+},
+{
+"graine": 81,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+1.0,
+"reposé à 8 mm"
+],
+"q": 0.9914041757583618
+},
+{
+"graine": 83,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (32 mm, penché de 8°)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 2 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (28 mm, penché de 15°)"
+],
+"q": 0.9917066097259521
+},
+{
+"graine": 85,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (38 mm, penché de 10°)"
+],
+"geometrique": [
+1.0,
+"reposé à 9 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9960241317749023
+},
+{
+"graine": 87,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 8 mm"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (107 mm, penché de 29°)"
+],
+"rl": [
+1.0,
+"reposé à 9 mm"
+],
+"q": 0.9999908208847046
+},
+{
+"graine": 89,
+"famille": "mug",
+"hasard": [
+0.4,
+"tenu, mal reposé (60 mm, penché de 13°)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (88 mm, penché de 90°)"
+],
+"q": 0.9943389296531677
+},
+{
+"graine": 91,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (31 mm, penché de 18°)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"rl": [
+1.0,
+"reposé à 11 mm"
+],
+"q": 0.9910622835159302
+},
+{
+"graine": 93,
+"famille": "spray",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+1.0,
+"reposé à 9 mm"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (233 mm, penché de 90°)"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9999581575393677
+},
+{
+"graine": 95,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 8 mm"
+],
+"rl": [
+1.0,
+"reposé à 10 mm"
+],
+"q": 0.9999208450317383
+},
+{
+"graine": 97,
+"famille": "spray",
+"hasard": [
+1.0,
+"reposé à 8 mm"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (228 mm, penché de 90°)"
+],
+"q": 0.9999591112136841
+},
+{
+"graine": 99,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"raté"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"lâché pendant le déplacement"
+],
+"q": 0.997552216053009
+},
+{
+"graine": 101,
+"famille": "etoile",
+"hasard": [
+1.0,
+"reposé à 14 mm"
+],
+"centre": [
+1.0,
+"reposé à 9 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 7 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9981527924537659
+},
+{
+"graine": 103,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 18 mm"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (95 mm, penché de 90°)"
+],
+"rl": [
+1.0,
+"reposé à 11 mm"
+],
+"q": 0.999974250793457
+},
+{
+"graine": 105,
+"famille": "mug",
+"hasard": [
+1.0,
+"reposé à 7 mm"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 2 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9985264539718628
+},
+{
+"graine": 107,
+"famille": "etoile",
+"hasard": [
+0.4,
+"tenu, mal reposé (29 mm, penché de 0°)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (34 mm, penché de 13°)"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9980455636978149
+},
+{
+"graine": 109,
+"famille": "mug",
+"hasard": [
+1.0,
+"reposé à 17 mm"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+0.0,
+"lâché pendant le déplacement"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (35 mm, penché de 13°)"
+],
+"q": 0.9917478561401367
+},
+{
+"graine": 111,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 10 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 11 mm"
+],
+"rl": [
+1.0,
+"reposé à 9 mm"
+],
+"q": 0.9999631643295288
+},
+{
+"graine": 113,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.998439610004425
+},
+{
+"graine": 115,
+"famille": "mug",
+"hasard": [
+0.0,
+"lâché pendant le déplacement"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (28 mm, penché de 13°)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (27 mm, penché de 4°)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9896947145462036
+},
+{
+"graine": 117,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (9 mm, penché de 11°)"
+],
+"geometrique": [
+1.0,
+"reposé à 12 mm"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"q": 0.9876078963279724
+},
+{
+"graine": 119,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (24 mm, penché de 11°)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9958694577217102
+},
+{
+"graine": 121,
+"famille": "mug",
+"hasard": [
+0.0,
+"lâché pendant le déplacement"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 3 mm)"
+],
+"q": 0.999243974685669
+},
+{
+"graine": 123,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (41 mm, penché de 12°)"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9947922825813293
+},
+{
+"graine": 125,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.999954342842102
+},
+{
+"graine": 127,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 21 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9996627569198608
+},
+{
+"graine": 129,
+"famille": "spray",
+"hasard": [
+0.0,
+"lâché pendant le déplacement"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9998846054077148
+},
+{
+"graine": 131,
+"famille": "etoile",
+"hasard": [
+1.0,
+"reposé à 19 mm"
+],
+"centre": [
+1.0,
+"reposé à 6 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9998944997787476
+},
+{
+"graine": 133,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 7 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9997722506523132
+},
+{
+"graine": 135,
+"famille": "spray",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+1.0,
+"reposé à 6 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 14 mm"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (52 mm, penché de 1°)"
+],
+"q": 0.999897837638855
+},
+{
+"graine": 137,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (45 mm, penché de 0°)"
+],
+"q": 0.9999700784683228
+},
+{
+"graine": 139,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (290 mm, penché de 90°)"
+],
+"rl": [
+1.0,
+"reposé à 10 mm"
+],
+"q": 0.9999761581420898
+},
+{
+"graine": 141,
+"famille": "mug",
+"hasard": [
+1.0,
+"reposé à 14 mm"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (10 mm, penché de 13°)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (9 mm, penché de 12°)"
+],
+"rl": [
+1.0,
+"reposé à 11 mm"
+],
+"q": 0.9966764450073242
+},
+{
+"graine": 143,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (42 mm, penché de 14°)"
+],
+"geometrique": [
+1.0,
+"reposé à 9 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.991216778755188
+},
+{
+"graine": 145,
+"famille": "etoile",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+1.0,
+"reposé à 9 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 0 mm"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9896288514137268
+},
+{
+"graine": 147,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 20 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 11 mm"
+],
+"q": 0.998928964138031
+},
+{
+"graine": 149,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 9 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 9 mm"
+],
+"q": 0.9984936714172363
+},
+{
+"graine": 151,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (44 mm, penché de 12°)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"q": 0.9999454021453857
+},
+{
+"graine": 153,
+"famille": "mug",
+"hasard": [
+1.0,
+"reposé à 15 mm"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9908449053764343
+},
+{
+"graine": 155,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (148 mm, penché de 90°)"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9999934434890747
+},
+{
+"graine": 157,
+"famille": "etoile",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (53 mm, penché de 12°)"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9996095299720764
+},
+{
+"graine": 159,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 7 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 8 mm"
+],
+"rl": [
+1.0,
+"reposé à 7 mm"
+],
+"q": 0.9999933242797852
+},
+{
+"graine": 161,
+"famille": "etoile",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (54 mm, penché de 14°)"
+],
+"geometrique": [
+1.0,
+"reposé à 10 mm"
+],
+"rl": [
+1.0,
+"reposé à 11 mm"
+],
+"q": 0.9986334443092346
+},
+{
+"graine": 163,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (107 mm, penché de 90°)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (78 mm, penché de 70°)"
+],
+"q": 0.999975323677063
+},
+{
+"graine": 165,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (229 mm, penché de 90°)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (329 mm, penché de 90°)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (145 mm, penché de 90°)"
+],
+"q": 0.9999827146530151
+},
+{
+"graine": 167,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (88 mm, penché de 92°)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9999946355819702
+},
+{
+"graine": 169,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9892826080322266
+},
+{
+"graine": 171,
+"famille": "etoile",
+"hasard": [
+1.0,
+"reposé à 10 mm"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (46 mm, penché de 12°)"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9986404776573181
+},
+{
+"graine": 173,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (39 mm, penché de 4°)"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9978724718093872
+},
+{
+"graine": 175,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 7 mm"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (352 mm, penché de 90°)"
+],
+"q": 0.9999631643295288
+},
+{
+"graine": 177,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (12 mm, penché de 11°)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9942907094955444
+},
+{
+"graine": 179,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"raté"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9980814456939697
+},
+{
+"graine": 181,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (391 mm, penché de 87°)"
+],
+"q": 0.9999810457229614
+},
+{
+"graine": 183,
+"famille": "spray",
+"hasard": [
+1.0,
+"reposé à 11 mm"
+],
+"centre": [
+1.0,
+"reposé à 11 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 10 mm"
+],
+"rl": [
+1.0,
+"reposé à 10 mm"
+],
+"q": 0.9999780654907227
+},
+{
+"graine": 185,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 5 mm)"
+],
+"q": 0.9981473684310913
+},
+{
+"graine": 187,
+"famille": "mug",
+"hasard": [
+1.0,
+"reposé à 6 mm"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (67 mm, penché de 90°)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9935025572776794
+},
+{
+"graine": 189,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 8 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 9 mm"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9999532699584961
+},
+{
+"graine": 191,
+"famille": "spray",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 9 mm"
+],
+"rl": [
+1.0,
+"reposé à 9 mm"
+],
+"q": 0.9999738931655884
+},
+{
+"graine": 193,
+"famille": "etoile",
+"hasard": [
+1.0,
+"reposé à 4 mm"
+],
+"centre": [
+1.0,
+"reposé à 7 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 10 mm"
+],
+"q": 0.998138427734375
+},
+{
+"graine": 195,
+"famille": "spray",
+"hasard": [
+1.0,
+"reposé à 4 mm"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9999561309814453
+},
+{
+"graine": 197,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 4 mm)"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"q": 0.9931024312973022
+},
+{
+"graine": 199,
+"famille": "mug",
+"hasard": [
+1.0,
+"reposé à 6 mm"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 17 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9839252233505249
+},
+{
+"graine": 201,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (455 mm, penché de 90°)"
+],
+"q": 0.999963641166687
+},
+{
+"graine": 203,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (30 mm, penché de 0°)"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+1.0,
+"reposé à 13 mm"
+],
+"q": 0.9928091764450073
+},
+{
+"graine": 205,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (39 mm, penché de 12°)"
+],
+"geometrique": [
+1.0,
+"reposé à 7 mm"
+],
+"rl": [
+1.0,
+"reposé à 10 mm"
+],
+"q": 0.9804885387420654
+},
+{
+"graine": 207,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (43 mm, penché de 10°)"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9981198906898499
+},
+{
+"graine": 209,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"raté"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9990518689155579
+},
+{
+"graine": 211,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (36 mm, penché de 10°)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 3 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"q": 0.9973517656326294
+},
+{
+"graine": 213,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 2 mm)"
+],
+"centre": [
+1.0,
+"reposé à 8 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9960606694221497
+},
+{
+"graine": 215,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 16 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9989087581634521
+},
+{
+"graine": 217,
+"famille": "etoile",
+"hasard": [
+0.4,
+"tenu, mal reposé (23 mm, penché de 0°)"
+],
+"centre": [
+1.0,
+"reposé à 11 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 6 mm"
+],
+"q": 0.9937562942504883
+},
+{
+"graine": 219,
+"famille": "spray",
+"hasard": [
+1.0,
+"reposé à 14 mm"
+],
+"centre": [
+1.0,
+"reposé à 10 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 12 mm"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (221 mm, penché de 61°)"
+],
+"q": 0.999983549118042
+},
+{
+"graine": 221,
+"famille": "spray",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9997764229774475
+},
+{
+"graine": 223,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9961756467819214
+},
+{
+"graine": 225,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (99 mm, penché de 27°)"
+],
+"geometrique": [
+1.0,
+"reposé à 5 mm"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (24 mm, penché de 0°)"
+],
+"q": 0.9999535083770752
+},
+{
+"graine": 227,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 9 mm"
+],
+"rl": [
+1.0,
+"reposé à 9 mm"
+],
+"q": 0.9999333620071411
+},
+{
+"graine": 229,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 10 mm"
+],
+"rl": [
+1.0,
+"reposé à 9 mm"
+],
+"q": 0.9999896287918091
+},
+{
+"graine": 231,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+1.0,
+"reposé à 10 mm"
+],
+"rl": [
+1.0,
+"reposé à 10 mm"
+],
+"q": 0.9999703168869019
+},
+{
+"graine": 233,
+"famille": "mug",
+"hasard": [
+0.0,
+"lâché pendant le déplacement"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"lâché pendant le déplacement"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (37 mm, penché de 0°)"
+],
+"q": 0.9868746399879456
+},
+{
+"graine": 235,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (39 mm, penché de 0°)"
+],
+"rl": [
+1.0,
+"reposé à 8 mm"
+],
+"q": 0.9884181618690491
+},
+{
+"graine": 237,
+"famille": "mug",
+"hasard": [
+0.4,
+"tenu, mal reposé (77 mm, penché de 0°)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (20 mm, penché de 5°)"
+],
+"q": 0.9985314607620239
+},
+{
+"graine": 239,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (35 mm, penché de 14°)"
+],
+"geometrique": [
+1.0,
+"reposé à 1 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.986458957195282
+},
+{
+"graine": 241,
+"famille": "mug",
+"hasard": [
+0.4,
+"tenu, mal reposé (15 mm, penché de 13°)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (39 mm, penché de 10°)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 2 mm)"
+],
+"rl": [
+1.0,
+"reposé à 15 mm"
+],
+"q": 0.9846146702766418
+},
+{
+"graine": 243,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (48 mm, penché de 5°)"
+],
+"q": 0.9995017051696777
+},
+{
+"graine": 245,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 8 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 7 mm"
+],
+"rl": [
+1.0,
+"reposé à 8 mm"
+],
+"q": 0.9999798536300659
+},
+{
+"graine": 247,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 7 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (294 mm, penché de 122°)"
+],
+"q": 0.9999731779098511
+},
+{
+"graine": 249,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 9 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 11 mm"
+],
+"rl": [
+1.0,
+"reposé à 10 mm"
+],
+"q": 0.9989321827888489
+},
+{
+"graine": 251,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 3 mm)"
+],
+"centre": [
+1.0,
+"reposé à 1 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.997534990310669
+},
+{
+"graine": 253,
+"famille": "etoile",
+"hasard": [
+0.0,
+"raté"
+],
+"centre": [
+1.0,
+"reposé à 2 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 7 mm"
+],
+"rl": [
+1.0,
+"reposé à 4 mm"
+],
+"q": 0.9987162351608276
+},
+{
+"graine": 255,
+"famille": "spray",
+"hasard": [
+1.0,
+"reposé à 8 mm"
+],
+"centre": [
+1.0,
+"reposé à 10 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 9 mm"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (377 mm, penché de 90°)"
+],
+"q": 0.9999955892562866
+},
+{
+"graine": 257,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 17 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (176 mm, penché de 90°)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (31 mm, penché de 3°)"
+],
+"q": 0.9999908208847046
+},
+{
+"graine": 259,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (23 mm, penché de 6°)"
+],
+"q": 0.9999350309371948
+},
+{
+"graine": 261,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9932007193565369
+},
+{
+"graine": 263,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (284 mm, penché de 90°)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (339 mm, penché de 90°)"
+],
+"q": 0.999961256980896
+},
+{
+"graine": 265,
+"famille": "etoile",
+"hasard": [
+0.4,
+"tenu, mal reposé (26 mm, penché de 0°)"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.9990435242652893
+},
+{
+"graine": 267,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9999473094940186
+},
+{
+"graine": 269,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (21 mm, penché de 0°)"
+],
+"geometrique": [
+0.4,
+"tenu, mal reposé (25 mm, penché de 0°)"
+],
+"rl": [
+1.0,
+"reposé à 8 mm"
+],
+"q": 0.9989965558052063
+},
+{
+"graine": 271,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 5 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 1 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 3 mm)"
+],
+"q": 0.9899356961250305
+},
+{
+"graine": 273,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 6 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9884691834449768
+},
+{
+"graine": 275,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 9 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 3 mm"
+],
+"rl": [
+1.0,
+"reposé à 2 mm"
+],
+"q": 0.9929245710372925
+},
+{
+"graine": 277,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 26 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (36 mm, penché de 9°)"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9967864751815796
+},
+{
+"graine": 279,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 3 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 7 mm"
+],
+"rl": [
+1.0,
+"reposé à 1 mm"
+],
+"q": 0.990151047706604
+},
+{
+"graine": 281,
+"famille": "spray",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (270 mm, penché de 90°)"
+],
+"geometrique": [
+1.0,
+"reposé à 10 mm"
+],
+"rl": [
+1.0,
+"reposé à 11 mm"
+],
+"q": 0.9999816417694092
+},
+{
+"graine": 283,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 9 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 6 mm"
+],
+"rl": [
+1.0,
+"reposé à 15 mm"
+],
+"q": 0.9890047907829285
+},
+{
+"graine": 285,
+"famille": "spray",
+"hasard": [
+0.4,
+"tenu, mal reposé (298 mm, penché de 90°)"
+],
+"centre": [
+1.0,
+"reposé à 10 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9999788999557495
+},
+{
+"graine": 287,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (39 mm, penché de 10°)"
+],
+"geometrique": [
+1.0,
+"reposé à 4 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9670670032501221
+},
+{
+"graine": 289,
+"famille": "etoile",
+"hasard": [
+1.0,
+"reposé à 18 mm"
+],
+"centre": [
+1.0,
+"reposé à 16 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 2 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9987757802009583
+},
+{
+"graine": 291,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 7 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.4,
+"tenu, mal reposé (39 mm, penché de 14°)"
+],
+"q": 0.99470454454422
+},
+{
+"graine": 293,
+"famille": "mug",
+"hasard": [
+1.0,
+"reposé à 17 mm"
+],
+"centre": [
+1.0,
+"reposé à 4 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 4 mm)"
+],
+"rl": [
+1.0,
+"reposé à 5 mm"
+],
+"q": 0.9957336783409119
+},
+{
+"graine": 295,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+0.4,
+"tenu, mal reposé (20 mm, penché de 11°)"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"q": 0.9933227896690369
+},
+{
+"graine": 297,
+"famille": "mug",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 6 mm"
+],
+"geometrique": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.994563639163971
+},
+{
+"graine": 299,
+"famille": "etoile",
+"hasard": [
+0.0,
+"pas tenu (poussé de 0 mm)"
+],
+"centre": [
+1.0,
+"reposé à 6 mm"
+],
+"geometrique": [
+1.0,
+"reposé à 10 mm"
+],
+"rl": [
+1.0,
+"reposé à 3 mm"
+],
+"q": 0.9996166229248047
+}
+]

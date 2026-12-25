@@ -1,0 +1,39 @@
+{
+ "rl": {
+  "xy": [
+   0.5246,
+   -0.0312
+  ],
+  "angle_deg": 135,
+  "z": 0.2534,
+  "profondeur_mm": 30.0,
+  "reussites": 0,
+  "tenus": 12,
+  "essais": 12
+ },
+ "centre": {
+  "xy": [
+   0.5296,
+   -0.0162
+  ],
+  "angle_deg": 330,
+  "z": 0.2501,
+  "profondeur_mm": 30.0,
+  "reussites": 11,
+  "tenus": 12,
+  "essais": 12
+ },
+ "geometrique": {
+  "xy": [
+   0.5046,
+   -0.0412
+  ],
+  "angle_deg": 30,
+  "z": 0.2457,
+  "profondeur_mm": 30.0,
+  "reussites": 0,
+  "tenus": 0,
+  "essais": 12
+ },
+ "q_rl": 0.9994284510612488
+}

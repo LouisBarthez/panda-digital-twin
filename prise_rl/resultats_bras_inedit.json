@@ -1,0 +1,782 @@
+[
+{
+"famille": "mug",
+"premier": [
+0.4,
+"tenu, mal reposé (penché 12°, 16 mm)",
+126.75245193100838
+],
+"moins_tourne": [
+1.0,
+"reposé debout (4 mm)",
+8.816713071300851
+]
+},
+{
+"famille": "mug",
+"premier": [
+1.0,
+"reposé debout (8 mm)",
+3.7270021820985044
+],
+"moins_tourne": [
+1.0,
+"reposé debout (8 mm)",
+3.7270021820985044
+]
+},
+{
+"famille": "mug",
+"premier": [
+1.0,
+"reposé debout (13 mm)",
+55.51480096653079
+],
+"moins_tourne": [
+1.0,
+"reposé debout (17 mm)",
+13.702261934582584
+]
+},
+{
+"famille": "etoile",
+"premier": [
+1.0,
+"reposé debout (3 mm)",
+142.4090244814254
+],
+"moins_tourne": [
+1.0,
+"reposé debout (3 mm)",
+10.666784408506032
+]
+},
+{
+"famille": "mug",
+"premier": [
+0.0,
+"pas tenu",
+136.11851869595128
+],
+"moins_tourne": [
+0.0,
+"pas tenu",
+5.21170032899377
+]
+},
+{
+"famille": "spray",
+"premier": [
+0.4,
+"tenu, mal reposé (penché 0°, 25 mm)",
+88.89630685751811
+],
+"moins_tourne": [
+1.0,
+"reposé debout (13 mm)",
+54.811659748506735
+]
+},
+{
+"famille": "etoile",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+161.70163152613313
+],
+"moins_tourne": [
+1.0,
+"reposé debout (3 mm)",
+0.025453003738903194
+]
+},
+{
+"famille": "spray",
+"premier": [
+1.0,
+"reposé debout (9 mm)",
+80.9448112904693
+],
+"moins_tourne": [
+0.4,
+"tenu, mal reposé (penché 0°, 21 mm)",
+65.70511819824554
+]
+},
+{
+"famille": "etoile",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+33.779021032058516
+],
+"moins_tourne": [
+1.0,
+"reposé debout (2 mm)",
+8.48427224957203
+]
+},
+{
+"famille": "spray",
+"premier": [
+1.0,
+"reposé debout (13 mm)",
+135.38831756631618
+],
+"moins_tourne": [
+1.0,
+"reposé debout (12 mm)",
+15.447044992757572
+]
+},
+{
+"famille": "spray",
+"premier": [
+1.0,
+"reposé debout (8 mm)",
+122.88321359434353
+],
+"moins_tourne": [
+0.4,
+"tenu, mal reposé (penché 101°, 91 mm)",
+56.097827658019426
+]
+},
+{
+"famille": "etoile",
+"premier": [
+1.0,
+"reposé debout (1 mm)",
+112.1523959250595
+],
+"moins_tourne": [
+1.0,
+"reposé debout (1 mm)",
+10.13264688752251
+]
+},
+{
+"famille": "mug",
+"premier": [
+1.0,
+"reposé debout (3 mm)",
+105.22754849876877
+],
+"moins_tourne": [
+1.0,
+"reposé debout (9 mm)",
+7.3746836094401775
+]
+},
+{
+"famille": "etoile",
+"premier": [
+0.0,
+"pas tenu",
+106.56266985633646
+],
+"moins_tourne": [
+0.0,
+"pas tenu",
+0.07764420571668494
+]
+},
+{
+"famille": "spray",
+"premier": [
+0.4,
+"tenu, mal reposé (penché 102°, 154 mm)",
+15.520872413594702
+],
+"moins_tourne": [
+0.4,
+"tenu, mal reposé (penché 2°, 21 mm)",
+1.3863224362063076
+]
+},
+{
+"famille": "mug",
+"premier": [
+1.0,
+"reposé debout (4 mm)",
+86.63649899819862
+],
+"moins_tourne": [
+1.0,
+"reposé debout (15 mm)",
+1.227052631067782
+]
+},
+{
+"famille": "mug",
+"premier": [
+0.4,
+"tenu, mal reposé (penché 11°, 16 mm)",
+11.999884955881802
+],
+"moins_tourne": [
+1.0,
+"reposé debout (4 mm)",
+4.53981903720314
+]
+},
+{
+"famille": "spray",
+"premier": [
+1.0,
+"reposé debout (8 mm)",
+164.51357749029535
+],
+"moins_tourne": [
+0.4,
+"tenu, mal reposé (penché 49°, 217 mm)",
+12.66243097260079
+]
+},
+{
+"famille": "mug",
+"premier": [
+0.4,
+"tenu, mal reposé (penché 12°, 19 mm)",
+68.96539607386606
+],
+"moins_tourne": [
+1.0,
+"reposé debout (5 mm)",
+41.28277155522871
+]
+},
+{
+"famille": "spray",
+"premier": [
+0.4,
+"tenu, mal reposé (penché 11°, 51 mm)",
+26.363454691208403
+],
+"moins_tourne": [
+0.4,
+"tenu, mal reposé (penché 0°, 37 mm)",
+10.633394663454666
+]
+},
+{
+"famille": "mug",
+"premier": [
+0.4,
+"tenu, mal reposé (penché 11°, 10 mm)",
+96.84064932012957
+],
+"moins_tourne": [
+1.0,
+"reposé debout (2 mm)",
+3.4890792975582525
+]
+},
+{
+"famille": "mug",
+"premier": [
+1.0,
+"reposé debout (15 mm)",
+16.255801095162763
+],
+"moins_tourne": [
+1.0,
+"reposé debout (4 mm)",
+1.7200620574614576
+]
+},
+{
+"famille": "etoile",
+"premier": [
+1.0,
+"reposé debout (1 mm)",
+112.7890146953054
+],
+"moins_tourne": [
+1.0,
+"reposé debout (2 mm)",
+7.143093307614659
+]
+},
+{
+"famille": "spray",
+"premier": [
+1.0,
+"reposé debout (9 mm)",
+125.74793937205303
+],
+"moins_tourne": [
+1.0,
+"reposé debout (1 mm)",
+38.96937418291155
+]
+},
+{
+"famille": "etoile",
+"premier": [
+1.0,
+"reposé debout (1 mm)",
+170.48515538410464
+],
+"moins_tourne": [
+1.0,
+"reposé debout (3 mm)",
+5.266712765149034
+]
+},
+{
+"famille": "spray",
+"premier": [
+0.4,
+"tenu, mal reposé (penché 96°, 107 mm)",
+1.2366759957649878
+],
+"moins_tourne": [
+0.4,
+"tenu, mal reposé (penché 0°, 32 mm)",
+0.6924991466146883
+]
+},
+{
+"famille": "etoile",
+"premier": [
+1.0,
+"reposé debout (1 mm)",
+44.18382275958245
+],
+"moins_tourne": [
+0.0,
+"pas tenu",
+0.6479045435407192
+]
+},
+{
+"famille": "etoile",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+66.75995448098182
+],
+"moins_tourne": [
+1.0,
+"reposé debout (3 mm)",
+1.291411682598327
+]
+},
+{
+"famille": "etoile",
+"premier": [
+0.4,
+"tenu, mal reposé (penché 14°, 35 mm)",
+129.3475946527591
+],
+"moins_tourne": [
+1.0,
+"reposé debout (1 mm)",
+1.8124169940668577
+]
+},
+{
+"famille": "mug",
+"premier": [
+0.4,
+"tenu, mal reposé (penché 9°, 30 mm)",
+99.13334503078116
+],
+"moins_tourne": [
+1.0,
+"reposé debout (6 mm)",
+27.54265565383088
+]
+},
+{
+"famille": "mug",
+"premier": [
+1.0,
+"reposé debout (6 mm)",
+84.11512467071833
+],
+"moins_tourne": [
+1.0,
+"reposé debout (9 mm)",
+21.099583582264906
+]
+},
+{
+"famille": "etoile",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+63.25349402075674
+],
+"moins_tourne": [
+1.0,
+"reposé debout (2 mm)",
+13.798995646588049
+]
+},
+{
+"famille": "etoile",
+"premier": [
+1.0,
+"reposé debout (4 mm)",
+91.02537332245275
+],
+"moins_tourne": [
+1.0,
+"reposé debout (9 mm)",
+0.27441075908825713
+]
+},
+{
+"famille": "mug",
+"premier": [
+0.4,
+"tenu, mal reposé (penché 10°, 23 mm)",
+1.6987507857480915
+],
+"moins_tourne": [
+0.4,
+"tenu, mal reposé (penché 10°, 23 mm)",
+1.6987507857480915
+]
+},
+{
+"famille": "etoile",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+94.07906259771062
+],
+"moins_tourne": [
+1.0,
+"reposé debout (2 mm)",
+8.41108722888761
+]
+},
+{
+"famille": "mug",
+"premier": [
+1.0,
+"reposé debout (5 mm)",
+99.79181720066703
+],
+"moins_tourne": [
+1.0,
+"reposé debout (4 mm)",
+6.140016686765836
+]
+},
+{
+"famille": "mug",
+"premier": [
+0.4,
+"tenu, mal reposé (penché 10°, 8 mm)",
+26.60213041097708
+],
+"moins_tourne": [
+1.0,
+"reposé debout (5 mm)",
+3.579140651819349
+]
+},
+{
+"famille": "spray",
+"premier": [
+0.4,
+"tenu, mal reposé (penché 21°, 84 mm)",
+33.75286779286376
+],
+"moins_tourne": [
+0.4,
+"tenu, mal reposé (penché 27°, 105 mm)",
+17.23606891373788
+]
+},
+{
+"famille": "mug",
+"premier": [
+0.4,
+"tenu, mal reposé (penché 12°, 12 mm)",
+77.0568961258251
+],
+"moins_tourne": [
+1.0,
+"reposé debout (7 mm)",
+19.970705641516147
+]
+},
+{
+"famille": "etoile",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+7.050026444708318
+],
+"moins_tourne": [
+1.0,
+"reposé debout (2 mm)",
+6.136133814767281
+]
+},
+{
+"famille": "mug",
+"premier": [
+1.0,
+"reposé debout (3 mm)",
+5.931498481362938
+],
+"moins_tourne": [
+1.0,
+"reposé debout (3 mm)",
+5.931498481362938
+]
+},
+{
+"famille": "mug",
+"premier": [
+1.0,
+"reposé debout (13 mm)",
+161.28105822513396
+],
+"moins_tourne": [
+0.4,
+"tenu, mal reposé (penché 10°, 23 mm)",
+86.82498787893844
+]
+},
+{
+"famille": "etoile",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+144.01058224174471
+],
+"moins_tourne": [
+1.0,
+"reposé debout (1 mm)",
+0.44163743847621884
+]
+},
+{
+"famille": "etoile",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+11.987504297547895
+],
+"moins_tourne": [
+1.0,
+"reposé debout (2 mm)",
+2.4874128258482107
+]
+},
+{
+"famille": "etoile",
+"premier": [
+1.0,
+"reposé debout (1 mm)",
+86.35795802565642
+],
+"moins_tourne": [
+0.4,
+"tenu, mal reposé (penché 13°, 27 mm)",
+23.701337735275324
+]
+},
+{
+"famille": "spray",
+"premier": [
+1.0,
+"reposé debout (7 mm)",
+140.88924053626695
+],
+"moins_tourne": [
+0.4,
+"tenu, mal reposé (penché 34°, 149 mm)",
+39.202743790156916
+]
+},
+{
+"famille": "etoile",
+"premier": [
+0.4,
+"tenu, mal reposé (penché 15°, 31 mm)",
+140.19120879690496
+],
+"moins_tourne": [
+1.0,
+"reposé debout (2 mm)",
+5.284216351084969
+]
+},
+{
+"famille": "spray",
+"premier": [
+0.4,
+"tenu, mal reposé (penché 0°, 29 mm)",
+74.15437098132053
+],
+"moins_tourne": [
+0.4,
+"tenu, mal reposé (penché 0°, 21 mm)",
+56.797224519985164
+]
+},
+{
+"famille": "spray",
+"premier": [
+1.0,
+"reposé debout (10 mm)",
+9.599396069468623
+],
+"moins_tourne": [
+0.4,
+"tenu, mal reposé (penché 0°, 36 mm)",
+6.22381021365966
+]
+},
+{
+"famille": "etoile",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+162.4475660337658
+],
+"moins_tourne": [
+1.0,
+"reposé debout (2 mm)",
+4.103051631279447
+]
+},
+{
+"famille": "etoile",
+"premier": [
+1.0,
+"reposé debout (3 mm)",
+78.87630446807178
+],
+"moins_tourne": [
+1.0,
+"reposé debout (5 mm)",
+5.487632281431492
+]
+},
+{
+"famille": "etoile",
+"premier": [
+1.0,
+"reposé debout (2 mm)",
+36.1399637247005
+],
+"moins_tourne": [
+0.0,
+"pas tenu",
+22.13211100534459
+]
+},
+{
+"famille": "etoile",
+"premier": [
+1.0,
+"reposé debout (1 mm)",
+60.460894542220785
+],
+"moins_tourne": [
+1.0,
+"reposé debout (2 mm)",
+13.61394086636265
+]
+},
+{
+"famille": "mug",
+"premier": [
+0.4,
+"tenu, mal reposé (penché 11°, 29 mm)",
+1.5614908527680498
+],
+"moins_tourne": [
+0.4,
+"tenu, mal reposé (penché 11°, 29 mm)",
+1.5614908527680498
+]
+},
+{
+"famille": "mug",
+"premier": [
+1.0,
+"reposé debout (3 mm)",
+127.97024809832737
+],
+"moins_tourne": [
+1.0,
+"reposé debout (6 mm)",
+3.8578510608033283
+]
+},
+{
+"famille": "mug",
+"premier": [
+1.0,
+"reposé debout (6 mm)",
+33.623545795600116
+],
+"moins_tourne": [
+0.4,
+"tenu, mal reposé (penché 11°, 18 mm)",
+25.416422150533453
+]
+},
+{
+"famille": "mug",
+"premier": [
+0.4,
+"tenu, mal reposé (penché 11°, 14 mm)",
+36.704742945782414
+],
+"moins_tourne": [
+1.0,
+"reposé debout (12 mm)",
+6.344760308104192
+]
+},
+{
+"famille": "spray",
+"premier": [
+0.4,
+"tenu, mal reposé (penché 97°, 48 mm)",
+158.53218305175045
+],
+"moins_tourne": [
+0.4,
+"tenu, mal reposé (penché 97°, 150 mm)",
+5.556074744364832
+]
+},
+{
+"famille": "mug",
+"premier": [
+1.0,
+"reposé debout (10 mm)",
+26.088442060931396
+],
+"moins_tourne": [
+0.4,
+"tenu, mal reposé (penché 11°, 18 mm)",
+3.2882211795245326
+]
+},
+{
+"famille": "spray",
+"premier": [
+1.0,
+"reposé debout (3 mm)",
+109.04614335667364
+],
+"moins_tourne": [
+0.4,
+"tenu, mal reposé (penché 0°, 23 mm)",
+54.251231271296575
+]
+}
+]

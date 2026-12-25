@@ -1,0 +1,56 @@
+[
+ {
+  "capture": "perception/d435_capture.npz",
+  "n": 60,
+  "accord_1cm_pct": 98.7485779294653,
+  "cases_differentes": 8,
+  "vu_reel_pct": 88.19444179534912,
+  "vu_sim_pct": 87.79761791229248,
+  "carte réelle": {
+   "reussis": 54,
+   "premier_essai": 46,
+   "ms_median": 17.807960510253906
+  },
+  "carte simulée": {
+   "reussis": 54,
+   "premier_essai": 50,
+   "ms_median": 17.642855644226074
+  }
+ },
+ {
+  "capture": "captures_planche/02_d435.npz",
+  "n": 60,
+  "accord_1cm_pct": 98.4126984126984,
+  "cases_differentes": 9,
+  "vu_reel_pct": 88.6904776096344,
+  "vu_sim_pct": 87.79761791229248,
+  "carte réelle": {
+   "reussis": 58,
+   "premier_essai": 57,
+   "ms_median": 13.277053833007812
+  },
+  "carte simulée": {
+   "reussis": 58,
+   "premier_essai": 58,
+   "ms_median": 13.448715209960938
+  }
+ },
+ {
+  "capture": "captures_planche/03_d435.npz",
+  "n": 60,
+  "accord_1cm_pct": 98.43561973525873,
+  "cases_differentes": 7,
+  "vu_reel_pct": 83.92857313156128,
+  "vu_sim_pct": 84.22619104385376,
+  "carte réelle": {
+   "reussis": 57,
+   "premier_essai": 54,
+   "ms_median": 14.808893203735352
+  },
+  "carte simulée": {
+   "reussis": 58,
+   "premier_essai": 53,
+   "ms_median": 15.012860298156738
+  }
+ }
+]
