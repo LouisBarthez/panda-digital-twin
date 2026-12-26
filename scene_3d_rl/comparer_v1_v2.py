@@ -9,6 +9,7 @@ for k in range(int(sys.argv[1])):
     env.L.ec_reset(0,5*10**7+k);s=env.etat(0);r={'h':float(s['ob'][:,5].max()),'direct':bool(env.L.ec_direct(0))}
     for m,p in P.items():
         ok,e,c=p.essayer(0,10,k);r[m]=c==1;r[m+'+j']=ok;r[m+'_lon']=env.etat(0)['lon'] if ok else None;env.L.ec_retour(0)
+    if k%50==49: print(f'{k+1} scènes',flush=True)
     r['ref']=env.reference(0,3000) is not None;R.append(r)
 F=[r for r in R if r['ref'] or any(r[m+'+j'] for m in P)]
 for nom,G in (('toutes',F),('bloqué',[r for r in F if not r['direct']]),('haut et bloqué',[r for r in F if not r['direct'] and r['h']>.3])):

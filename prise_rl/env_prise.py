@@ -17,7 +17,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "common"))
-from twin_scene import D435_BOX, D435_POS, RED_PLANE, build_twin_spec, red_z  # noqa: E402,F401
+from twin_scene import D435_BOX, D435_POS, RED_PLANE, build_twin_spec, centre_boitier_d435, red_z  # noqa: E402,F401
 
 N, CASE = 48, 0.005                       # carte locale 24 x 24 cm
 NA = 24                                   # orientations (15°)
@@ -203,7 +203,7 @@ def construire(formes, frottement, densite, maillage=None):
         ac.forcelimited, ac.forcerange = mujoco.mjtLimited.mjLIMITED_TRUE, [-FORCE, FORCE]
         ac.ctrllimited = mujoco.mjtLimited.mjLIMITED_FALSE
     main.add_geom(name="d435", type=mujoco.mjtGeom.mjGEOM_BOX, size=D435_BOX,
-                  pos=[D435_POS[0], D435_POS[1], D435_POS[2] - D435_BOX[2] + 0.003])
+                  pos=centre_boitier_d435())
     main.add_site(name="tcp", pos=[0, 0, TCP])
     for b in ("hand", "left_finger", "right_finger"):
         for g in s.body(b).geoms:

@@ -87,6 +87,14 @@ if os.path.exists(_p):
         _mj = json.load(_f)["mujoco"]
     D435_POS, D435_XYAXES, D435_FOVY = _mj["pos"], _mj["xyaxes"], _mj["fovy"]
     D435_CALIBREE = True
+D435_OBJECTIF = 0.0325               # l'objectif couleur est à 32,5 mm du milieu du boîtier (qui fait 90 mm)
+
+
+def centre_boitier_d435():
+    """Centre du boîtier dans le repère de la main. D435_POS est l'objectif COULEUR, pas le milieu de la caméra :
+    avant le 26/12, le boîtier (visuel et collisions) était dessiné centré sur l'objectif, donc 3 cm trop à côté."""
+    return [D435_POS[0] + D435_OBJECTIF * D435_XYAXES[0], D435_POS[1] + D435_OBJECTIF * D435_XYAXES[1],
+            D435_POS[2] - D435_BOX[2] + 0.003]
 
 # passe-câbles à côté du tag (trou dans la table rouge) : à ne jamais viser pour le cube ni la cible.
 # Mesuré au crayon le 23/11 (2 cercles de 4 points, résidus 0,1 mm) : bague Ø 91 mm, trou Ø 74 mm,
@@ -252,11 +260,11 @@ def build_twin_spec(cube_xy=(0.50, -0.10), target_xy=(0.50, 0.10), cube_yaw=0.0)
                     size=[TARGET_R, TARGET_H / 2, 0], pos=[0, 0, TARGET_H / 2],
                     rgba=RGBA_TARGET, contype=0, conaffinity=0)
 
-    # D435 au poignet (pose nominale, voir D435_POS) : caméra + boîtier visuel sans collision
+    # D435 au poignet (pose calibrée, voir D435_POS) : caméra + boîtier visuel sans collision
     hand = spec.body("hand")
     hand.add_camera(name="d435", pos=D435_POS, xyaxes=D435_XYAXES, fovy=D435_FOVY)
     hand.add_geom(name="d435_boitier", type=mujoco.mjtGeom.mjGEOM_BOX, size=D435_BOX,
-                  pos=[D435_POS[0], D435_POS[1], D435_POS[2] - D435_BOX[2] + 0.003],
+                  pos=centre_boitier_d435(),
                   rgba=[0.75, 0.75, 0.78, 1], contype=0, conaffinity=0)
 
     # webcam globale à sa pose calibrée (sténopé idéal, fovy réel)

@@ -6,7 +6,7 @@
     python jumeau/demo_il_rl.py --graine 1003 --video -> vidéo IL | RL côte à côte dans jumeau/videos/
     options : --politiques il rl expert, --vitesse 2 (accélère), --debout (seulement des planches debout)
 
-Fenêtre 3D : souris gauche = tourner, molette = zoomer. Fermer la fenêtre pour arrêter.
+Fenêtre 3D : souris gauche = tourner, molette = zoomer. S'arrête après 3 scènes (--n 10 pour plus).
 """
 import argparse
 import json
@@ -130,12 +130,14 @@ def fenetre(a):
     with viewer.launch_passive(j.model, j.data, show_left_ui=False, show_right_ui=False) as v:
         v.cam.lookat[:], v.cam.distance, v.cam.azimuth, v.cam.elevation = [.42, 0, .22], 1.75, a.azimut, -28
         k = 0
-        while v.is_running():
+        faites = 0
+        while v.is_running() and faites < a.n:
             titre, q0, vrai, vu = charger(a, k)
             k += 1
             if a.debout and vrai[3]["posture"] != "debout":
                 continue
-            print(f"\n=== {titre} : planche {vrai[3]['posture']} ===")
+            faites += 1
+            print(f"\n=== scène {faites}/{a.n}, {titre} : planche {vrai[3]['posture']} ===")
             for pol in a.politiques:
                 with v.lock():
                     v.user_scn.ngeom = 0
@@ -177,6 +179,7 @@ def main():
     ap.add_argument("--politiques", nargs="+", default=["il", "rl"], choices=list(NOMS))
     ap.add_argument("--vitesse", type=int, default=2)
     ap.add_argument("--azimut", type=float, default=150)
+    ap.add_argument("--n", type=int, default=3, help="nombre de scènes, puis le programme s'arrête")
     ap.add_argument("--debout", action="store_true")
     ap.add_argument("--video", action="store_true")
     ap.add_argument("--sortie")
