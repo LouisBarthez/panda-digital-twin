@@ -26,6 +26,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 sys.path.insert(0, os.path.join(ROOT, "common"))
+from trajectoire import DT as DT_TRAJ, rendre_continu, spline  # noqa: E402,F401
 from twin_scene import (CUBE_HALF, HOME_Q, TARGET_H, build_twin_spec,  # noqa: E402
                         hors_du_trou, red_z)
 
@@ -223,6 +224,9 @@ def _profil(s):
     return 10 * s ** 3 - 15 * s ** 4 + 6 * s ** 5       # quintique : vitesse et accélération nulles aux bouts
 
 
+ACCELERE = 3.0            # une trajectoire continue calculée à vitesse 0,1 est rejouée 3 fois plus vite dans le jumeau
+
+
 def _duree(dq):
     return float(np.abs(dq).max()) / 0.6 + 0.6           # même allure partout (~0,6 rad/s au plus)
 
@@ -267,6 +271,7 @@ def rejouer(j, q_depart, cube_xy, lacet_deg, cible_xy, etapes):
 
     yield from avancer(0.3)                               # le cube se pose
     z_cube0 = d.xpos[j.cube_b][2]
+    z_max = [z_cube0]
     q_cmd = np.array(q_depart, float)
     for e in etapes:
         if e["type"] == "q":
@@ -274,6 +279,19 @@ def rejouer(j, q_depart, cube_xy, lacet_deg, cible_xy, etapes):
             yield from avancer(_duree(q1 - q0), lambda s, q0=q0, q1=q1: q0 + _profil(s) * (q1 - q0))
             yield from avancer(0.2)
             q_cmd = q1
+        elif e["type"] == "traj":                         # trajectoire continue (common/trajectoire.py)
+            P, acc = np.asarray(e["points"]), ACCELERE * 0.1 / e.get("vitesse", 0.1)
+            T = (len(P) - 1) * DT_TRAJ
+            for t in np.arange(DT_AFFICHAGE, T / acc + DT_AFFICHAGE, DT_AFFICHAGE):
+                d.ctrl[:7] = spline(P, t * acc)
+                mujoco.mj_step(m, d, nstep=n_sub)
+                z_max[0] = max(z_max[0], d.xpos[j.cube_b][2])
+                for pb in _contacts_interdits(j):
+                    if pb not in bilan["contacts"]:
+                        bilan["contacts"].append(pb)
+                yield
+            yield from avancer(0.2)
+            q_cmd = P[-1].copy()
         elif e["type"] == "ouvrir":
             d.ctrl[7] = j.consigne_pince(e.get("largeur", LARGEUR_OUVERTE))
             yield from avancer(1.0)
@@ -284,7 +302,8 @@ def rejouer(j, q_depart, cube_xy, lacet_deg, cible_xy, etapes):
         if bilan["contacts"]:
             bilan["message"] = "COLLISION : " + ", ".join(bilan["contacts"][:3])
             return bilan
-        if str(e.get("nom", "")).startswith("montee") and d.xpos[j.cube_b][2] - z_cube0 < 0.05:
+        haut = d.xpos[j.cube_b][2] if e["type"] != "traj" else z_max[0]
+        if str(e.get("nom", "")).startswith("montee") and haut - z_cube0 < 0.05:
             bilan["message"] = f"le cube n'est pas monté avec la pince (largeur {bilan['largeur_prise'] * 1000:.0f} mm)"
             return bilan
     # bilan final
@@ -319,8 +338,11 @@ def vers_json(etapes, q_depart, vitesse, info):
     out = []
     for e in etapes:
         e2 = dict(e)
-        if "q" in e2:
-            e2["q"] = [round(float(v), 5) for v in e2["q"]]
+        for cle in ("q", "repli"):
+            if cle in e2:
+                e2[cle] = [round(float(v), 5) for v in e2[cle]]
+        if "points" in e2:
+            e2["points"] = [[round(float(v), 6) for v in p] for p in e2["points"]]
         out.append(e2)
     return {"q_depart": [round(float(v), 5) for v in q_depart], "vitesse": vitesse,
             "etapes": out, "info": info}

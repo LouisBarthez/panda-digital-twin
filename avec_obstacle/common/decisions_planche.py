@@ -26,6 +26,7 @@ Le même module donne :
   - executer() : joue un plan dans TwinPlancheEnv (même suivi que l'expert) ;
   - caracteristiques() : les entrées du réseau (scène vue par la webcam + pose de départ).
 """
+import itertools
 import os
 import sys
 
@@ -156,7 +157,8 @@ class Generateur:
         Même logique que l'expert (plusieurs postures du coude si la naturelle touche)."""
         pl = self.pl
         # postures du coude tirées de façon reproductible : même scène + même k -> mêmes poses
-        cle = np.round(np.r_[det["cube"], det["cube_lacet"], det["cible"], q0, k], 4)
+        var = getattr(self, "variante", 0)                 # 1, 2... : d'autres postures du coude (partie 2)
+        cle = np.round(np.r_[det["cube"], det["cube_lacet"], det["cible"], q0, k, [var] * (var > 0)], 4)
         pl.rng = np.random.default_rng(abs(hash(tuple(cle.tolist()))) % 2 ** 32)
         P, zd = self._poses(det, q0)
         R = pl.R_pince(np.radians(self.angles_pince(det)[k]))
@@ -170,7 +172,7 @@ class Generateur:
         cube_depart = pl.cube_pose.copy()
         cube_sur_cible = np.r_[det["cible"][:2], zd - Z_LACHER, cube_depart[3:]]   # (le cube, lui, reste centré sur la cible)
         descente = None
-        for g, ref in pl.graines(q0, n=n_graines):
+        for g, ref in itertools.islice(pl.graines(q0, n=n_graines), 1 if var else 0, None):
             q1, ok = pl.ik(P["dessus_cube"], R, g, q_ref=ref)
             if not ok:
                 continue
@@ -190,7 +192,7 @@ class Generateur:
         if descente is None:
             return None
         depose = None
-        for g, ref in pl.graines(descente[0], n=n_graines):
+        for g, ref in itertools.islice(pl.graines(descente[0], n=n_graines), 1 if var > 1 else 0, None):
             q4, ok = pl.ik(P["dessus_cible"], R, g, q_ref=ref)
             if not ok:
                 continue

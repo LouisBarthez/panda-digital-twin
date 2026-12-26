@@ -14,7 +14,8 @@ poignet avec --d435, recalée à chaque photo sur le tag 0 et la table) et plac�
 qu'elle est stable. Touche O : le bras monte en pose « perchée » (vue d'ensemble pour la D435, tag
 visible), après vérification du trajet dans le jumeau puis R. E fait choisir le trajet par la
 politique (--politique il : réseau de l'IL + vérification dans le jumeau, planificateur complet en
-secours ; --politique rl : politique RL sur carte des hauteurs, même vérification, même secours ;
+secours ; --politique rl : RL « bras libre » (26/12), même vérification, même secours ;
+--politique rl_ancien : RL d'avant le 26/12 (coude imposé) ;
 --politique expert : planificateur complet), avec retour à la pose de départ, puis le
 rejoue dans MuJoCo (tout contact avec la planche = refus). R vérifie en plus que la planche n'a pas
 bougé depuis E.
@@ -35,7 +36,7 @@ Usage (PowerShell, venv activé, dans C:\\Users\\louis\\pfe_mujoco) :
     python jumeau/jumeau_live.py --robot 10.254.79.65 --planche          -> avec la planche (IL)
     python jumeau/jumeau_live.py --robot 10.254.79.65 --planche --d435   -> planche mesurée aussi par la D435
 Options : --vitesse 0.1 (facteur de vitesse libfranka, 0.02 à 0.3)   --accel 2 (rejeu sim 2x plus vite)
-          --politique il|rl|expert (avec --planche ; la touche M change en cours de route)
+          --politique il|rl|rl_ancien|expert (avec --planche ; la touche M change en cours de route)
 """
 import collections
 import datetime
@@ -56,6 +57,7 @@ sys.path.insert(0, os.path.join(ROOT, "perception"))
 import detection as det  # noqa: E402
 import lien_robot  # noqa: E402
 from planif_expert import CUBE_HALF, HOME_Q, TARGET_H, Jumeau, planifier, red_z, rejouer, vers_json  # noqa: E402
+from trajectoire import rendre_continu  # noqa: E402
 
 N_STABLE = 5                 # détections consécutives pour déclarer la scène stable
 # stabilité : écarts max autour de la médiane des 5 dernières détections. Le lacet du cube fluctue
@@ -292,8 +294,8 @@ def main():
     accel = arg("--accel", 1.0, float)
     avec_planche = "--planche" in sys.argv
     politique = arg("--politique", "il")
-    if politique not in ("il", "rl", "expert"):
-        raise SystemExit("--politique : il, rl ou expert")
+    if politique not in ("il", "rl", "rl_ancien", "expert"):
+        raise SystemExit("--politique : il, rl, rl_ancien ou expert")
     if avec_planche:
         import detection_planche as dpl
         from concurrent.futures import ProcessPoolExecutor
@@ -433,6 +435,7 @@ def main():
         if etapes is None:
             S["msg"] = (f"Plan impossible : {msg}", ROUGE)
             return
+        etapes = rendre_continu(etapes, q0, vitesse) or etapes      # un seul mouvement lisse entre deux actions de pince
         S["plan"] = {"cube": cube.tolist(), "lacet": lacet, "cible": cible.tolist(),
                      "q_depart": q0.tolist(), "etapes": etapes, "msg_plan": msg}
         S["gen"] = rejouer(j, q0, cube, lacet, cible, etapes)
@@ -466,7 +469,7 @@ def main():
         S["msg"] = ("Trajet vers la pose perchée...", JAUNE)
 
         fut = pool.submit(planifier_deplacement, q0, OBS_Q, v[0] if v else None, v[1] if v else 0.0,
-                          v[2] if v else None, vp[0] if vp else None)
+                          v[2] if v else None, vp[0] if vp else None, vitesse)
 
         def fini(f):
             try:
@@ -480,7 +483,7 @@ def main():
     def lancer_planif_planche(q0, cube, lacet, cible):
         S["mode"] = "planif"
         S["msg"] = (f"Planification ({S['politique'].upper()}) avec la planche... (jusqu'à ~30 s pour un poteau)", JAUNE)
-        fut = pool.submit(planifier_planche, q0, cube, lacet, cible, S["planche"], S["politique"])
+        fut = pool.submit(planifier_planche, q0, cube, lacet, cible, S["planche"], S["politique"], vitesse)
 
         def fini(f):
             try:

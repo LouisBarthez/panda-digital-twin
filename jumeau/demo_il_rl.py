@@ -4,7 +4,7 @@
     python jumeau/demo_il_rl.py --graine 1003         -> commence par cette scène (mêmes numéros que test_il_rl.py)
     python jumeau/demo_il_rl.py --reelle 9            -> une vraie scène du labo (0 à 14, jumeau/essais_reels.json)
     python jumeau/demo_il_rl.py --graine 1003 --video -> vidéo IL | RL côte à côte dans jumeau/videos/
-    options : --politiques il rl expert, --vitesse 2 (accélère), --debout (seulement des planches debout)
+    options : --politiques rl_ancien rl (choix : il rl rl_ancien expert), --vitesse 2 (accélère), --debout (seulement des planches debout)
 
 Fenêtre 3D : souris gauche = tourner, molette = zoomer. S'arrête après 3 scènes (--n 10 pour plus).
 """
@@ -23,8 +23,8 @@ import planif_planche as P  # noqa: E402
 from planif_expert import rejouer  # noqa: E402
 from test_il_rl import scene  # noqa: E402
 
-NOMS = {"il": "IL", "rl": "RL", "expert": "PLANIFICATEUR"}
-COULEURS = {"il": (.1, .45, 1, 1), "rl": (1, .55, 0, 1), "expert": (.5, .5, .5, 1)}
+NOMS = {"il": "IL", "rl": "RL", "rl_ancien": "ANCIEN RL", "expert": "PLANIFICATEUR"}
+COULEURS = {"il": (.1, .45, 1, 1), "rl": (1, .55, 0, 1), "rl_ancien": (.6, .4, .3, 1), "expert": (.5, .5, .5, 1)}
 
 
 def charger(a, k):

@@ -31,6 +31,10 @@ CONFIRMER = "--confirmer" in sys.argv
 LIMITES = [(-2.8973, 2.8973), (-1.7628, 1.7628), (-2.8973, 2.8973), (-3.0718, -0.0698),
            (-2.8973, 2.8973), (-0.0175, 3.7525), (-2.8973, 2.8973)]
 VITESSE_MAX = 0.3
+# trajectoires continues (common/trajectoire.py) : un point toutes les 20 ms
+DT_TRAJ = 0.02
+V_MAX = [2.0, 2.0, 2.0, 2.0, 2.5, 2.5, 2.5]          # rad/s à vitesse = 1
+A_MAX = 5.0                                          # rad/s² à vitesse = 1
 
 
 def ip_wifi():
@@ -59,10 +63,32 @@ def verifier(traj):
                 raise ValueError(f"{nom} : joint{i + 1} = {a:.3f} hors butées")
         return " ".join(f"{a:.6f}" for a in q)
 
+    def ok_traj(e, avant):
+        """Trajectoire continue : butées, départ au bon endroit, vitesse et accélération sous les limites."""
+        nom, P = e.get("nom", "traj").replace(" ", "_"), e["points"]
+        if not 2 <= len(P) <= 15000:
+            raise ValueError(f"{nom} : {len(P)} points")
+        textes = [ok_q(p, nom) for p in P]
+        if max(abs(a - b) for a, b in zip(P[0], avant)) > 0.002:
+            raise ValueError(f"{nom} : ne part pas de la fin du mouvement précédent")
+        for k in range(len(P)):
+            a, b, c = P[max(k - 1, 0)], P[k], P[min(k + 1, len(P) - 1)]
+            for i in range(7):
+                if abs(c[i] - b[i]) / DT_TRAJ > 1.1 * v * V_MAX[i]:
+                    raise ValueError(f"{nom} : trop rapide au point {k} (joint{i + 1})")
+                if abs(a[i] - 2 * b[i] + c[i]) / DT_TRAJ ** 2 > 1.3 * v * A_MAX + 0.02:
+                    raise ValueError(f"{nom} : accélération trop forte au point {k} (joint{i + 1})")
+        return [f"traj {nom} {len(P)}", *textes]
+
     lignes.append("depart " + ok_q(traj["q_depart"], "depart"))
+    q_avant = traj["q_depart"]
     for e in traj["etapes"]:
         t = e["type"]
-        if t == "q":
+        if t == "traj":
+            lignes += ok_traj(e, q_avant)
+            q_avant = e["points"][-1]
+        elif t == "q":
+            q_avant = e["q"]
             nom = e.get("nom", "q").replace(" ", "_")
             lignes.append(f"q {nom} " + ok_q(e["q"], nom))
         elif t == "ouvrir":
@@ -71,7 +97,8 @@ def verifier(traj):
             f = float(e["force"])
             if not 5 <= f <= 40:
                 raise ValueError(f"force de prise {f} N hors de [5 ; 40]")
-            lignes.append(f"saisir {float(e['largeur']):.4f} {f:.1f}")
+            repli = " " + ok_q(e["repli"], "repli") if "repli" in e else ""     # où remonter si la prise rate
+            lignes.append(f"saisir {float(e['largeur']):.4f} {f:.1f}{repli}")
         else:
             raise ValueError(f"étape inconnue : {t}")
     return "\n".join(lignes) + "\n"

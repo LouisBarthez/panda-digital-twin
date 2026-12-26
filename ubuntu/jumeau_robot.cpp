@@ -9,8 +9,11 @@
 //   vitesse 0.1                      facteur de vitesse du MotionGenerator (0.02 à 0.3)
 //   depart q1 .. q7                  pose de départ utilisée par la simulation (contrôle)
 //   q nom q1 .. q7                   mouvement articulaire synchronisé jusqu'à ces angles
+//   traj nom n                       trajectoire continue : suivie de n lignes q1 .. q7, une toutes les
+//                                    20 ms (calculées et vérifiées par common/trajectoire.py)
 //   ouvrir largeur                   pince : ouverture (m)
-//   saisir largeur force             pince : prise (m, N) ; échec -> on rouvre et on remonte
+//   saisir largeur force [q1 .. q7]  pince : prise (m, N) ; échec -> on rouvre et on remonte (aux
+//                                    angles donnés, sinon au point précédent)
 //
 // Pendant les mouvements, une ligne "Q q1 .. q7" est écrite toutes les 40 ms (angles mesurés) : le
 // serveur la transmet au PC Windows, qui fait suivre le bras virtuel en direct (ombre numérique).
@@ -44,6 +47,8 @@ struct Etape {
   std::string type, nom;
   std::array<double, 7> q{};
   double a = 0.0, b = 0.0;
+  std::vector<std::array<double, 7>> pts;   // trajectoire continue
+  bool repli = false;                       // q = où remonter si la prise rate
 };
 
 std::array<std::atomic<double>, 7> g_q;   // derniers angles mesurés (écrits par la boucle 1 kHz)
@@ -113,6 +118,47 @@ void bouger(franka::Robot& robot, double vitesse, const std::array<double, 7>& b
   });
 }
 
+// B-spline cubique de points espacés de DT_TRAJ : même formule que spline() de common/trajectoire.py
+constexpr double DT_TRAJ = 0.02;
+std::array<double, 7> spline(const std::vector<std::array<double, 7>>& P, double t) {
+  const int n = static_cast<int>(P.size());
+  const double x = std::min(std::max(t / DT_TRAJ, 0.0), n - 1.0);
+  const int i = std::min(static_cast<int>(x), n - 2);
+  const double u = x - i;
+  const double w[4] = {(1 - u) * (1 - u) * (1 - u), 3 * u * u * u - 6 * u * u + 4,
+                       -3 * u * u * u + 3 * u * u + 3 * u + 1, u * u * u};
+  std::array<double, 7> q{};
+  for (int k = 0; k < 4; k++) {
+    const auto& p = P[std::max(0, std::min(n - 1, i + k - 1))];
+    for (size_t j = 0; j < 7; j++) q[j] += w[k] * p[j] / 6.0;
+  }
+  return q;
+}
+
+// Suit la trajectoire. Le robot n'est jamais EXACTEMENT au départ prévu (< 0,03 rad, contrôlé) : cet écart est
+// rattrapé en douceur pendant la 1re seconde et demie, pour que la première consigne soit la position réelle.
+void suivre(franka::Robot& robot, const std::vector<std::array<double, 7>>& P) {
+  const double T = (P.size() - 1) * DT_TRAJ, T_ecart = 1.5;
+  std::array<double, 7> ecart{};
+  double t = 0.0;
+  bool premier = true;
+  robot.control([&](const franka::RobotState& s, franka::Duration d) -> franka::JointPositions {
+    if (premier) {
+      for (size_t i = 0; i < 7; i++) ecart[i] = s.q_d[i] - P[0][i];
+      premier = false;
+    } else {
+      t += d.toSec();
+    }
+    for (size_t i = 0; i < 7; i++) g_q[i].store(s.q[i], std::memory_order_relaxed);
+    const double x = std::min(t / T_ecart, 1.0), reste = 1.0 - x * x * x * (10.0 - 15.0 * x + 6.0 * x * x);
+    std::array<double, 7> q = spline(P, t);
+    for (size_t i = 0; i < 7; i++) q[i] += reste * ecart[i];
+    franka::JointPositions out(q);
+    if (t >= std::max(T, T_ecart)) return franka::MotionFinished(out);
+    return out;
+  });
+}
+
 bool lire_q(std::istringstream& is, std::array<double, 7>& q) {
   for (auto& v : q)
     if (!(is >> v)) return false;
@@ -177,12 +223,24 @@ int main(int argc, char** argv) {
         if (ok) continue;
       } else if (t == "q") {
         ok = (is >> e.nom) && lire_q(is, e.q);
+      } else if (t == "traj") {
+        int n = 0;
+        ok = (is >> e.nom) && (is >> n) && n >= 2 && n <= 15000;
+        for (int k = 0; ok && k < n; k++) {
+          std::array<double, 7> q;
+          ok = static_cast<bool>(std::getline(f, ligne));
+          num++;
+          std::istringstream il(ligne);
+          ok = ok && lire_q(il, q);
+          e.pts.push_back(q);
+        }
       } else if (t == "ouvrir") {
         ok = static_cast<bool>(is >> e.a);
         e.nom = "ouvrir";
       } else if (t == "saisir") {
         ok = (is >> e.a) && (is >> e.b);
         e.nom = "saisir";
+        e.repli = ok && lire_q(is, e.q);
       } else {
         ok = false;
       }
@@ -197,6 +255,21 @@ int main(int argc, char** argv) {
       return 4;
     }
     vitesse = std::min(std::max(vitesse, 0.02), 0.3);
+
+    // chaque trajectoire continue doit partir de la fin du mouvement précédent
+    std::array<double, 7> avant = depart;
+    for (const Etape& e : etapes) {
+      if (e.type == "traj") {
+        for (size_t i = 0; i < 7; i++)
+          if (std::abs(e.pts.front()[i] - avant[i]) > 0.002) {
+            std::cout << "ERREUR la trajectoire " << e.nom << " ne part pas du bon endroit" << std::endl;
+            return 4;
+          }
+        avant = e.pts.back();
+      } else if (e.type == "q") {
+        avant = e.q;
+      }
+    }
 
     // ------------------------------------------------------------ le robot est-il là où la sim l'a pris ?
     franka::RobotState s0 = robot.readOnce();
@@ -228,6 +301,10 @@ int main(int argc, char** argv) {
         bouger(robot, vitesse, e.q);
         visites.push_back(e.q);
         mesure(e.nom, robot, &gripper);
+      } else if (e.type == "traj") {
+        suivre(robot, e.pts);
+        visites.push_back(e.pts.back());
+        mesure(e.nom, robot, &gripper);
       } else if (e.type == "ouvrir") {
         gripper.move(e.a, 0.05);
         ecrire("PINCE " + std::to_string(largeur_pince(&gripper)));
@@ -240,7 +317,8 @@ int main(int argc, char** argv) {
           ecrire("ECHEC_PRISE largeur " + std::to_string(w * 1000) + " mm : on rouvre et on remonte");
           gripper.move(0.08, 0.05);
           ecrire("PINCE " + std::to_string(largeur_pince(&gripper)));
-          if (visites.size() >= 2) bouger(robot, vitesse, visites[visites.size() - 2]);
+          if (e.repli) bouger(robot, vitesse, e.q);
+          else if (visites.size() >= 2) bouger(robot, vitesse, visites[visites.size() - 2]);
           return 3;
         }
       }

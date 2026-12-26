@@ -20,6 +20,7 @@ for d in (("common",), ("avec_obstacle", "common"), ("jumeau",)):
 from env_prise import APPUI_MAX, LACHER, NORMALE, V_PINCE, Scene, ouverture, red_z, z_prise  # noqa: E402
 from planif_expert import CORPS_ROBOT, HOME_Q, TCP_OFFSET, _duree, _profil  # noqa: E402
 from politique_prise import ANGLES, PolitiquePrise  # noqa: E402
+from trajectoire import DT as DT_TRAJ, spline  # noqa: E402
 from twin_scene import build_twin_spec  # noqa: E402
 
 OBS_Q = np.array([-0.107, 0.013, 0.007, -0.868, -0.012, 0.918, 0.72])
@@ -67,7 +68,7 @@ class BrasObjet:
             q = m.jnt_qposadr[m.body_jntadr[m.body(n).id]]
             d.qpos[q:q + 7] = [.9, -.9, 1.5, 1, 0, 0, 0]
             m.body_gravcomp[m.body(n).id] = 1
-        self.pose0, self.ouv = pose0, .04
+        self.pose0, self.ouv, self.porte = pose0, .04, None
         d.qpos[self.qo:self.qo + 7] = self.pose0
         d.qpos[self.qa] = HOME_Q
         mujoco.mj_kinematics(m, d)
@@ -103,21 +104,35 @@ class BrasObjet:
         return None
 
     def libre(self, q, doigts_ok):
-        """Bras hors de la table et de l'objet (doigts autorisés à frôler l'objet si doigts_ok)."""
+        """Bras hors de la table et de l'objet (doigts autorisés à frôler l'objet si doigts_ok).
+        Si self.porte = (position, rotation) de l'objet dans la pince, l'objet suit la main et ne doit rien toucher non plus."""
         m, d = self.m, self.ik_d
         d.qpos[:] = self.d.qpos
         d.qpos[self.qo:self.qo + 7] = self.pose0
         d.qpos[self.qa], d.qpos[self.f] = q, self.ouv
         mujoco.mj_kinematics(m, d)
+        if self.porte is not None:
+            d.qpos[self.qo:self.qo + 7] = self.pose_portee(d)
+            mujoco.mj_kinematics(m, d)
         mujoco.mj_collision(m, d)
         for c in d.contact[:d.ncon]:
             b = m.geom_bodyid[c.geom1], m.geom_bodyid[c.geom2]
             r = [x in self.robot for x in b]
+            if self.porte is not None and self.o in b:
+                if any(r) or doigts_ok or c.dist >= 0:       # objet tenu : contact normal avec la pince
+                    continue
+                return False
             if r[0] != r[1] and c.dist < 0:
                 moi, autre = (b[0], b[1]) if r[0] else (b[1], b[0])
                 if not (doigts_ok and moi in self.doigts and autre == self.o):
                     return False
         return True
+
+    def pose_portee(self, d):
+        R = d.site_xmat[self.tcp].reshape(3, 3)
+        quat = np.zeros(4)
+        mujoco.mju_mat2Quat(quat, (R @ self.porte[1]).ravel())
+        return np.r_[d.site_xpos[self.tcp] + R @ self.porte[0], quat]
 
     def segment(self, a, b, doigts_ok):
         n = max(1, int(np.ceil(np.abs(b - a).max() / .03)))
@@ -188,6 +203,21 @@ class BrasObjet:
                     image()
             attendre(.15)
 
+        def jouer(P):
+            """Trajectoire continue (common/trajectoire.py), la même que celle envoyée au robot, à la même vitesse
+            (jouée 3 fois plus vite, l'objet glisse dans les doigts : 15/20 au lieu de 20/20)."""
+            prec, haut = P[0], d.xpos[self.o][2]
+            for t in np.arange(.01, (len(P) - 1) * DT_TRAJ + .01, .01):
+                c = spline(P, t)
+                d.ctrl[:7] = np.clip(c + av * (c - prec) / .01, m.actuator_ctrlrange[:7, 0], m.actuator_ctrlrange[:7, 1])
+                prec = c
+                mujoco.mj_step(m, d, nstep=5)
+                haut = max(haut, d.xpos[self.o][2])
+                if image:
+                    image()
+            attendre(.15)
+            return haut
+
         def attendre(t):
             for _ in range(int(t / .01)):
                 mujoco.mj_step(m, d, nstep=5)
@@ -195,8 +225,12 @@ class BrasObjet:
                     image()
         attendre(.2)
         z0 = d.xpos[self.o][2]
-        bouger(q0, q1)
-        bouger(q1, q2, .8)
+        T = pl.get("traj")                                     # 3 trajectoires continues, ou point par point
+        if T:
+            jouer(T[0])
+        else:
+            bouger(q0, q1)
+            bouger(q1, q2, .8)
         appui = self._appui()
         if appui > APPUI_MAX:                                  # le vrai Panda s'arrêterait (seuil 20 N)
             return 0.0, f"appuie en descendant ({appui:.0f} N)"
@@ -210,13 +244,19 @@ class BrasObjet:
             attendre(.01)
         attendre(.3)
         rel0 = self._rel()
-        bouger(q2, q1)
-        if d.xpos[self.o][2] - z0 < .07:
-            return 0.0, "pas tenu"
-        bouger(q1, q3)
-        if d.xpos[self.o][2] - z0 < .05:
-            return 0.0, "lâché en route"
-        bouger(q3, q4, .8)
+        if T:
+            if jouer(T[1]) - z0 < .07:
+                return 0.0, "pas tenu"
+            if np.linalg.norm(self._rel()[0] - rel0[0]) > .05:
+                return 0.0, "lâché en route"
+        else:
+            bouger(q2, q1)
+            if d.xpos[self.o][2] - z0 < .07:
+                return 0.0, "pas tenu"
+            bouger(q1, q3)
+            if d.xpos[self.o][2] - z0 < .05:
+                return 0.0, "lâché en route"
+            bouger(q3, q4, .8)
         glisse = np.linalg.norm(self._rel()[0] - rel0[0])
         pos = d.xpos[self.o][:2].copy()
         # lâcher en douceur : 10 mm de plus par doigt, pas toute l'ouverture (elle poussait l'objet)
@@ -226,7 +266,7 @@ class BrasObjet:
             d.ctrl[7] = c0 + (c1 - c0) * k / 12
             attendre(.01)
         attendre(.3)
-        bouger(q4, q3)
+        jouer(T[2]) if T else bouger(q4, q3)
         attendre(.3)
         incl = np.degrees(np.arccos(np.clip(d.xmat[self.o].reshape(3, 3) @ self.n_corps @ NORMALE, -1, 1)))
         err = np.linalg.norm(d.xpos[self.o][:2] - pos) + glisse

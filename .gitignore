@@ -34,3 +34,6 @@ avec_obstacle/il/*.csv
 avec_obstacle/rl/*.csv
 avec_obstacle/videos/*.mp4
 avec_obstacle/videos/*.gif
+
+# essais reels de prise : photos du labo
+prise_rl/essais/

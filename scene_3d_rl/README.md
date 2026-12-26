@@ -1,5 +1,9 @@
 # RL sur la scène 3D perçue
 
+> **26/12 : version « bras libre »** (`env_libre.*`, `train_rl_libre.py`, `politique_libre.py`, `eval_libre.py`, `rl_libre.pt`), utilisée
+> par défaut dans le jumeau. Explications et mesures : `docs/PARTIE_2_RL_BRAS_LIBRE.md`. Ce qui suit décrit la version d'avant
+> (`--politique rl_ancien`).
+
 Une politique apprise par renforcement (PPO, sans expert) déplace la pince par pas de 6 cm à travers une scène
 d'objets quelconques. Elle ne reçoit que la carte des hauteurs que donnerait la D435 depuis la pose perchée
 (28 x 36 cases de 2,5 cm, zones cachées comprises), la position de la pince, le but et la posture du bras.

@@ -41,9 +41,10 @@ sys.path.insert(0, os.path.join(ROOT, "avec_obstacle", "common"))
 sys.path.insert(0, os.path.join(ROOT, "avec_obstacle", "il"))
 from planif_expert import CORPS_ROBOT, HOME_Q, TCP_OFFSET, Jumeau, rejouer_tout  # noqa: E402
 from planche import ajouter_planche, pose_planche, tirer_scene  # noqa: E402
+from trajectoire import DT as DT_TRAJ, rendre_continu, spline  # noqa: E402
 from twin_scene import CUBE_HALF, build_twin_spec, red_z  # noqa: E402
 
-POLITIQUES = ("il", "rl", "expert")
+POLITIQUES = ("il", "rl", "rl_ancien", "expert")
 # pose « perchée » d'observation : pince vers le bas, D435 à ~85 cm au-dessus de la table, qui voit
 # toute la zone de travail ET le tag 0 (recalage), sans le boîtier de commande Franka (la 1re pose
 # le voyait et le prenait pour la planche). Pose choisie par Louis le 26/11 à 17 h (caméra à 0,80 m).
@@ -140,16 +141,21 @@ def _politique_il():
     return _CACHE["il"]
 
 
-def _politique_rl():
-    """(politique RL sur carte des hauteurs, fonction de planification) : dossier scene_3d_rl/."""
-    if "rl" not in _CACHE:
+def _politique_rl(nom="rl"):
+    """(politique RL sur carte des hauteurs, fonction de planification) : dossier scene_3d_rl/.
+    "rl" = bras libre (partie 2, 26/12) ; "rl_ancien" = pince toujours droite (22-25/12)."""
+    if nom not in _CACHE:
         dossier = os.path.join(ROOT, "scene_3d_rl")
         if dossier not in sys.path:
             sys.path.insert(0, dossier)
         from eval_planche_rl import boites_planche, planifier_rl
-        from politique_carte import PolitiqueCarte
-        _CACHE["rl"] = (PolitiqueCarte(), planifier_rl, boites_planche)
-    return _CACHE["rl"]
+        if nom == "rl":
+            from politique_libre import PolitiqueLibre, planifier_rl_libre
+            _CACHE["rl"] = (PolitiqueLibre(), planifier_rl_libre, boites_planche)
+        else:
+            from politique_carte import PolitiqueCarte
+            _CACHE["rl_ancien"] = (PolitiqueCarte(), planifier_rl, boites_planche)
+    return _CACHE[nom]
 
 
 def prechauffer():
@@ -459,7 +465,37 @@ def choisir_moins_tourne(gen, classement, det, q0):
     return plan, msg, choix, rang, poignet
 
 
-def planifier_planche(q_depart, cube_xy, lacet_deg, cible_xy, planche, politique="il"):
+CONTINU = True              # False : ancien mouvement, avec un arrêt à chaque point de passage
+
+
+def _en_continu(pl, etapes, q0, det, porte, cube_pose_fin, vitesse):
+    """Partie 1 : remplace les points de passage par des trajectoires continues, revérifiées avec les mêmes marges
+    que le planificateur (planche, table, cube). None si ça ne passe pas."""
+    from expert_planche import LARGEUR_CUBE
+    larg = [e.get("largeur", 0.08) for e in etapes if e["type"] == "ouvrir"]
+    PRISE = ("descente", "montee", "depose", "remontee")
+
+    def valide(g, noms):
+        pl.poser_scene(det)
+        pl.porte = porte if g == 1 else None                 # groupe 0 : vers le cube, 1 : cube tenu, 2 : retour
+        if g == 2:
+            pl.cube_pose = cube_pose_fin
+        l = LARGEUR_CUBE if g == 1 else larg[0] if g == 0 else larg[-1]
+        pres = [n.startswith(PRISE) for n in noms]
+
+        def ok(a, b, pos):
+            # près du cube et de la table, mêmes tolérances que pour les segments verticaux
+            k = int(min(max(pos, 0), len(noms) - 1e-6))
+            v = [k] + ([k + 1] if pos - k > 0.5 and k + 1 < len(noms) else []) + ([k - 1] if pos - k < 0.5 and k > 0 else [])
+            return pl.segment_libre(a, b, l, "prise" if any(pres[i] for i in v) else "libre")
+        return ok
+    try:
+        return rendre_continu(etapes, q0, vitesse, valide)
+    finally:
+        pl.porte = None
+
+
+def planifier_planche(q_depart, cube_xy, lacet_deg, cible_xy, planche, politique="il", vitesse=0.1):
     """Renvoie (etapes, message, info) ; etapes au format de planif_expert.planifier (None si
     impossible) ; info = choix retenu, rang, durée."""
     from decisions_planche import caracteristiques
@@ -488,8 +524,8 @@ def planifier_planche(q_depart, cube_xy, lacet_deg, cible_xy, planche, politique
             # -> le planificateur complet prend le relais, et on le dit
             info["secours"] = f"IL sans choix sûr ({msg})"
             politique = "expert"
-    if politique == "rl":
-        pol, planifier_rl, boites_planche = _politique_rl()
+    if politique in ("rl", "rl_ancien"):
+        pol, planifier_rl, boites_planche = _politique_rl(politique)
         plan, detail = planifier_rl(pol, gen, det, q0, boites_planche(det))
         if plan is not None:
             poignet = _cout_plan(plan, q0)[1]
@@ -522,7 +558,15 @@ def planifier_planche(q_depart, cube_xy, lacet_deg, cible_xy, planche, politique
     pl.poids_poignet, pl.poids_inclinaison = POIDS_POIGNET, POIDS_INCLINAISON
     try:
         l_fin = plan[-1].get("largeur", LARGEUR_OUVERTE)
-        ch = pl.chemin_libre(plan[-1]["q"][-1], q0, l_fin)
+        ch = None
+        if politique == "rl":                               # le RL fait aussi le retour (26/12)
+            ch, _ = pol.trajet(boites_planche(det), plan[-1]["q"][-1], q0, cible_xy, 0,
+                               lambda t: all(pl.segment_libre(a, b, l_fin, "prise" if n == 0 else "libre")
+                                             for n, (a, b) in enumerate(zip(t[:-1], t[1:]))))
+            info["retour"] = "RL" if ch is not None else "planificateur"
+            ch = None if ch is None else list(ch)
+        if ch is None:
+            ch = pl.chemin_libre(plan[-1]["q"][-1], q0, l_fin)
     finally:
         pl.poids_poignet = pl.poids_inclinaison = 0.0
     if ch is None:
@@ -533,15 +577,21 @@ def planifier_planche(q_depart, cube_xy, lacet_deg, cible_xy, planche, politique
     info["poignet_total_deg"] = round(poignet_total(plan))
     info["inclinaison_deg"] = round(np.degrees(pl.inclinaison(next(st["q"] for st in plan if st.get("nom") == "transport"))))
     etapes = vers_etapes(plan)
+    info["n_points"] = info["n_arrets"] = sum(e["type"] == "q" for e in etapes)
+    if CONTINU:
+        ec = _en_continu(pl, etapes, q0, det, porte, np.r_[cible_xy[0], cible_xy[1], zc, quat_pose], vitesse)
+        if ec is not None:
+            etapes = ec
+            info["n_arrets"] = sum(1 + e["arrets"] for e in etapes if e["type"] == "traj")
+        info["continu"] = ec is not None
     info["duree_s"] = round(time.time() - t0, 1)
-    info["n_points"] = sum(e["type"] == "q" for e in etapes)
     from decisions_planche import ROUTES
     if politique == "il" and not info.get("secours"):
         k, ra, rt = info["choix"]
         qui = (f"IL : approche {ROUTES[ra]}, transport {ROUTES[rt]} (choix n°{info['rang'] + 1} du réseau, vérifié)"
                if info["rang"] >= 0 else "orientation la moins tournée, trajet du PLANIFICATEUR (pas de l'IL)")
         msg = (f"{qui}, {info['n_points']} points, {info['duree_s']} s, poignet {info['poignet_deg']} deg")
-    elif politique == "rl":
+    elif politique in ("rl", "rl_ancien"):
         msg = (f"RL : trajet trouvé et vérifié ({info['essais_rl']}), {info['n_points']} points, {info['duree_s']} s, "
                f"poignet {info['poignet_deg']} deg")
     elif info.get("secours"):
@@ -556,7 +606,7 @@ def planifier_planche(q_depart, cube_xy, lacet_deg, cible_xy, planche, politique
 
 
 # ------------------------------------------------------------------------------- déplacement simple
-def planifier_deplacement(q_depart, q_but, cube_xy=None, lacet_deg=0.0, cible_xy=None, planche=None):
+def planifier_deplacement(q_depart, q_but, cube_xy=None, lacet_deg=0.0, cible_xy=None, planche=None, vitesse=0.1):
     """Chemin libre (planche et objets connus évités) de q_depart à q_but, en étapes du jumeau.
     Sert à aller en pose d'observation (touche O). Renvoie (etapes, message)."""
     from expert_planche import LARGEUR_OUVERTE, vers_etapes
@@ -582,24 +632,34 @@ def planifier_deplacement(q_depart, q_but, cube_xy=None, lacet_deg=0.0, cible_xy
         if ch is None:
             return None, "pas de chemin libre"
     et = vers_etapes([{"type": "chemin", "nom": "observation", "q": ch, "largeur": LARGEUR_OUVERTE}])
-    return et, f"vers la pose d'observation : {len(et)} point(s)"
+    if CONTINU:
+        coince = not pl.libre(q0, LARGEUR_OUVERTE)          # départ trop près de quelque chose : 1er segment toléré
+        et = rendre_continu(et, q0, vitesse, lambda g, noms: lambda a, b, pos: (coince and pos < 1)
+                            or pl.segment_libre(a, b, LARGEUR_OUVERTE)) or et
+    return et, f"vers la pose d'observation : {len(ch) - 1} point(s)"
 
 
 def rejouer_deplacement(j, q_depart, etapes):
     """Générateur : rejoue un déplacement dans le jumeau (contacts vérifiés, pas de cube à poser)."""
-    from planif_expert import DT_AFFICHAGE, _contacts_interdits, _duree, _profil
+    from planif_expert import ACCELERE, DT_AFFICHAGE, _contacts_interdits, _duree, _profil
     m, d = j.model, j.data
     n_sub = int(round(DT_AFFICHAGE / m.opt.timestep))
     j.poser_bras(q_depart)
     bilan = {"ok": False, "message": "", "contacts": [], "deplacement": True}
     q_cmd = np.array(q_depart, float)
     for e in etapes:
-        if e["type"] != "q":
+        if e["type"] == "q":
+            q0, q1 = q_cmd.copy(), np.array(e["q"])
+            n = max(1, int(round(_duree(q1 - q0) / DT_AFFICHAGE)))
+            consignes = (q0 + _profil((k + 1) / n) * (q1 - q0) for k in range(n))
+        elif e["type"] == "traj":
+            P, acc = np.asarray(e["points"]), ACCELERE * 0.1 / e.get("vitesse", 0.1)
+            q1 = P[-1].copy()
+            consignes = (spline(P, t * acc) for t in np.arange(DT_AFFICHAGE, len(P) * DT_TRAJ / acc, DT_AFFICHAGE))
+        else:
             continue
-        q0, q1 = q_cmd.copy(), np.array(e["q"])
-        n = max(1, int(round(_duree(q1 - q0) / DT_AFFICHAGE)))
-        for k in range(n):
-            d.ctrl[:7] = q0 + _profil((k + 1) / n) * (q1 - q0)
+        for q in consignes:
+            d.ctrl[:7] = q
             mujoco.mj_step(m, d, nstep=n_sub)
             for pb in _contacts_interdits(j):
                 if pb not in bilan["contacts"] and "cube" not in pb:

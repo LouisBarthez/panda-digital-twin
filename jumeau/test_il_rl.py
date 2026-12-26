@@ -10,7 +10,7 @@ cible 2 mm, planche 5 mm et 1,5°), mais le mouvement est joué dans la VRAIE sc
 Réussi = aucun contact interdit et cube posé à moins de 15 mm de la cible.
 « Seul » = le modèle a trouvé la route lui-même, sans le planificateur de secours.
 Les scènes que ni l'IL, ni le RL, ni le planificateur ne réussissent sont comptées à part (souvent impossibles).
-Résultats : jumeau/test_il_rl.json (sauvé au fur et à mesure : Ctrl+C puis relancer continue).
+Résultats : jumeau/test_il_rl_libre.json (sauvé au fur et à mesure : Ctrl+C puis relancer continue).
 """
 import argparse
 import json
@@ -25,7 +25,7 @@ sys.path.insert(0, HERE)
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 import numpy as np  # noqa: E402
 
-SORTIE = os.path.join(HERE, "test_il_rl.json")
+SORTIE = os.path.join(HERE, "test_il_rl_libre.json")
 POLITIQUES = ("il", "rl", "expert")
 _W = {}
 

@@ -1,5 +1,7 @@
 # Prise d'un objet quelconque par RL (v4, 23/12, simulation seulement)
 
+> **26/12 : essais réels préparés** (`essai_prise.py`), trajectoire continue. Voir `docs/PARTIE_3_ESSAIS_PRISE.md`.
+
 Le Panda voit un objet inconnu avec la D435 (une photo depuis la pose perchée), choisit où et comment le
 prendre, le soulève et le repose. Aucun expert : la politique apprend par essais et erreurs dans MuJoCo.
 
