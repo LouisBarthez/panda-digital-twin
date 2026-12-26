@@ -60,6 +60,7 @@ def main():
     ap.add_argument("--yeux", help="reprendre seulement la lecture de la carte (rl_carte*.pt)")
     ap.add_argument("--lr", type=float, default=5e-4)
     ap.add_argument("--debout", type=float, default=0.3, help="part des scènes avec une planche debout")
+    ap.add_argument("--varie", type=float, default=0.0, help="part des scènes avec un objet tenu quelconque, pas le cube (PARTIE 6)")
     ap.add_argument("--facile", type=float, default=0.3, help="part gardée des scènes où tout droit suffit")
     a = ap.parse_args()
     torch.manual_seed(a.graine)
@@ -67,6 +68,10 @@ def main():
     N, T, GAMMA, LAM = 256, 32, 0.98, 0.95
     env, net = EnvLibre(N, a.graine), ReseauLibre()
     env.L.ec_facile(a.facile, 0.45, a.debout)
+    if a.varie:
+        env.L.ec_varie(a.varie)
+        for i in range(N):
+            env.L.ec_reset(i, 0)
     if a.depart:
         net.load_state_dict(torch.load(os.path.join(HERE, a.depart)))
     if a.yeux:

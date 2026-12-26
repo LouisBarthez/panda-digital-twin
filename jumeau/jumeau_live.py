@@ -15,7 +15,7 @@ qu'elle est stable. Touche O : le bras monte en pose « perchée » (vue d'ensem
 visible), après vérification du trajet dans le jumeau puis R. E fait choisir le trajet par la
 politique (--politique il : réseau de l'IL + vérification dans le jumeau, planificateur complet en
 secours ; --politique rl : RL « bras libre » (26/12), même vérification, même secours ;
---politique rl_ancien : RL d'avant le 26/12 (coude imposé) ;
+--politique il_ancien ou rl_ancien : versions d'avant le 26/12 (coude et pince imposés) ;
 --politique expert : planificateur complet), avec retour à la pose de départ, puis le
 rejoue dans MuJoCo (tout contact avec la planche = refus). R vérifie en plus que la planche n'a pas
 bougé depuis E.
@@ -36,7 +36,7 @@ Usage (PowerShell, venv activé, dans C:\\Users\\louis\\pfe_mujoco) :
     python jumeau/jumeau_live.py --robot 10.254.79.65 --planche          -> avec la planche (IL)
     python jumeau/jumeau_live.py --robot 10.254.79.65 --planche --d435   -> planche mesurée aussi par la D435
 Options : --vitesse 0.1 (facteur de vitesse libfranka, 0.02 à 0.3)   --accel 2 (rejeu sim 2x plus vite)
-          --politique il|rl|rl_ancien|expert (avec --planche ; la touche M change en cours de route)
+          --politique il|rl|il_ancien|rl_ancien|expert (avec --planche ; la touche M change en cours de route)
 """
 import collections
 import datetime
@@ -294,8 +294,8 @@ def main():
     accel = arg("--accel", 1.0, float)
     avec_planche = "--planche" in sys.argv
     politique = arg("--politique", "il")
-    if politique not in ("il", "rl", "rl_ancien", "expert"):
-        raise SystemExit("--politique : il, rl, rl_ancien ou expert")
+    if politique not in ("il", "rl", "il_ancien", "rl_ancien", "expert"):
+        raise SystemExit("--politique : il, rl, il_ancien, rl_ancien ou expert")
     if avec_planche:
         import detection_planche as dpl
         from concurrent.futures import ProcessPoolExecutor

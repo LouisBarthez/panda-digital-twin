@@ -303,7 +303,8 @@ def rejouer(j, q_depart, cube_xy, lacet_deg, cible_xy, etapes):
             bilan["message"] = "COLLISION : " + ", ".join(bilan["contacts"][:3])
             return bilan
         haut = d.xpos[j.cube_b][2] if e["type"] != "traj" else z_max[0]
-        if str(e.get("nom", "")).startswith("montee") and haut - z_cube0 < 0.05:
+        if str(e.get("nom", "")).startswith("montee") and haut - z_cube0 < 0.02:
+            # 2 cm (5 avant le 26/12) : en trajectoire continue, un trajet qui contourne par le bas arrondit le coin sous 5 cm
             bilan["message"] = f"le cube n'est pas monté avec la pince (largeur {bilan['largeur_prise'] * 1000:.0f} mm)"
             return bilan
     # bilan final

@@ -36,6 +36,7 @@ typedef struct {
   double q[7], p[3], R[9], qb[7], but[3], ang; float carte[2*NX*NY];
   int pas; double lon; int n_traj; double traj[(MAXPAS+3)*7];
   int tenu; double cube[2], Rb[9], q0[7], p0[3]; uint8_t interdit[NACT]; double extra;
+  int obj; double oh[3],oc[3],ol,haut,R0[9];                  // objet tenu quelconque (PARTIE 6) : demi-tailles, centre et lacet dans la pince ; obj = 0 : cube
 } Env;
 static mjModel* M; static Env* E; static int N;
 static int qa[7], da[7], f1, f2, cq, site, cube_g, *gr, *gt; static double lo[7], hi[7], home[7], Rbas[9];
@@ -71,9 +72,18 @@ static int ik(mjData* d, const double* pb, const double* Rb, double* q, int iter
   return 0;
 }
 static double dmax(const double*a,const double*b){double m=0;for(int k=0;k<7;k++)m=mju_max(m,fabs(a[k]-b[k]));return m;}
+// dessous de l'objet tenu, sous le centre des doigts (cube : 2,5 cm)
+static double pend(const Env*e){ return e->obj?e->oc[2]+e->oh[2]:.025; }
+static void pose_obj(Env*e,const double*p,const double*R,double*x,double*Ro){ double c=cos(e->ol),s=sin(e->ol),Z[9]={c,-s,0,s,c,0,0,0,1}; mju_mulMatVec3(x,R,e->oc); for(int i=0;i<3;i++)x[i]+=p[i]; mju_mulMatMat(Ro,R,Z,3,3,3); }
+static double RED0=.198;                                                       // table blanche (z = 0) avant ce x
 static int libre(Env* e, const double* q) {
   mjData* d=e->d; fk(d,q,e->tenu?0.04:0.08);
-  if(e->tenu){ const double *p=d->site_xpos+3*site,*R=d->site_xmat+9*site; double quat[4]; mju_mat2Quat(quat,R);
+  if(e->obj){ double x[3],Ro[9],quat[4];                                       // objet tenu, ou encore pose a sa place (approche)
+    if(e->tenu) pose_obj(e,d->site_xpos+3*site,d->site_xmat+9*site,x,Ro);
+    else { int dep=e->haut<0; const double*b=dep?e->p0:e->but; double g[3]={b[0],b[1],b[2]-fabs(e->haut)}; pose_obj(e,g,dep?e->R0:e->Rb,x,Ro); }
+    mju_mat2Quat(quat,Ro); memcpy(d->qpos+cq,x,24); memcpy(d->qpos+cq+3,quat,32);
+    if(e->tenu) for(int k=0;k<8;k++){ double v[3]={(k&1?1:-1)*e->oh[0],(k&2?1:-1)*e->oh[1],(k&4?1:-1)*e->oh[2]},w[3]; mju_mulMatVec3(w,Ro,v); double X=x[0]+w[0],Y=x[1]+w[1],Z=x[2]+w[2]; if(Z<(X<RED0?mju_max(0,red_z(X,Y)):red_z(X,Y))+.01) return 0; } }
+  else if(e->tenu){ const double *p=d->site_xpos+3*site,*R=d->site_xmat+9*site; double quat[4]; mju_mat2Quat(quat,R);
     for(int i=0;i<3;i++) d->qpos[cq+i]=p[i]+0.005*R[3*i+2];
     for(int i=0;i<4;i++) d->qpos[cq+3+i]=quat[i]; }
   else { d->qpos[cq]=e->cube[0];d->qpos[cq+1]=e->cube[1];d->qpos[cq+2]=red_z(e->cube[0],e->cube[1])+.02;d->qpos[cq+3]=1;d->qpos[cq+4]=d->qpos[cq+5]=d->qpos[cq+6]=0; }
@@ -81,13 +91,15 @@ static int libre(Env* e, const double* q) {
   double pres=(dmax(q,e->q0)<.25||dmax(q,e->qb)<.25)?-.005:0;            // marge rendue pres des bouts
   for(int i=0;i<d->ncon;i++){ int a=d->contact[i].geom1,b=d->contact[i].geom2; double dist=d->contact[i].dist;
     int ra=gr[a],rb=gr[b]; if(!e->tenu){ if(ra==3)ra=0; if(rb==3)rb=0; }   // 1 bras, 2 doigt, 3 cube tenu
-    if(!ra&&!rb) continue; if((ra==3&&rb==2)||(rb==3&&ra==2)) continue;
+    if(e->obj&&(gr[a]==3||gr[b]==3)) continue; if(!ra&&!rb) continue; if((ra==3&&rb==2)||(rb==3&&ra==2)) continue;
     int o=ra?b:a; if(ra&&rb){ if(dist<0) return 0; } else if(o==cube_g){ if(dist<0) return 0; } else if(gt[o]){ if(dist<0.01) return 0; } }
-  if(!e->tenu) for(int r=0;r<ng_rob;r++) if(gr[rob[r]]!=3&&mju_dist3(d->geom_xpos+3*rob[r],d->geom_xpos+3*cube_g)<M->geom_rbound[rob[r]]+.05&&mj_geomDistance(M,d,cube_g,rob[r],.02,0)<.008) return 0;
+  if(e->obj) { double rb=mju_norm3(e->oh); for(int r=0;r<ng_rob;r++){ int g=gr[rob[r]]; if(g==3||(e->tenu&&g==2)) continue;      // objet contre bras (tenu : la paume peut l'effleurer)
+      if(mju_dist3(d->geom_xpos+3*rob[r],d->geom_xpos+3*cube_g)<M->geom_rbound[rob[r]]+rb+.02&&mj_geomDistance(&e->m,d,cube_g,rob[r],.02,0)<(e->tenu?-.006:.008)) return 0; } }
+  else if(!e->tenu) for(int r=0;r<ng_rob;r++) if(gr[rob[r]]!=3&&mju_dist3(d->geom_xpos+3*rob[r],d->geom_xpos+3*cube_g)<M->geom_rbound[rob[r]]+.05&&mj_geomDistance(M,d,cube_g,rob[r],.02,0)<.008) return 0;
   for(int k=0;k<e->n_ob;k++){ int g=og[k];
     Ob* o=&e->ob[k]; double ro=sqrt((o->hx+MARGE)*(o->hx+MARGE)+(o->hy+MARGE)*(o->hy+MARGE)+(o->h/2+MARGE)*(o->h/2+MARGE));
     for(int r=0;r<ng_rob;r++){ if(!e->tenu&&gr[rob[r]]==3) continue; const double* x=d->geom_xpos+3*rob[r]; double cc[3]={o->x,o->y,red_z(o->x,o->y)+o->h/2};
-      if(mju_dist3(x,cc)>ro+M->geom_rbound[rob[r]]) continue;
+      if(mju_dist3(x,cc)>ro+e->m.geom_rbound[rob[r]]) continue;
       if(mj_geomDistance(&e->m,d,g,rob[r],0.02,0)<=pres) return 0; } }
   return 1;
 }
@@ -126,9 +138,13 @@ static void tirer_ob(Env*e,Ob*o,const double*c,const double*t,int chemin){ uint6
   if(chemin){double k=U(s,.35,.65);o->x=c[0]+k*(t[0]-c[0])+.02*G(s);o->y=c[1]+k*(t[1]-c[1])+.02*G(s);o->yaw=atan2(t[1]-c[1],t[0]-c[0])+mjPI/2+.35*G(s);}
   else {o->x=U(s,.30,.85);o->y=U(s,-.45,.40);o->yaw=U(s,0,mjPI);} }
 
+static double VARIE=0;                                                         // part des scenes avec un objet quelconque
+static void taille(Env*e){ double*z=e->m.geom_size+3*cube_g; if(e->obj) memcpy(z,e->oh,24); else memcpy(z,M->geom_size+3*cube_g,24); e->m.geom_rbound[cube_g]=e->obj?mju_norm3(z):M->geom_rbound[cube_g]; }
+static void tirer_objet(Env*e){ uint64_t*s=&e->s; e->obj=VARIE>0&&U(s,0,1)<VARIE; if(e->obj){ e->oh[0]=U(s,.01,.09)*(U(s,0,1)<.5?.5:1); e->oh[1]=U(s,.008,.036); e->oh[2]=U(s,0,1)<.5?U(s,.02,.06):U(s,.06,.15);
+    double pr=mju_min(U(s,.012,.045),2*e->oh[2]-.012); e->oc[0]=.3*e->oh[0]*U(s,-1,1); e->oc[1]=0; e->oc[2]=e->oh[2]-pr; e->ol=.15*G(s); e->haut=.06; } taille(e); }
 static double HAUT=0.45, DEBOUT=0.3;                               // part des scenes a objet haut / planche debout
 static void fixer(Env*e){ fk(e->d,e->q,.04); memcpy(e->p,e->d->site_xpos+3*site,24); memcpy(e->R,e->d->site_xmat+9*site,72);
-  memcpy(e->q0,e->q,56); memcpy(e->p0,e->p,24); fk(e->d,e->qb,.04); memcpy(e->but,e->d->site_xpos+3*site,24); memcpy(e->Rb,e->d->site_xmat+9*site,72);
+  memcpy(e->q0,e->q,56); memcpy(e->p0,e->p,24); memcpy(e->R0,e->R,72); fk(e->d,e->qb,.04); memcpy(e->but,e->d->site_xpos+3*site,24); memcpy(e->Rb,e->d->site_xmat+9*site,72);
   e->pas=0;e->lon=0;e->n_traj=1;memcpy(e->traj,e->q,56);memset(e->interdit,0,NACT); }
 static const double PERCHE[7]={-0.107,0.013,0.007,-0.868,-0.012,0.918,0.72};
 static int reset(Env* e){ uint64_t*s=&e->s; for(int es=0;es<600;es++){ double c[2]={U(s,.40,.68),U(s,-.25,.25)},t[2]={U(s,.40,.68),U(s,-.25,.25)};
@@ -138,8 +154,8 @@ static int reset(Env* e){ uint64_t*s=&e->s; for(int es=0;es<600;es++){ double c[
       if(dist_ob(o,c[0],c[1])<.075||dist_ob(o,t[0],t[1])<.075||dist_ob(o,0,0)<.28)ok=0;}
     if(!ok) continue;
     if(!deb&&U(s,0,1)<HAUT){ double hm=0; for(int k=0;k<e->n_ob;k++)hm=mju_max(hm,e->ob[k].h); if(hm<.3) continue; }
-    poser(e); e->tenu=U(s,0,1)<.5; memcpy(e->cube,c,16); e->ang=U(s,-mjPI/4,mjPI/4)+(U(s,0,1)<.3?(U(s,0,1)<.5?-1:1)*mjPI/2:0);
-    double R[9],pc[3]={c[0],c[1],red_z(c[0],c[1])+.085},pt[3]={t[0],t[1],red_z(t[0],t[1])+.0855}; Rz(e->ang,R);
+    poser(e); if(VARIE>0) tirer_objet(e); else if(e->obj){e->obj=0;taille(e);} e->tenu=U(s,0,1)<.5; memcpy(e->cube,c,16); e->ang=U(s,-mjPI/4,mjPI/4)+(U(s,0,1)<.3?(U(s,0,1)<.5?-1:1)*mjPI/2:0);
+    double R[9],pc[3]={c[0],c[1],red_z(c[0],c[1])+.085+(pend(e)-.025)},pt[3]={t[0],t[1],red_z(t[0],t[1])+.0855+(pend(e)-.025)}; Rz(e->ang,R);
     double d0[7]; { const double*b=U(s,0,1)<.6?PERCHE:home; double br=U(s,0,1)<.7?.12:.4; for(int k=0;k<7;k++)d0[k]=mju_clip(b[k]+br*G(s),lo[k]+.05,hi[k]-.05); }
     double qc[7]; memcpy(qc,d0,56); if(U(s,0,1)<.3) for(int k=0;k<7;k++) qc[k]=mju_clip(qc[k]+.6*G(s),lo[k],hi[k]);
     if(!ik(e->d,pc,R,qc,120)) continue;
@@ -165,7 +181,7 @@ static int avancer(Env* e,int a,double* cout,double fin){ double q[7]; memcpy(q,
     double m=dmax(e->qb,e->q),g=.3/mju_max(m,.3); for(int k=0;k<7;k++)q[k]=e->q[k]+g*(e->qb[k]-e->q[k]); }
   else if(a>=32){ double n[7]; coude(e,n); for(int k=0;k<7;k++)q[k]=mju_clip(q[k]+(a==32?.25:-.25)*n[k],lo[k],hi[k]); ok=ik(e->d,e->p,e->R,q,30); }
   else { double p[3],R[9]; memcpy(p,e->p,24); memcpy(R,e->R,72);
-    if(a<26){ double v[3]; dir(a,v); for(int i=0;i<3;i++)p[i]+=v[i]; double zb=red_z(p[0],p[1])+.055; if(p[2]<zb)p[2]=zb; if(p[2]>.85)ok=0; }
+    if(a<26){ double v[3]; dir(a,v); for(int i=0;i<3;i++)p[i]+=v[i]; double zb=red_z(p[0],p[1])+.055+(pend(e)-.025); if(p[2]<zb)p[2]=zb; if(p[2]>.85)ok=0; }
     else { double t=(a-26)%2?-1:1,ax[3]={0,0,0},qr[4],D[9]; int w=(a-26)/2; ax[w==0?2:w==1?0:1]=1; mju_axisAngle2Quat(qr,ax,t*(w==0?.35:.25)); mju_quat2Mat(D,qr); mju_mulMatMat(R,D,e->R,3,3,3);
       if(R[8]>-.35) ok=0; }                                                 // pince jamais a plus de 70 deg de la verticale
     ok=ok&&ik(e->d,p,R,q,30); }
@@ -176,7 +192,7 @@ static int avancer(Env* e,int a,double* cout,double fin){ double q[7]; memcpy(q,
 static void vec(Env*e,float*v){ int n=0; for(int i=0;i<3;i++)v[n++]=e->p[i]; for(int i=0;i<3;i++)v[n++]=e->but[i]; for(int i=0;i<3;i++)v[n++]=3*(e->but[i]-e->p[i]);
   for(int i=0;i<3;i++){v[n++]=e->R[3*i];v[n++]=e->R[3*i+2];} for(int i=0;i<3;i++)v[n++]=e->Rb[3*i];
   v[n++]=e->pas/(float)MAXPAS; for(int k=0;k<7;k++)v[n++]=e->q[k]-home[k]; for(int k=0;k<7;k++)v[n++]=e->qb[k]-e->q[k];
-  v[n++]=e->tenu; v[n++]=(e->p[2]-red_z(e->p[0],e->p[1])); }
+  v[n++]=e->tenu; v[n++]=(e->p[2]-red_z(e->p[0],e->p[1]))-(pend(e)-.025); }
 
 API void ec_init(const char* f,int n,uint64_t seed,const int* ids,const double* reels,const int* rg,const int* tg,int nr,const int* rl,const int* obg){
   char er[500]; M=mj_loadModel(f,0); (void)er; N=n; E=calloc(n,sizeof(Env));
@@ -209,3 +225,62 @@ API int ec_scene(int i,int n,const double* ob,const double* q0,const double* qb,
 // remplace la carte des hauteurs de l'env i par une carte REELLE (D435) ; les boites restent pour les collisions
 API void ec_carte_poser(int i,const float* c){memcpy(E[i].carte,c,sizeof E[i].carte);}
 API int ec_direct(int i){Env*e=&E[i];return seg(e,e->q,e->qb,.01);}
+
+// ---------------------------------------------------------------- PARTIE 4 : expert pour l'imitation (IL)
+// Recherche A* parmi les 35 mouvements (essaie, revient en arriere) : l'expert connait les obstacles exacts et a le temps
+// de chercher. Trois tentatives ; la derniere est guidee par le chemin d'un planificateur RRT-Connect sur les 7 angles.
+#define NCH 400
+#define NARB 1500
+typedef struct { int n; double q[NCH*7], reste[NCH]; } Chemin;
+static Chemin* CH; static double INCL; static int ITER_RRT=600, TIRS_RRT=3;
+static double pas_cout(const double*a,const double*b){ return dmax(a,b)+.15*fabs(a[6]-b[6]); }
+static int droit(Env*e,const double*q){ fk(e->d,q,.04); return e->d->site_xmat[9*site+8]<=(e->tenu?INCL:-.35); }     // cube tenu : 41 deg au plus
+static int seg_ok(Env*e,const double*a,const double*b){ double m[7]; for(int k=0;k<7;k++)m[k]=.5*(a[k]+b[k]); return droit(e,b)&&droit(e,m)&&seg(e,a,b,.04); }
+static int proche(const double*T,int n,const double*q){ int b=0; double m=1e9; for(int i=0;i<n;i++){double x=dmax(T+7*i,q); if(x<m){m=x;b=i;}} return b; }
+static int rrt(Env*e,double*out){          // chemin brut q -> qb, 0 si echec
+  static _Thread_local double *T[2]={0,0}; static _Thread_local int *Pa[2]={0,0}; if(!T[0]) for(int k=0;k<2;k++){T[k]=malloc(56*NARB);Pa[k]=malloc(4*NARB);}
+  int n[2]={1,1}; memcpy(T[0],e->q,56); memcpy(T[1],e->qb,56); Pa[0][0]=Pa[1][0]=-1; uint64_t*s=&e->s; int A=0;
+  for(int it=0;it<ITER_RRT&&n[0]<NARB-60&&n[1]<NARB-60;it++,A=1-A){ int B=1-A; double z[7]; 
+    if(U(s,0,1)<.7){double u=U(s,0,1); for(int k=0;k<7;k++)z[k]=mju_clip(e->q[k]+u*(e->qb[k]-e->q[k])+.5*G(s),lo[k],hi[k]);} else for(int k=0;k<7;k++)z[k]=U(s,lo[k],hi[k]);
+    int i=proche(T[A],n[A],z); double*p=T[A]+7*i,m=dmax(p,z),q[7]; double g=m>.25?.25/m:1; for(int k=0;k<7;k++)q[k]=p[k]+g*(z[k]-p[k]);
+    if(!seg_ok(e,p,q)) continue; int nv=n[A]++; memcpy(T[A]+7*nv,q,56); Pa[A][nv]=i;
+    int j=proche(T[B],n[B],q); for(int c=0;c<50;c++){ double*r=T[B]+7*j,mm=dmax(r,q),w[7]; double h=mm>.25?.25/mm:1; for(int k=0;k<7;k++)w[k]=r[k]+h*(q[k]-r[k]);
+      if(!seg_ok(e,r,w)) break; if(h==1){ int L=0,ia=A==0?nv:j,ib=A==0?j:nv,tmp[NARB]; for(int x=ia;x>=0;x=Pa[0][x])tmp[L++]=x; if(L>150)return 0; int o=0; for(int x=L-1;x>=0;x--)memcpy(out+7*o++,T[0]+7*tmp[x],56);
+          for(int x=ib;x>=0&&o<300;x=Pa[1][x]) memcpy(out+7*o++,T[1]+7*x,56); return o; }
+      int nw=n[B]++; memcpy(T[B]+7*nw,w,56); Pa[B][nw]=j; j=nw; } }
+  return 0; }
+static int planifier(int i){ Env*e=&E[i]; Chemin*c=&CH[i]; double best=1e9; c->n=0; static _Thread_local double *b=0; if(!b)b=malloc(56*320);
+  if(seg_ok(e,e->q,e->qb)){ memcpy(b,e->q,56); memcpy(b+7,e->qb,56); best=0; c->n=-2; double x[14]; memcpy(x,b,112); memcpy(c->q,x,112); }
+  else for(int t=0;t<TIRS_RRT;t++){ int n=rrt(e,b); if(!n){ if(best>1e8&&t>=1) break; continue; } uint64_t*s=&e->s;
+    for(int r=0;r<80&&n>2;r++){ int u=(int)U(s,0,n),v=(int)U(s,0,n); if(u>v){int w=u;u=v;v=w;} if(v-u<2||!seg_ok(e,b+7*u,b+7*v)) continue; memmove(b+7*(u+1),b+7*v,56*(n-v)); n-=v-u-1; }
+    double co=0; for(int k=1;k<n;k++){co+=pas_cout(b+7*(k-1),b+7*k); if(e->tenu){fk(e->d,b+7*k,.04);co+=.15*mju_max(0,acos(mju_clip(-e->d->site_xmat[9*site+8],-1,1))-.17);}}
+    if(co<best&&n<60){best=co;c->n=-n;memcpy(c->q,b,56*n);} }
+  if(!c->n) return 0; int n=-c->n,o=0; static _Thread_local double *f=0; if(!f)f=malloc(56*NCH);         // points serres tous les 0,1 rad
+  for(int k=1;k<n;k++){ int m=(int)ceil(dmax(c->q+7*(k-1),c->q+7*k)/.1); if(m<1)m=1; for(int r=0;r<m&&o<NCH-1;r++){for(int x=0;x<7;x++)f[7*o+x]=c->q[7*(k-1)+x]+(c->q[7*k+x]-c->q[7*(k-1)+x])*r/m;o++;} }
+  memcpy(f+7*o++,c->q+7*(n-1),56); memcpy(c->q,f,56*o); c->n=o; c->reste[o-1]=0; for(int k=o-2;k>=0;k--)c->reste[k]=c->reste[k+1]+pas_cout(c->q+7*k,c->q+7*(k+1)); return 1; }
+static double suivre(const Chemin*c,const double*q,double*ecart){ double b=1e9; for(int k=0;k<c->n;k++){double x=dmax(q,c->q+7*k),v=2*x+c->reste[k]; if(v<b){b=v;*ecart=x;}} return b; }
+#define NNO 12000
+static double INCL=-.75; static _Thread_local double PH=6; static _Thread_local int GUIDE=2;
+static double heur(Env*e,const Chemin*c,const double*q,const double*p){ double x; return GUIDE==1?suivre(c,q,&x):GUIDE==2?2*mju_dist3(p,e->but)+.6*dmax(q,e->qb):mju_min(suivre(c,q,&x),2*mju_dist3(p,e->but)+dmax(q,e->qb)); }
+typedef struct { double q[7],p[3],R[9],g,f; int pere,prof; int8_t a; uint8_t ferme; } No;
+// suite de mouvements jusqu'au but depuis la position actuelle ; renvoie leur nombre (0 : pas trouve). L'env ne bouge pas.
+static int chercher(int i,int*acts,int maxi,int ouvertures){ Env*e=&E[i]; Chemin*c=&CH[i]; if(GUIDE!=2&&!planifier(i)) return 0;
+  static _Thread_local No*T=0; if(!T)T=malloc(sizeof(No)*NNO); Env sv=*e; int n=1,res=0; No*o=T; memcpy(o->q,e->q,56);memcpy(o->p,e->p,24);memcpy(o->R,e->R,72);o->g=0;o->f=PH*heur(e,c,e->q,e->p);o->pere=-1;o->prof=0;o->a=-1;o->ferme=0;
+  for(int it=0;it<ouvertures&&n<NNO-40;){ int b=-1; for(int k=0;k<n;k++) if(!T[k].ferme&&(b<0||T[k].f<T[b].f)) b=k; if(b<0) break; o=&T[b]; o->ferme=1;
+    if(o->pere>=0&&!seg(e,T[o->pere].q,o->q,.04)){ o->ferme=2; continue; }                       // contact verifie seulement pour les positions retenues
+    it++; if(o->prof<maxi-1&&seg(e,o->q,e->qb,.02)){ int m=o->prof; res=m+1; acts[m]=34; for(int k=b;T[k].pere>=0;k=T[k].pere)acts[--m]=T[k].a; break; }
+    if(o->prof>=maxi-1) continue;
+    for(int a=0;a<NACT;a++){ if(o->pere<0&&sv.interdit[a]) continue; memcpy(e->q,o->q,56);memcpy(e->p,o->p,24);memcpy(e->R,o->R,72);e->pas=0;e->n_traj=1; double y; if(avancer(e,a,&y,50)==4) continue; if(e->tenu&&e->R[8]>INCL) continue;
+      int deja=0; for(int k=0;k<n&&!deja;k++) if(T[k].ferme!=2&&dmax(T[k].q,e->q)<.06) deja=1; if(deja) continue; No*w=&T[n++]; memcpy(w->q,e->q,56);memcpy(w->p,e->p,24);memcpy(w->R,e->R,72);w->g=o->g+y+e->extra+.05;w->f=w->g+PH*heur(e,c,e->q,e->p);w->pere=b;w->prof=o->prof+1;w->a=a;w->ferme=0; } }
+  uint64_t g=e->s; memcpy(e,&sv,sizeof(Env)); e->s=g; fk(e->d,e->q,.04); return res; }
+// plans[i] = suite de mouvements (NMAX par env) depuis la position actuelle, si faire[i] ; n[i] = longueur, 0 si echec
+API void ec_experts(int*plans,int*n,const uint8_t*faire,int nmax,int ouvertures){ if(!CH)CH=calloc(N,sizeof(Chemin));
+  #pragma omp parallel for schedule(dynamic,1)
+  for(int i=0;i<N;i++) if(faire[i]){ static const double Ph[3]={6,12,3}; static const int Gu[3]={2,2,1};      // 1, 2 : tout droit vers le but ; 3 : le long du chemin RRT
+    n[i]=0; for(int k=0;k<3&&!n[i];k++){ PH=Ph[k]; GUIDE=Gu[k]; n[i]=chercher(i,plans+i*nmax,nmax,k==1?2*ouvertures:ouvertures); } } }
+API void ec_varie(double part){VARIE=part;}
+// objet quelconque pour l'env i (a appeler avant ec_scene) : demi-tailles h, centre c et lacet dans la pince, hauteur d'approche
+// (negative : l'objet est pose sous le DEPART, pour le retour). h = NULL : cube
+API void ec_objet(int i,const double*h,const double*c,double lacet,double haut){Env*e=&E[i]; e->obj=h!=0; if(h){memcpy(e->oh,h,24);memcpy(e->oc,c,24);e->ol=lacet;e->haut=haut;} taille(e);}
+// chemin du planificateur classique (RRT) pour l'env i, points tous les 0,1 rad ; 0 si rien trouve
+API int ec_rrt(int i,double*q){ if(!CH)CH=calloc(N,sizeof(Chemin)); int r=planifier(i); if(r)memcpy(q,CH[i].q,56*CH[i].n); return r?CH[i].n:0; }

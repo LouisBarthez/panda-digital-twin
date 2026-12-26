@@ -1,0 +1,6 @@
+etape,minutes,pas_etiquetes,reussite_expert,meme_mouvement,reussite_seul_1_essai
+BC,25.6,41952,0.8868,0.4195,0.9147
+DAgger 1,32.7,55531,0.8785,0.4515,0.9388
+DAgger 2,39.0,68764,0.8785,0.4687,0.9479
+DAgger 3,45.6,82009,0.8656,0.493,0.9551
+DAgger 4,52.4,95597,0.873,0.4774,0.9564

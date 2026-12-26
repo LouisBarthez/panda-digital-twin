@@ -1,7 +1,7 @@
-"""PARTIE 2 — Mesure : chaque méthode SEULE (planificateur de secours coupé), sur les mêmes scènes au hasard.
+"""PARTIES 2 et 4 — Mesure : chaque méthode SEULE (planificateur de secours coupé), sur les mêmes scènes au hasard.
 
     python scene_3d_rl/eval_libre.py --n 20                     (graine 800000 : mêmes scènes que le tableau de la doc)
-    python scene_3d_rl/eval_libre.py --bilan                    (refait le tableau à partir de resultats_libre.json)
+    python scene_3d_rl/eval_libre.py --bilan                    (refait le tableau à partir de resultats_il_rl.json)
 
 Chaîne complète : scène mesurée avec des erreurs réalistes -> plan -> trajectoire continue -> physique sur la vraie scène.
 Réussi = cube posé à moins de 15 mm de la cible, aucun contact interdit.
@@ -21,16 +21,16 @@ import planif_planche as P  # noqa: E402
 import test_il_rl as T  # noqa: E402
 from planif_expert import rejouer_tout  # noqa: E402
 
-SORTIE = os.path.join(HERE, "resultats_libre.json")
-METHODES = ("il", "rl_ancien", "rl", "expert")
+SORTIE = os.path.join(HERE, "resultats_il_rl.json")
+METHODES = ("il_ancien", "rl_ancien", "hasard", "il", "rl", "expert")
 
 
-def mesurer(n, graine, methodes):
+def mesurer(n, graine, methodes, pas=1, sortie=None):
     j, R = P.JumeauPlanche(), []
     P.prechauffer()
     pl = P._generateur().pl
     vrai_planificateur = pl.planifier
-    for g in range(graine, graine + n):
+    for g in range(graine, graine + n * pas, pas):
         vrai, vu, s = T.scene(g)
         r = {"g": g, "posture": s["posture"], "chemin": bool(s["sur_chemin"])}
         for m in methodes:
@@ -46,6 +46,8 @@ def mesurer(n, graine, methodes):
                     "arrets": inf.get("n_arrets"), "cont": inf.get("continu")}
         pl.planifier = vrai_planificateur
         R.append(r)
+        if sortie:
+            json.dump(R, open(sortie, "w", encoding="utf-8"), ensure_ascii=False)
         print(g, s["posture"], {m: "ok" if r[m]["ok"] else r[m]["m"][:50] for m in methodes}, flush=True)
     return R
 
@@ -75,14 +77,13 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--n", type=int, default=20)
     ap.add_argument("--graine", type=int, default=800000)
-    ap.add_argument("--methodes", nargs="+", default=list(METHODES), choices=METHODES)
+    ap.add_argument("--methodes", nargs="+", default=["il", "rl", "expert"], choices=METHODES)
+    ap.add_argument("--pas", type=int, default=1, help="une scène sur PAS (plusieurs processus)")
     ap.add_argument("--sortie", help="fichier où garder les résultats")
     ap.add_argument("--bilan", action="store_true")
     a = ap.parse_args()
     if a.bilan:
         R = json.load(open(SORTIE, encoding="utf-8"))
     else:
-        R = mesurer(a.n, a.graine, a.methodes)
-        if a.sortie:
-            json.dump(R, open(a.sortie, "w", encoding="utf-8"), ensure_ascii=False)
+        R = mesurer(a.n, a.graine, a.methodes, a.pas, a.sortie)
     bilan(R)

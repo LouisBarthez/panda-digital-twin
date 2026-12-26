@@ -29,7 +29,7 @@ TOUR_MAX = 150.0         # degrés de poignet, aller et retour (câble de la D43
 class PolitiqueLibre:
     def __init__(self, modele="rl_libre.pt", env=None):
         self.env = env or EnvLibre(1, 12345)
-        self.net = ReseauLibre()                 # modele=None : réseau vierge = mouvements au hasard (témoin)
+        self.net, self.hasard = ReseauLibre(), modele is None      # modele=None : mouvements au hasard (témoin)
         if modele:
             self.net.load_state_dict(torch.load(os.path.join(HERE, modele)))
         self.net.eval()
@@ -40,7 +40,9 @@ class PolitiqueLibre:
             c, v, m = self.env.obs()
             with torch.no_grad():
                 lg, _ = self.net(torch.from_numpy(c[i:i + 1]), torch.from_numpy(v[i:i + 1]), torch.from_numpy(m[i:i + 1] > 0))
-            a = int(lg.argmax()) if meilleur else int(torch.multinomial(lg.softmax(1), 1, generator=gen))
+            if self.hasard:
+                lg = torch.where(lg < -1e8, lg, 0.0)
+            a = int(lg.argmax()) if meilleur and not self.hasard else int(torch.multinomial(lg.softmax(1), 1, generator=gen))
             code = self.env.L.ec_un(i, a, FIN)
             if code in (1, 3):
                 return code == 1

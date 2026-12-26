@@ -4,12 +4,14 @@ Branche le travail du 24-26/11 (planche, politique de décision IL, générateur
 sur le jumeau en direct (jumeau_live.py --planche) :
 
   1. la planche détectée (perception/detection_planche.py) est placée dans la scène twin ;
-  2. la POLITIQUE choisit (orientation de pince, route d'approche, route de transport) :
-       "il"     : le réseau de l'IL (il/decision_il.pt) classe les 180 choix, et le générateur
+  2. la POLITIQUE choisit le trajet :
+       "rl", "il" : (26/12) « bras libre », scene_3d_rl/politique_libre.py. Même réseau, mêmes 35 mouvements ; le RL a
+                  appris par essais et erreurs, l'IL en imitant une recherche qui connaît les obstacles ;
+       "il_ancien" : le réseau de l'IL (il/decision_il.pt) classe les 180 choix, et le générateur
                   teste les choix dans le jumeau dans cet ordre et garde le 1er sûr (mode « jumeau »,
                   92 % en simulation, §7.19) ; si aucun des 10 premiers n'est sûr, le planificateur
                   complet prend le relais (le message le dit) ;
-       "rl"     : (23/12) la politique RL de scene_3d_rl/ (rl_carte.pt), apprise sans expert. Elle ne sait
+       "rl_ancien" : (23/12) la politique RL de scene_3d_rl/ (rl_carte.pt), apprise sans expert. Elle ne sait
                   pas que c'est une planche : elle voit une carte des hauteurs, calculée ici à partir de la
                   planche détectée, et avance par pas de 6 cm. 10 essais au plus, chacun vérifié ; si aucun
                   n'est sûr, même planificateur complet en secours (le message le dit) ;
@@ -44,7 +46,9 @@ from planche import ajouter_planche, pose_planche, tirer_scene  # noqa: E402
 from trajectoire import DT as DT_TRAJ, rendre_continu, spline  # noqa: E402
 from twin_scene import CUBE_HALF, build_twin_spec, red_z  # noqa: E402
 
-POLITIQUES = ("il", "rl", "rl_ancien", "expert")
+# bras libre (35 mouvements) : "rl" (partie 2), "il" (partie 4), "hasard" (témoin) ; "..._ancien" : versions d'avant le 26/12
+LIBRES = {"rl": "rl_libre.pt", "il": "il_libre.pt", "hasard": None}
+POLITIQUES = ("il", "rl", "il_ancien", "rl_ancien", "hasard", "expert")
 # pose « perchée » d'observation : pince vers le bas, D435 à ~85 cm au-dessus de la table, qui voit
 # toute la zone de travail ET le tag 0 (recalage), sans le boîtier de commande Franka (la 1re pose
 # le voyait et le prenait pour la planche). Pose choisie par Louis le 26/11 à 17 h (caméra à 0,80 m).
@@ -129,29 +133,30 @@ def _generateur():
 
 def _politique_il():
     """Classement des 180 choix par le réseau de l'IL (il/decision_il.pt)."""
-    if "il" not in _CACHE:
+    if "il_ancien" not in _CACHE:
         cwd, argv = os.getcwd(), list(sys.argv)
         sys.argv = [argv[0]]
         try:
             import train_decision_il as T            # (ce module change de dossier à l'import)
-            _CACHE["il"] = T.fonction(T.charger("decision_il"), sans=False)
+            _CACHE["il_ancien"] = T.fonction(T.charger("decision_il"), sans=False)
         finally:
             os.chdir(cwd)
             sys.argv = argv
-    return _CACHE["il"]
+    return _CACHE["il_ancien"]
 
 
 def _politique_rl(nom="rl"):
-    """(politique RL sur carte des hauteurs, fonction de planification) : dossier scene_3d_rl/.
-    "rl" = bras libre (partie 2, 26/12) ; "rl_ancien" = pince toujours droite (22-25/12)."""
+    """(politique sur carte des hauteurs, fonction de planification) : dossier scene_3d_rl/. Voir LIBRES."""
     if nom not in _CACHE:
         dossier = os.path.join(ROOT, "scene_3d_rl")
         if dossier not in sys.path:
             sys.path.insert(0, dossier)
         from eval_planche_rl import boites_planche, planifier_rl
-        if nom == "rl":
+        if nom in LIBRES:
             from politique_libre import PolitiqueLibre, planifier_rl_libre
-            _CACHE["rl"] = (PolitiqueLibre(), planifier_rl_libre, boites_planche)
+            # un seul environnement C par processus : partagé entre les réseaux
+            env = next((_CACHE[k][0].env for k in LIBRES if k in _CACHE), None)
+            _CACHE[nom] = (PolitiqueLibre(LIBRES[nom], env=env), planifier_rl_libre, boites_planche)
         else:
             from politique_carte import PolitiqueCarte
             _CACHE["rl_ancien"] = (PolitiqueCarte(), planifier_rl, boites_planche)
@@ -163,9 +168,10 @@ def prechauffer():
     _generateur()
     _politique_il()
     try:
-        _politique_rl()
+        _politique_rl("rl")
+        _politique_rl("il")
     except Exception as ex:   # noqa: BLE001              (l'IL doit marcher même sans le RL)
-        print(f"[attention] politique RL indisponible : {ex}")
+        print(f"[attention] politiques bras libre indisponibles : {ex}")
     return True
 
 
@@ -521,7 +527,7 @@ def planifier_planche(q_depart, cube_xy, lacet_deg, cible_xy, planche, politique
         return None, ("pose de départ du robot trop près de la planche, de la table ou du cube "
                       "(remonter le bras)"), {}
     info = {"politique": politique}
-    if politique == "il":
+    if politique == "il_ancien":
         # le réseau a été entraîné avec des départs autour de la posture home : on lui donne cette
         # posture (ses décisions portent sur la scène) ; le générateur, lui, part de la VRAIE pose
         classement = _politique_il()(caracteristiques(det, HOME_Q), det, q0, None)
@@ -534,7 +540,7 @@ def planifier_planche(q_depart, cube_xy, lacet_deg, cible_xy, planche, politique
             # -> le planificateur complet prend le relais, et on le dit
             info["secours"] = f"IL sans choix sûr ({msg})"
             politique = "expert"
-    if politique in ("rl", "rl_ancien"):
+    if politique in (*LIBRES, "rl_ancien"):
         pol, planifier_rl, boites_planche = _politique_rl(politique)
         plan, detail = planifier_rl(pol, gen, det, q0, boites_planche(det))
         if plan is not None:
@@ -544,7 +550,7 @@ def planifier_planche(q_depart, cube_xy, lacet_deg, cible_xy, planche, politique
             else:
                 info["essais_rl"] = detail
         if plan is None:
-            info["secours"] = f"RL sans trajet sûr ({detail})"
+            info["secours"] = f"{politique.split('_')[0].upper()} sans trajet sûr ({detail})"
             politique = "expert"
     if politique == "expert":
         pl.rng = np.random.default_rng(0)
@@ -569,7 +575,7 @@ def planifier_planche(q_depart, cube_xy, lacet_deg, cible_xy, planche, politique
     try:
         l_fin = plan[-1].get("largeur", LARGEUR_OUVERTE)
         ch = None
-        if politique == "rl":                               # le RL fait aussi le retour (26/12)
+        if politique in LIBRES:                             # le RL fait aussi le retour (26/12)
             ch, _ = pol.trajet(boites_planche(det), plan[-1]["q"][-1], q0, cible_xy, 0,
                                lambda t: all(pl.segment_libre(a, b, l_fin, "prise" if n == 0 else "libre")
                                              for n, (a, b) in enumerate(zip(t[:-1], t[1:]))))
@@ -596,16 +602,16 @@ def planifier_planche(q_depart, cube_xy, lacet_deg, cible_xy, planche, politique
         info["continu"] = not any(e["type"] == "q" for e in etapes)
     info["duree_s"] = round(time.time() - t0, 1)
     from decisions_planche import ROUTES
-    if politique == "il" and not info.get("secours"):
+    if politique == "il_ancien" and not info.get("secours"):
         k, ra, rt = info["choix"]
         qui = (f"IL : approche {ROUTES[ra]}, transport {ROUTES[rt]} (choix n°{info['rang'] + 1} du réseau, vérifié)"
                if info["rang"] >= 0 else "orientation la moins tournée, trajet du PLANIFICATEUR (pas de l'IL)")
         msg = (f"{qui}, {info['n_points']} points, {info['duree_s']} s, poignet {info['poignet_deg']} deg")
-    elif politique in ("rl", "rl_ancien"):
-        msg = (f"RL : trajet trouvé et vérifié ({info['essais_rl']}), {info['n_points']} points, {info['duree_s']} s, "
+    elif politique in (*LIBRES, "rl_ancien"):
+        msg = (f"{politique.split('_')[0].upper()} : trajet trouvé et vérifié ({info['essais_rl']}), {info['n_points']} points, {info['duree_s']} s, "
                f"poignet {info['poignet_deg']} deg")
     elif info.get("secours"):
-        qui = "IL : aucun choix sûr" if info["politique"] == "il" else "RL : aucun trajet sûr"
+        qui = f"{info['politique'].split('_')[0].upper()} : aucun trajet sûr"
         msg = (f"{qui} -> PLANIFICATEUR COMPLET : {msg}, {info['n_points']} points, "
                f"poignet {info['poignet_deg']} deg")
     else:

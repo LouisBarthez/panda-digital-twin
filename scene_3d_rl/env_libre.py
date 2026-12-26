@@ -93,7 +93,10 @@ class EnvLibre:
         L.ec_un.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_double]
         L.ec_seg.argtypes = [ctypes.c_int, V, V, ctypes.c_double]
         L.ec_scene.argtypes = [ctypes.c_int, ctypes.c_int, V, V, V, V, ctypes.c_int, ctypes.c_double]
+        L.ec_varie.argtypes = [ctypes.c_double]
+        L.ec_objet.argtypes = [ctypes.c_int, V, V, ctypes.c_double, ctypes.c_double]
         L.ec_carte_poser.argtypes = [ctypes.c_int, V]
+        L.ec_experts.argtypes = [V, V, V, ctypes.c_int, ctypes.c_int]
         self.n, self.model, self.reels = n, m, reels
         self.c = np.zeros((n, 2, NX, NY), np.float32)
         self.v = np.zeros((n, NVEC), np.float32)
