@@ -34,7 +34,7 @@ Le jumeau et le robot calculent la même courbe entre les points (un point toute
 - **Corrigé le 26/12 après un essai de Louis (scène 1001)** : le nouveau RL y bougeait encore par à-coups. La vérification
   de la courbe demandait 20 mm de marge à la planche là où le trajet avait été accepté avec 15 mm (près de la prise et de la
   dépose) : tout repassait en points avec arrêts. Les deux vérifications utilisent maintenant la même marge. Et si un petit
-  bout ne passe vraiment pas, lui seul garde ses arrêts. Les 17 trajets concernés (sur 911), rejoués : 3 à 5 arrêts au
+  bout ne passe vraiment pas, lui seul garde ses arrêts. Trajets concernés : 17 sur 911 ; 16 rejoués : 3 à 5 arrêts au
   lieu de 10 environ, tous réussis.
 - **Le jumeau rejoue 3 fois plus vite que le robot** pour ne pas attendre, et le cube glisse alors un peu plus : scène 1001,
   14 mm de la cible en accéléré, 4,8 mm à la vitesse du robot (en simulation).
