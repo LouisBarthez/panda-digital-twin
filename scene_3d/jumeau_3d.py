@@ -27,7 +27,9 @@ Usage (PowerShell, venv activé, depuis pfe_mujoco) :
         à partir d'une photo enregistrée (vue de dessus d'un scan, capture de objets_d435...)
     python scene_3d\jumeau_3d.py --sim --scanner-nouveaux
         tout en simulation (spray + mug virtuels)
-    Options : --sans-scan (formes simples seulement), --sans-viewer
+    python scene_3d\jumeau_3d.py --hors-ligne perception\captures_planche\03_d435.npz --sans-scan --webcam
+        s'aide aussi de la webcam pour l'épaisseur des objets dont la D435 ne voit pas le sommet (forme_webcam.py)
+    Options : --sans-scan (formes simples seulement), --sans-viewer, --webcam (marche aussi avec --ip)
 Sorties (scene_3d/) :
     scene_percue.xml    scène MuJoCo complète (labo + robot + objets perçus), chargeable telle quelle
     scene_percue.json   objets (position, dimensions, source : scan ou vue de dessus), IoU, recalage
@@ -191,7 +193,7 @@ def construire_scene(objets, scans, T_bc, K, img_wh):
         if trop_haut:                                    # volume de sécurité au-dessus, invisible (groupe 3)
             b.add_geom(name=f"{nom}_haut", type=mujoco.mjtGeom.mjGEOM_BOX, size=[L / 2, l / 2, (H_INCONNUE - hh) / 2],
                        pos=[0, 0, H_INCONNUE / 2], group=3, rgba=[1, 0, 0, 0.3])
-        infos.append({"id": o["id"], "source": "vue de dessus", "forme": o["forme"], "sommet_hors_portee": bool(trop_haut)})
+        infos.append({"id": o["id"], "source": "D435 + webcam" if o.get("webcam") == "ok" else "vue de dessus", "forme": o["forme"], "sommet_hors_portee": bool(trop_haut)})
     return spec, infos
 
 
@@ -291,6 +293,9 @@ def main():
     ap.add_argument("--scanner-nouveaux", action="store_true",
                     help="scanner (tour du bras) chaque objet qui n'a pas encore de scan, puis construire le jumeau")
     ap.add_argument("--sans-scan", action="store_true", help="ne pas réutiliser les scans multi-vues")
+    ap.add_argument("--webcam", nargs="?", const="auto",
+                    help="s'aider de la webcam pour l'épaisseur des objets au sommet caché (photo enregistrée : même nom en _webcam.png, "
+                         "ou donner le fichier)")
     ap.add_argument("--suivre", action="store_true", help="avec --ip : le bras virtuel suit le vrai")
     ap.add_argument("--sans-viewer", action="store_true")
     ap.add_argument("--auto", action="store_true", help="pas d'Entrée entre les mouvements")
@@ -337,6 +342,18 @@ def main():
     else:
         raise SystemExit("[ERREUR] --ip, --hors-ligne ou --sim")
 
+    if args.webcam and args.sim:
+        print("[INFO] --webcam ignoré en simulation (voir eval_forme.py)")
+    elif args.webcam:
+        import forme_webcam as fw
+        fichier = None if args.webcam == "auto" else args.webcam
+        if args.hors_ligne and fichier is None:
+            fichier = args.hors_ligne.replace("_d435.npz", "_webcam.png")
+            if fichier == args.hors_ligne:
+                raise SystemExit("[ERREUR] pas de photo webcam avec cette photo D435 : --webcam FICHIER.png")
+        img_w, Kw, T_bw = fw.photo_webcam(fichier)
+        for ligne in fw.affiner_objets(objets, vue["prof_m"], vue["K"], T_bc, img_w, Kw, T_bw) or ["aucun objet au sommet caché : webcam inutile"]:
+            print("  " + ligne)
     aveugle = od.zone_aveugle(vue["prof_m"], vue["K"], T_bc, objets)
     if aveugle:
         print(f"[ATTENTION] {aveugle} : le jumeau ne le contient pas, ne pas s'y fier")
