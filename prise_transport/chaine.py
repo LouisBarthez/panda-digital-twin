@@ -33,10 +33,9 @@ from planif_expert import HOME_Q, vers_json  # noqa: E402
 from politique_libre import PolitiqueLibre  # noqa: E402
 from politique_prise import ANGLES, PolitiquePrise, prise_centre  # noqa: E402
 from trajectoire import rendre_continu  # noqa: E402
-from twin_scene import HOLE_R, HOLE_XY, RED_X, RED_Y, red_z  # noqa: E402
+from twin_scene import red_z  # noqa: E402
 
 HAUT = 0.08              # m : survol au-dessus de la prise et de la dépose
-LARGE = 15               # pixels : largeur minimale d'un vrai obstacle dans l'image
 MARGE = 0.01             # m : marge autour des obstacles, en plus des 2 cm du RL de transport
 TOUR_MAX = 250.0         # degrés de poignet au total (câble de la D435)
 POSTURES = [np.zeros(7)] + [np.random.default_rng(k).uniform(-.6, .6, 7) * [1, .5, 1, .5, 1, .5, 0] for k in range(4)]
@@ -47,8 +46,8 @@ def completer(z, T_bc, objets, num):
     """Corrige les objets détectés avant de construire le jumeau.
     - objet à prendre : empreinte et relief remesurés sur ses propres points -> « colonnes » (cases de 5 mm), au lieu d'une
       boîte pleine qui gêne les doigts dès que l'objet est irrégulier ;
-    - obstacles : tout ce qui dépasse de 2 cm ailleurs, voir obstacles()."""
-    n, cam, out = j3.od.normale_table(), T_bc[:2, 3], []
+    - obstacles : tout ce qui dépasse de 2 cm ailleurs, voir objets_manques()."""
+    n, out = j3.od.normale_table(), []
     Pn, _, _ = j3.od.nuage_base(z["prof_m"], z["K"], T_bc)
     h = Pn[:, 2] - red_z(Pn[:, 0], Pn[:, 1])
     for o in objets:
@@ -75,56 +74,8 @@ def completer(z, T_bc, objets, num):
                 o["colonnes"] = np.minimum(H, o["dims_m"][2] + .004)
         o["centre_xyz"] = [float(c[0]), float(c[1]), float(red_z(*c) + o["dims_m"][2] / 2)]
         out.append(o)
-    # pour les obstacles, tous les points : le filtre des bords enlève justement les faces verticales
-    Pn, px, py = j3.od.nuage_base(z["prof_m"], z["K"], T_bc, filtrer_bords=False)
-    (H, W), (bx, by) = z["prof_m"].shape, cr.BANDE_BORD_PX
-    k = (px >= bx) & (px < W - bx) & (py >= by) & (py < H - by)
-    Pn, px, py = Pn[k], px[k], py[k]
-    return out + obstacles(Pn, Pn[:, 2] - red_z(Pn[:, 0], Pn[:, 1]), n, cam, out[0], T_bc[2, 3], px, py, (H, W))
-
-
-def obstacles(Pn, h, n, cam, cible, z_cam, px, py, taille):
-    """Boîtes autour de tout ce qui dépasse de la table, sauf l'objet à prendre. On ne passe pas par detecter_objets() : une
-    planche debout, vue de haut par sa seule face, a une empreinte trop fine et il la jette (26/12 : 13 chocs sur 120 scènes).
-    La face cachée est inconnue : au moins 4 cm d'épaisseur (8 si on ne voit pas le sommet), ajoutés du côté opposé à la caméra.
-    Sur une vraie photo, le contour d'un objet laisse une traînée de faux points, large de quelques pixels : un amas
-    petit ET large de moins de LARGE pixels est ignoré (3 cm vus à 80 cm font 34 pixels)."""
-    sol = Pn[:, :2] - np.outer(np.maximum(h, 0), n[:2])
-    a, d = np.radians(cible["lacet_deg"]), sol - np.array(cible["centre_xyz"][:2])
-    soi = (np.abs(d @ [np.cos(a), np.sin(a)]) < cible["dims_m"][0] / 2 + .015) & (np.abs(d @ [-np.sin(a), np.cos(a)]) < cible["dims_m"][1] / 2 + .015)
-    x0, x1, y0, y1 = RED_X[0] + .01, RED_X[1] - .01, RED_Y[0] + .01, RED_Y[1] - .01
-    ok = (h > .02) & (h < .9) & ~soi & (sol[:, 0] > x0) & (sol[:, 0] < x1) & (sol[:, 1] > y0) & (sol[:, 1] < y1)
-    ok &= np.hypot(Pn[:, 0] - HOLE_XY[0], Pn[:, 1] - HOLE_XY[1]) > HOLE_R + .02
-    sol, h, px, py, out = sol[ok], h[ok], px[ok], py[ok], []
-    if not len(h):
-        return out
-    ij = np.floor((sol - [x0, y0]) / .01).astype(int)
-    G = np.zeros(ij.max(0) + 1, np.int32)
-    np.add.at(G, (ij[:, 0], ij[:, 1]), 1)
-    nb, lab = cv2.connectedComponents((G >= 4).astype(np.uint8), connectivity=8)
-    de = lab[ij[:, 0], ij[:, 1]]
-    for k in range(1, nb):
-        m = de == k
-        if m.sum() < 60:                                    # points isolés
-            continue
-        im = np.zeros(taille, np.uint8)
-        im[py[m], px[m]] = 1
-        im = cv2.morphologyEx(cv2.morphologyEx(im, cv2.MORPH_CLOSE, np.ones((5, 5))), cv2.MORPH_OPEN, np.ones((LARGE, LARGE)))
-        if m.sum() < 600 and not im.any():                  # traînée de contour (365 et 133 points, 14 et 11 pixels au labo)
-            continue
-        (cx, cy), (L, l), ang = cv2.minAreaRect(sol[m].astype(np.float32))
-        c, dims, a = np.array([cx, cy]), [float(L), float(l)], np.radians(ang)
-        haut = float(np.percentile(h[m], 99))
-        cache = z_cam - (red_z(*c) + haut) < cr.MIN_Z       # sommet trop près de la caméra : ni la hauteur ni la profondeur
-        mini = .08 if cache else .04                        # ne sont connues
-        for i, axe in enumerate((np.array([np.cos(a), np.sin(a)]), np.array([-np.sin(a), np.cos(a)]))):
-            if dims[i] < mini:
-                c, dims[i] = c + axe * np.sign((c - cam) @ axe) * (mini - dims[i]) / 2, mini
-        if dims[0] < dims[1]:
-            dims, ang = dims[::-1], ang + 90
-        out.append({"id": 100 + k, "centre_xyz": [float(c[0]), float(c[1]), float(red_z(*c) + haut / 2)], "dims_m": [*dims, haut],
-                    "lacet_deg": float(ang), "forme": "boite", "couleur_bgr": [60, 140, 220], "sommet_cache": bool(cache)})
-    return out
+    # obstacles : même fonction que le jumeau 3D et la prise seule (scene_3d/objets_d435.py), tous les points sauf l'objet à prendre
+    return out + [o for o, *_ in j3.od.objets_manques(z["prof_m"], z["K"], T_bc, out[:1])]
 
 
 def rectangles(H, pas=.006):
@@ -205,8 +156,8 @@ def scene_vue(z, T_bc, objets, num):
     for x in objets:
         if x["id"] != num:
             h = x["dims_m"][2]
-            if T_bc[2, 3] - (red_z(*x["centre_xyz"][:2]) + h) < cr.MIN_Z:
-                h = cr.H_MAX                                # sommet hors de portée de la D435 : infranchissable
+            if x.get("sommet_cache") or T_bc[2, 3] - (red_z(*x["centre_xyz"][:2]) + h) < cr.MIN_Z:
+                h = cr.H_MAX                                # sommet non vu par la D435 : infranchissable
             B.append([*x["centre_xyz"][:2], np.radians(x["lacet_deg"]), x["dims_m"][0] / 2, x["dims_m"][1] / 2, h])
     B = sorted(B, key=lambda b: -b[3] * b[4] * b[5])[:3]    # l'environnement du RL connaît 3 boîtes au plus
     return {"carte": carte, "boites": np.array(B).reshape(-1, 6) if B else np.array([[.5, -2., 0, .01, .01, .01]]), "objet": o}
@@ -378,6 +329,9 @@ def planifier(z, T_bc, objets, scans, num, cible, pol_prise, tr, methode="rl", c
     """Renvoie {"ok", "raison", "pl", "bras", "reposes", "essais"} ; ok = au moins 80 % de réussite dans le jumeau."""
     t0, wh = time.time(), z["prof_m"].shape[::-1]
     cible = np.asarray(cible, float)
+    aveugle = j3.od.zone_aveugle(z["prof_m"], z["K"], T_bc, objets)
+    if aveugle:
+        return {"ok": False, "raison": aveugle, "essais": 0, "reposes": 0, "duree_s": time.time() - t0}
     objets = completer(z, T_bc, objets, num)
     sc = scene_vue(z, T_bc, objets, num)
     vue = VueObjet(z, T_bc, sc["objet"])

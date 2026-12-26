@@ -26,7 +26,7 @@ sys.path.insert(0, HERE)
 import jumeau_3d as j3  # noqa: E402
 from env_prise import LACHER, carte_locale, ouverture, z_prise  # noqa: E402
 from eval_bras import OBS_Q, BrasObjet  # noqa: E402
-from objets_d435 import detecter_objets, nuage_base  # noqa: E402
+from objets_d435 import detecter_objets, nuage_base, zone_aveugle  # noqa: E402
 from planif_expert import CORPS_ROBOT, TCP_OFFSET, vers_json  # noqa: E402
 from politique_prise import ANGLES, PolitiquePrise, prise_centre  # noqa: E402
 from recalage_d435 import recaler  # noqa: E402
@@ -56,6 +56,21 @@ class BrasJumeau3D(BrasObjet):
             g.friction, g.condim = [frottement, .005, .0001], 4
         self.n_corps = np.array([0., 0., 1.])
         self._preparer(s, np.r_[b.pos, b.quat])
+        self.autres = {g for g in range(self.m.ngeom) if (self.m.geom(g).name or "").startswith("objet") and self.m.geom_bodyid[g] != self.o}
+
+    def executer(self, pl, q0=OBS_Q, image=None):
+        """Comme BrasObjet.executer, mais un contact avec un AUTRE objet (bras ou objet tenu) compte comme un échec."""
+        touche, m, d = set(), self.m, self.d
+
+        def voir():
+            for c in d.contact[:d.ncon]:
+                for x, y in ((c.geom1, c.geom2), (c.geom2, c.geom1)):
+                    if x in self.autres and c.dist < 0 and (m.geom_bodyid[y] in self.robot or m.geom_bodyid[y] == self.o):
+                        touche.add("bras" if m.geom_bodyid[y] in self.robot else "objet tenu")
+            if image:
+                image()
+        note, msg = super().executer(pl, q0, voir if self.autres else image)
+        return (0.0, "touche un autre objet (" + ", ".join(sorted(touche)) + ")") if touche else (note, msg)
 
 
 class SceneVue:
@@ -139,6 +154,9 @@ def preparer(z, T_bc, objets, scans, num, depose=None, methode="rl", modele="pri
     Renvoie {"ok", "raison", "traj" (json pour le serveur), "pl", "bras", "reposes", "tenus", "essais"}."""
     objet = next(o for o in objets if o["id"] == num)
     wh = z["prof_m"].shape[::-1]
+    aveugle = zone_aveugle(z["prof_m"], z["K"], T_bc, objets)
+    if aveugle:
+        return {"ok": False, "raison": aveugle, "reposes": 0, "tenus": 0, "essais": 0}
     bras = BrasJumeau3D(objets, scans, T_bc, z["K"], wh, num)
     vue, t = SceneVue(z, T_bc, objet), time.time()
     P = (propositions(PolitiquePrise(modele), vue, bras, depose, candidats) if methode == "rl"
@@ -176,6 +194,9 @@ def preparer(z, T_bc, objets, scans, num, depose=None, methode="rl", modele="pri
     appuie = [x[2] for x in R if x[2].startswith("appuie")]
     if appuie:
         return {**rep, "ok": False, "raison": f"la main {appuie[0]}"}
+    heurte = [x[2] for x in R if x[2].startswith("touche")]
+    if heurte:
+        return {**rep, "ok": False, "raison": f"dans le jumeau, {heurte[0]}"}
     if methode == "rl" and ok < .8 * len(R):
         return {**rep, "ok": False, "raison": "moins de 80 % de réussite dans le jumeau"}
     larg = [x[1] for x in R if x[0] > 0]

@@ -186,7 +186,8 @@ def construire_scene(objets, scans, T_bc, K, img_wh):
         else:
             b.add_geom(name=nom, type=mujoco.mjtGeom.mjGEOM_BOX, size=[L / 2, l / 2, hh / 2], rgba=rgba)
         # sommet trop près de la caméra : la D435 ne le mesure pas (planche debout vue à 48 cm au lieu de 54)
-        trop_haut = T_bc[2, 3] - (z0 + hh) < MIN_Z
+        # ou sommet coupé par le bord de l'image (sommet_cache)
+        trop_haut = o.get("sommet_cache") or T_bc[2, 3] - (z0 + hh) < MIN_Z
         if trop_haut:                                    # volume de sécurité au-dessus, invisible (groupe 3)
             b.add_geom(name=f"{nom}_haut", type=mujoco.mjtGeom.mjGEOM_BOX, size=[L / 2, l / 2, (H_INCONNUE - hh) / 2],
                        pos=[0, 0, H_INCONNUE / 2], group=3, rgba=[1, 0, 0, 0.3])
@@ -279,7 +280,7 @@ def comparer(vue, T_bc, m, d, carte_info, objets):
 def objets_a_scanner(objets, scans):
     """Objets sans scan (nouveaux ou déplacés de plus de 3 cm), assez gros et entiers dans l'image."""
     return [o for o in objets if scan_pour(o, scans or []) is None and not o["coupe_par_le_bord"]
-            and o["dims_m"][2] > 0.02 and o["aire_cm2"] >= 6]
+            and o["dims_m"][2] > 0.02 and o["aire_cm2"] >= 6 and not o.get("mal_vu")]      # planche debout : obstacle, pas à scanner
 
 
 def main():
@@ -336,6 +337,9 @@ def main():
     else:
         raise SystemExit("[ERREUR] --ip, --hors-ligne ou --sim")
 
+    aveugle = od.zone_aveugle(vue["prof_m"], vue["K"], T_bc, objets)
+    if aveugle:
+        print(f"[ATTENTION] {aveugle} : le jumeau ne le contient pas, ne pas s'y fier")
     t0 = time.time()
     spec, infos = construire_scene(objets, scans, T_bc, vue["K"], vue["prof_m"].shape[::-1])
     m = spec.compile()

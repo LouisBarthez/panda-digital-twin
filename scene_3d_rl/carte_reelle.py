@@ -73,8 +73,8 @@ def lire_capture(chemin, h_min=SEUIL):
                         o["dims_m"][2]] for o in objets]).reshape(-1, 6)
     # objet trop haut pour la D435 : son sommet n'est pas mesuré (planche debout : 48 cm vus au lieu de 54).
     # Le jumeau le considère alors comme infranchissable par le dessus
-    for b in boites:
-        if T_bc[2, 3] - (red_z(b[0], b[1]) + b[5]) < MIN_Z:
+    for b, o in zip(boites, objets):
+        if o.get("sommet_cache") or T_bc[2, 3] - (red_z(b[0], b[1]) + b[5]) < MIN_Z:
             b[5] = H_MAX
             info["sommet_hors_portee"] = True
     return carte_hauteurs(z["prof_m"], z["K"], T_bc), boites, {"objets": objets, "recalage": rec, "T_bc": T_bc, "q": z["q"], **info}

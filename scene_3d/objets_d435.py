@@ -56,6 +56,9 @@ H_MAX = 0.65          # au-delà : pas un objet posé (bras, bruit près de la c
 MARGE_TABLE = 0.01    # on ignore 1 cm sur les bords de la table
 MARGE_TROU = 0.02     # on ignore la bague du passe-câbles + 2 cm (trou noir : profondeur fausse)
 BANDE_BORD_PX = (40, 12)   # pixels ignorés au bord de l'image (gauche/droite, haut/bas)
+MIN_Z = 0.33          # sommet à moins de 33 cm de la D435 : hors portée, sa hauteur n'est pas mesurée
+TROU_PX = 75          # disque sans aucune mesure, en pixels : au-delà, zone_aveugle() (labo sans objet trop haut : 56 au plus)
+LARGE_PX = 15         # largeur minimale d'un vrai objet dans l'image, pour objets_manques() (3 cm vus à 80 cm font 34 pixels)
 DOSSIER_CAPTURES = os.path.join(HERE, "captures_objets")
 
 
@@ -119,6 +122,112 @@ def rect_robuste(pts, pas=1.0):
 
 
 # ---------------------------------------------------------------- détection
+def dans_boite(sol, o, marge=0.015):
+    """Points au sol (N, 2) situés dans l'empreinte de l'objet o, élargie de `marge`."""
+    a, d = np.radians(o["lacet_deg"]), sol - np.array(o["centre_xyz"][:2])
+    return ((np.abs(d @ [np.cos(a), np.sin(a)]) < o["dims_m"][0] / 2 + marge)
+            & (np.abs(d @ [-np.sin(a), np.cos(a)]) < o["dims_m"][1] / 2 + marge))
+
+
+def sommet_inconnu(h, h_objet, u, v, centre, T_base_cam, taille):
+    """Vrai si la D435 ne voit pas le sommet de l'objet : trop près d'elle, ou coupé par le bord de l'image (les points les plus
+    hauts sont alors tous au bord ; un objet à dessus plat coupé par le bord a aussi des points hauts ailleurs)."""
+    if T_base_cam[2, 3] - (float(red_z(*centre)) + h_objet) < MIN_Z:
+        return True
+    (H, W), (bx, by) = taille, BANDE_BORD_PX
+    m = h >= np.percentile(h, 97)
+    return bool(np.mean((u[m] < bx + 12) | (u[m] > W - bx - 13) | (v[m] < by + 12) | (v[m] > H - by - 13)) > 0.5)
+
+
+def zone_aveugle(prof_m, K, T_base_cam, objets):
+    """Un objet à moins de 28 cm de la D435 ne renvoie AUCUN point : planche debout juste sous la caméra = grand trou dans la
+    photo, et la détection ne voit rien. Renvoie un message si un trou est trop grand pour être une ombre ou un reflet, sinon "".
+    Le trou collé à un objet dont on sait déjà que le sommet est caché (ombre de la planche debout) ne compte pas."""
+    t = cv2.morphologyEx((prof_m <= 0).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
+    t = cv2.copyMakeBorder(t, 1, 1, 1, 1, cv2.BORDER_CONSTANT)
+    coeur = (cv2.distanceTransform(t, cv2.DIST_L2, 5) >= TROU_PX / 2).astype(np.uint8)
+    if not coeur.any():
+        return ""
+    P, u, v = nuage_base(prof_m, K, T_base_cam, filtrer_bords=False)
+    connu = np.zeros(prof_m.shape, np.uint8)
+    sol = P[:, :2] - np.outer(np.maximum(P[:, 2] - red_z(P[:, 0], P[:, 1]), 0), normale_table()[:2])
+    for o in objets:
+        if o.get("sommet_cache"):
+            m = dans_boite(sol, o, 0.03) & (P[:, 2] - red_z(P[:, 0], P[:, 1]) > 0.02)
+            connu[v[m], u[m]] = 1
+    nb, lab = cv2.connectedComponents(cv2.dilate(coeur, np.ones((TROU_PX, TROU_PX), np.uint8)) & t)
+    for k in range(1, nb):
+        z = (lab == k).astype(np.uint8)
+        if z.sum() < 0.7 * TROU_PX ** 2:                    # pixels isolés sans mesure, à côté du vrai trou
+            continue
+        bord = (cv2.dilate(z, np.ones((21, 21), np.uint8)) - z)[1:-1, 1:-1] > 0
+        if connu[bord].mean() < 0.2:
+            y, x = np.argwhere(z)[:, 0].mean(), np.argwhere(z)[:, 1].mean()
+            return f"zone aveugle dans la photo (pixel {x:.0f}, {y:.0f}) : un objet est peut-être trop près de la caméra"
+    return ""
+
+
+def epaissir(centre, dims, lacet_deg, mini, cam_xy):
+    """Porte l'empreinte à au moins `mini` m de côté, en ajoutant la matière du côté opposé à la caméra (face cachée).
+    Renvoie centre, [grand côté, petit côté], angle du grand côté (deg)."""
+    c, dims, a = np.array(centre, float), [float(x) for x in dims], np.radians(lacet_deg)
+    for i, axe in enumerate((np.array([np.cos(a), np.sin(a)]), np.array([-np.sin(a), np.cos(a)]))):
+        if dims[i] < mini:
+            c, dims[i] = c + axe * np.sign((c - cam_xy) @ axe) * (mini - dims[i]) / 2, mini
+    if dims[0] < dims[1]:
+        dims, lacet_deg = dims[::-1], lacet_deg + 90
+    return c, dims, float(lacet_deg)
+
+
+def objets_manques(prof_m, K, T_base_cam, connus):
+    """Boîtes autour de tout ce qui dépasse de 2 cm de la table et n'est pas dans un objet de `connus`.
+    Une planche debout, vue de haut par sa seule face, a une empreinte trop fine : le filtre des bords enlève presque tous ses
+    points et la détection normale la jette (26/12). Ici on garde tous les points.
+    La face cachée est inconnue : au moins 4 cm d'épaisseur (8 si on ne voit pas le sommet), ajoutés du côté opposé à la caméra.
+    Sur une vraie photo, le contour d'un objet laisse une traînée de faux points, large de quelques pixels : un amas
+    petit ET large de moins de LARGE_PX pixels est ignoré.
+    Renvoie [(objet, points au sol, u, v)]."""
+    n, cam = normale_table(), T_base_cam[:2, 3]
+    P, u, v = nuage_base(prof_m, K, T_base_cam, filtrer_bords=False)
+    (H, W), (bx, by) = prof_m.shape, BANDE_BORD_PX
+    k = (u >= bx) & (u < W - bx) & (v >= by) & (v < H - by)
+    P, u, v = P[k], u[k], v[k]
+    h = P[:, 2] - red_z(P[:, 0], P[:, 1])
+    sol = P[:, :2] - np.outer(np.maximum(h, 0), n[:2])
+    x0, x1 = RED_X[0] + MARGE_TABLE, RED_X[1] - MARGE_TABLE
+    y0, y1 = RED_Y[0] + MARGE_TABLE, RED_Y[1] - MARGE_TABLE
+    ok = (h > 0.02) & (h < 0.9) & (sol[:, 0] > x0) & (sol[:, 0] < x1) & (sol[:, 1] > y0) & (sol[:, 1] < y1)
+    ok &= np.hypot(P[:, 0] - HOLE_XY[0], P[:, 1] - HOLE_XY[1]) > HOLE_R + MARGE_TROU
+    for o in connus:
+        ok &= ~dans_boite(sol, o)
+    sol, h, u, v, out = sol[ok], h[ok], u[ok], v[ok], []
+    if not len(h):
+        return out
+    ij = np.floor((sol - [x0, y0]) / 0.01).astype(int)
+    G = np.zeros(ij.max(0) + 1, np.int32)
+    np.add.at(G, (ij[:, 0], ij[:, 1]), 1)
+    nb, lab = cv2.connectedComponents((G >= 4).astype(np.uint8), connectivity=8)
+    de = lab[ij[:, 0], ij[:, 1]]
+    for k in range(1, nb):
+        m = de == k
+        if m.sum() < 60:                                    # points isolés
+            continue
+        im = np.zeros((H, W), np.uint8)
+        im[v[m], u[m]] = 1
+        im = cv2.morphologyEx(cv2.morphologyEx(im, cv2.MORPH_CLOSE, np.ones((5, 5))), cv2.MORPH_OPEN,
+                              np.ones((LARGE_PX, LARGE_PX)))
+        if m.sum() < 600 and not im.any():                  # traînée de contour (365 et 133 points, 14 et 11 pixels au labo)
+            continue
+        (cx, cy), cotes, ang = cv2.minAreaRect(sol[m].astype(np.float32))
+        haut = float(np.percentile(h[m], 99))
+        cache = sommet_inconnu(h[m], haut, u[m], v[m], (cx, cy), T_base_cam, (H, W))   # ni hauteur ni profondeur connues
+        c, dims, ang = epaissir((cx, cy), cotes, ang, 0.08 if cache else 0.04, cam)
+        out.append(({"id": 100 + k, "centre_xyz": [float(c[0]), float(c[1]), float(red_z(*c) + haut / 2)],
+                     "dims_m": [*dims, haut], "lacet_deg": ang, "forme": "boite", "couleur_bgr": [60, 140, 220],
+                     "sommet_cache": bool(cache)}, sol[m], u[m], v[m]))
+    return out
+
+
 def detecter_objets(prof_m, couleur_bgr, K, T_base_cam, h_min=0.012, aire_min_cm2=3.0):
     P, u, v = nuage_base(prof_m, K, T_base_cam)
     n = normale_table()
@@ -175,6 +284,8 @@ def detecter_objets(prof_m, couleur_bgr, K, T_base_cam, h_min=0.012, aire_min_cm
         aire_coque = float(cv2.contourArea(coque))
         (cxc, cyc), r = cv2.minEnclosingCircle(pts_sol)
         remplissage = aire_coque / max(L * l, 1e-9)
+        # sommet non vu : on ne voit que la face avant (planche debout au labo : 4 mm d'épaisseur au lieu de 30)
+        cache = sommet_inconnu(hk, h, u[sel], v[sel], centre, T_base_cam, prof_m.shape)
         rondeur = aire_coque / max(np.pi * r * r, 1e-9)
         if rondeur > 0.80 and L / max(l, 1e-6) < 1.25:
             forme = "cylindre"
@@ -192,8 +303,11 @@ def detecter_objets(prof_m, couleur_bgr, K, T_base_cam, h_min=0.012, aire_min_cm
         masque = (lab == k).astype(np.uint8)
         anneau = cv2.dilate(masque, np.ones((5, 5), np.uint8)) - masque
         ombre = float((anneau & ~connu).sum()) / max(int(anneau.sum()), 1)
-        z_sol = float(red_z(*centre))
         nature = nature_probable(L, l, h, forme)
+        if cache and l < 0.08:
+            centre, (L, l), ang = epaissir(centre, (L, l), ang, 0.08, T_base_cam[:2, 3])
+            forme = "boite"
+        z_sol = float(red_z(*centre))
         hh, ww = prof_m.shape
         bx, by = BANDE_BORD_PX
         coupe = bool(np.any((u[sel] < bx + 8) | (u[sel] > ww - bx - 9) | (v[sel] < by + 8) | (v[sel] > hh - by - 9)))
@@ -212,6 +326,7 @@ def detecter_objets(prof_m, couleur_bgr, K, T_base_cam, h_min=0.012, aire_min_cm
             "aire_cm2": round(aire_cm2, 1),
             "ombre_pct": round(100 * ombre),
             "coupe_par_le_bord": coupe,
+            "sommet_cache": cache,
             "remplissage": round(remplissage, 2),
             "rondeur": round(rondeur, 2),
         })
@@ -220,6 +335,24 @@ def detecter_objets(prof_m, couleur_bgr, K, T_base_cam, h_min=0.012, aire_min_cm
     for i, o in enumerate(objets, 1):
         nouv[etiquettes == o["id"]] = i
         o["id"] = i
+    # ce que la détection ci-dessus a jeté (planche debout vue par la tranche) : ajouté à la fin, les numéros ne changent pas
+    for o, sol_k, uk, vk in objets_manques(prof_m, K, T_base_cam, objets):
+        o["id"] = len(objets) + 1
+        L, l, h = o["dims_m"]
+        a, c = np.radians(o["lacet_deg"]), np.array(o["centre_xyz"][:2])
+        ax, ay = np.array([np.cos(a), np.sin(a)]) * L / 2, np.array([-np.sin(a), np.cos(a)]) * l / 2
+        hh, ww = prof_m.shape
+        bx, by = BANDE_BORD_PX
+        o.update({"dessus_plat": False, "nature_probable": nature_probable(L, l, h, "boite"), "mal_vu": True,
+                  "couleur_bgr": [int(x) for x in np.median(couleur_bgr[vk, uk], axis=0)],
+                  "empreinte_xy": [[round(float(x), 4) for x in c + i * ax + j * ay] for i, j in ((1, 1), (-1, 1), (-1, -1), (1, -1))],
+                  "points": int(len(uk)), "aire_cm2": round(L * l * 1e4, 1), "ombre_pct": 100,
+                  "coupe_par_le_bord": bool(np.any((uk < bx + 8) | (uk > ww - bx - 9) | (vk < by + 8) | (vk > hh - by - 9))),
+                  "remplissage": 1.0, "rondeur": 0.0})
+        jx, jy = np.clip(((sol_k - [x0, y0]) / CELL).astype(int), 0, [nx - 1, ny - 1]).T
+        libre = nouv[jy, jx] == 0
+        nouv[jy[libre], jx[libre]] = o["id"]
+        objets.append(o)
     carte_info = {"hauteur": carte, "etiquettes": nouv, "origine_xy": np.array([x0, y0]), "pas": CELL}
     return objets, carte_info, info
 
