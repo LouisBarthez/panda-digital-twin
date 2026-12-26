@@ -118,6 +118,8 @@ def rendre_lisse(bras, pl, et, vitesse=0.1):
         lisse = rendre_continu(et, OBS_Q, vitesse, valide)
     finally:
         bras.porte, bras.pose0, bras.ouv = None, pose0, pl["ouv"]
+    if lisse is not None and any(e["type"] == "q" for e in lisse):
+        lisse = None                                 # un bout ne passe pas : toute la prise se joue point par point
     if lisse is not None:
         pl["traj"], pl["vitesse"] = [np.asarray(e["points"]) for e in lisse if e["type"] == "traj"], vitesse
     return lisse

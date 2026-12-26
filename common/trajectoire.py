@@ -124,15 +124,28 @@ def continu(Q, vitesse=0.1, valide=None):
         # le coin le plus proche qu'on peut encore arrondir moins
         k = [i for i in range(1, len(Q) - 1) if niveau[i] < len(ARRONDIS) - 1]
         if not k:
-            return None, {"raison": f"collision vers le point {mauvais:.1f}"}
+            return None, {"raison": f"collision vers le point {mauvais:.1f}", "ou": mauvais}
         niveau[min(k, key=lambda i: abs(i - mauvais))] += 1
     return None, {"raison": "arrondis épuisés"}
+
+
+def _morceaux(Q, vitesse, valide, d=0):
+    """Trajet Q en morceaux [(premier point, dernier point, P ou None, infos)]. Si un segment ne passe pas la
+    vérification fine, lui seul garde ses arrêts (P = None) ; ce qui est avant et après reste fluide."""
+    P, inf = continu(Q, vitesse, (lambda a, b, pos: valide(a, b, pos + d)) if valide else None)
+    n = len(Q) - 1
+    if P is not None or n == 1 or "ou" not in inf:
+        return [(d, d + n, P, inf)]
+    k = min(int(inf["ou"]), n - 1)                        # numéro du segment refusé
+    avant = _morceaux(Q[:k + 1], vitesse, valide, d) if k > 0 else []
+    apres = _morceaux(Q[k + 1:], vitesse, valide, d + k + 1) if k + 1 < n else []
+    return avant + [(d + k, d + k + 1, None, {})] + apres
 
 
 def rendre_continu(etapes, q_depart, vitesse=0.1, valide=None):
     """Étapes du jumeau (points « q ») -> mêmes étapes, avec un seul « traj » entre deux actions de la pince.
     valide(groupe, noms) -> fonction de vérification pour continu(), ou None.
-    Renvoie None si un morceau ne passe pas (garder alors les étapes d'origine)."""
+    Un segment qui ne passe pas garde ses arrêts, le reste est fluide. None si rien ne passe."""
     out, q, i, g = [], np.asarray(q_depart, float), 0, 0
     while i < len(etapes):
         if etapes[i]["type"] != "q":
@@ -143,16 +156,20 @@ def rendre_continu(etapes, q_depart, vitesse=0.1, valide=None):
         while k < len(etapes) and etapes[k]["type"] == "q":
             k += 1
         noms = [e["nom"] for e in etapes[i:k]]
-        P, inf = continu([q] + [e["q"] for e in etapes[i:k]], vitesse, valide(g, noms) if valide else None)
-        if P is None:
-            return None
+        points = [q] + [np.asarray(e["q"], float) for e in etapes[i:k]]
+        morceaux = _morceaux(points, vitesse, valide(g, noms) if valide else None)
         # si la prise rate, le robot rouvre et remonte tout droit au dernier point avant la descente
         if k < len(etapes) and etapes[k]["type"] == "saisir" and k - i >= 2:
             etapes = [*etapes[:k], {**etapes[k], "repli": np.asarray(etapes[k - 2]["q"], float)}, *etapes[k + 1:]]
-        out.append({"type": "traj", "nom": f"{noms[0].rsplit(' ', 1)[0]}..{noms[-1].rsplit(' ', 1)[0]}", "noms": noms,
-                    "points": P, "vitesse": vitesse, **inf})
+        for a, b, P, inf in morceaux:                     # segment n : du point n au point n + 1, étape i + n
+            if P is None:
+                out += [dict(e) for e in etapes[i + a:i + b]]
+                continue
+            nm = noms[a:b]
+            out.append({"type": "traj", "nom": f"{nm[0].rsplit(' ', 1)[0]}..{nm[-1].rsplit(' ', 1)[0]}", "noms": nm,
+                        "points": P, "vitesse": vitesse, **inf})
         q, i, g = np.asarray(etapes[k - 1]["q"], float), k, g + 1
-    return out
+    return out if any(e["type"] == "traj" for e in out) else None
 
 
 def main():

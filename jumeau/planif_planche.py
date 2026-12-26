@@ -486,11 +486,21 @@ def _en_continu(pl, etapes, q0, det, porte, cube_pose_fin, vitesse):
         def ok(a, b, pos):
             # près du cube et de la table, mêmes tolérances que pour les segments verticaux
             k = int(min(max(pos, 0), len(noms) - 1e-6))
-            v = [k] + ([k + 1] if pos - k > 0.5 and k + 1 < len(noms) else []) + ([k - 1] if pos - k < 0.5 and k > 0 else [])
+            r = portee[0]
+            v = [k] + ([k + 1] if pos - k > r and k + 1 < len(noms) else []) + ([k - 1] if pos - k < 1 - r and k > 0 else [])
             return pl.segment_libre(a, b, l, "prise" if any(pres[i] for i in v) else "libre")
         return ok
     try:
-        return rendre_continu(etapes, q0, vitesse, valide)
+        portee, mieux = [0.5], None
+        for portee[0] in (0.5, -1.0):
+            # 2e essai : la tolérance de prise (15 mm à la planche au lieu de 20) couvre tout le segment voisin de la
+            # descente ou de la dépose, comme quand le RL et le planificateur ont accepté ce trajet (26/12, scène 1001)
+            ec = rendre_continu(etapes, q0, vitesse, valide)
+            if ec is not None:
+                mieux = ec
+                if not any(e["type"] == "q" for e in ec):
+                    break
+        return mieux
     finally:
         pl.porte = None
 
@@ -582,8 +592,8 @@ def planifier_planche(q_depart, cube_xy, lacet_deg, cible_xy, planche, politique
         ec = _en_continu(pl, etapes, q0, det, porte, np.r_[cible_xy[0], cible_xy[1], zc, quat_pose], vitesse)
         if ec is not None:
             etapes = ec
-            info["n_arrets"] = sum(1 + e["arrets"] for e in etapes if e["type"] == "traj")
-        info["continu"] = ec is not None
+            info["n_arrets"] = sum(1 + e["arrets"] if e["type"] == "traj" else e["type"] == "q" for e in etapes)
+        info["continu"] = not any(e["type"] == "q" for e in etapes)
     info["duree_s"] = round(time.time() - t0, 1)
     from decisions_planche import ROUTES
     if politique == "il" and not info.get("secours"):

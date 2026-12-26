@@ -31,7 +31,13 @@ Le jumeau et le robot calculent la même courbe entre les points (un point toute
 - Auto-test sur 200 trajets : vitesse et accélération dans les limites (1 % de dépassement au pire sur l'accélération choisie, très en dessous de celle du Panda).
 - Le programme C++ compile avec libfranka 0.8.0. Joué sur un **faux robot** (un programme qui refuse ce que le Panda
   refuserait), il suit exactement la courbe du jumeau.
-- Quand aucune courbe ne passe (17 trajets réussis sur 911 dans la partie 2), on garde les points de passage avec arrêts.
+- **Corrigé le 26/12 après un essai de Louis (scène 1001)** : le nouveau RL y bougeait encore par à-coups. La vérification
+  de la courbe demandait 20 mm de marge à la planche là où le trajet avait été accepté avec 15 mm (près de la prise et de la
+  dépose) : tout repassait en points avec arrêts. Les deux vérifications utilisent maintenant la même marge. Et si un petit
+  bout ne passe vraiment pas, lui seul garde ses arrêts. Les 17 trajets concernés (sur 911), rejoués : 3 à 5 arrêts au
+  lieu de 10 environ, tous réussis.
+- **Le jumeau rejoue 3 fois plus vite que le robot** pour ne pas attendre, et le cube glisse alors un peu plus : scène 1001,
+  14 mm de la cible en accéléré, 4,8 mm à la vitesse du robot (en simulation).
 
 ## Installer sur l'Ubuntu (hôte, `mea@`)
 Il faut changer les deux fichiers ensemble : le nouveau serveur a besoin du nouveau programme.
