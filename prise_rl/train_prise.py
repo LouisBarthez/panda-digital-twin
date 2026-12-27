@@ -33,7 +33,7 @@ PAR_SCENE = 8                    # essais par objet (la construction de la scèn
 
 def travail(args):
     """Joue n scènes avec la politique courante : 1 essai glouton, les autres explorent."""
-    graine, n, etat, eps, tau, varie = args
+    graine, n, etat, eps, tau, varie, mu_reel = args
     torch.set_num_threads(1)
     rng = np.random.default_rng(graine)
     net = ReseauPrise.depuis(etat)
@@ -41,7 +41,7 @@ def travail(args):
     out, glouton = [], []
     while n > 0:
         try:
-            sc = Scene(rng, inedit={0: False, 1: "v2", 2: "v4"}[varie])
+            sc = Scene(rng, inedit={0: False, 1: "v2", 2: "v4"}[varie], mu_reel=mu_reel)
         except Exception:
             continue
         if not sc.stable or sc.centre is None or (sc.carte[0] > .012).sum() < 6:
@@ -80,6 +80,7 @@ def main():
     ap.add_argument("--depart", help="poids de départ")
     ap.add_argument("--grand", action="store_true", help="v3 : réseau plus grand, 6 choix (2 ouvertures)")
     ap.add_argument("--eps0", type=float, help="part d'essais au hasard au début")
+    ap.add_argument("--mu-reel", action="store_true", help="frottement de 0,4 à 0,9 réellement appliqué entre doigts et objet (PARTIE 10)")
     a = ap.parse_args()
     torch.manual_seed(a.graine)
     torch.set_num_threads(a.coeurs)
@@ -115,7 +116,7 @@ def main():
             frac = n / a.essais
             eps, tau = max(0.08, (a.eps0 or (0.4 if a.depart else 0.8)) - 2.5 * frac), 0.12
             etat = {k: v.clone() for k, v in net.state_dict().items()}
-            res = pool.map(travail, [(a.graine * 10 ** 6 + tour * 100 + k, 40, etat, eps, tau, a.varie) for k in range(a.coeurs)])
+            res = pool.map(travail, [(a.graine * 10 ** 6 + tour * 100 + k, 40, etat, eps, tau, a.varie, a.mu_reel) for k in range(a.coeurs)])
             for out, gl in res:
                 for x, h, p, r in out:
                     if n < len(X):

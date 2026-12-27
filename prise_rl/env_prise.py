@@ -225,14 +225,31 @@ def construire(formes, frottement, densite, maillage=None):
     return s.compile()
 
 
+def regler_contact(m, objet, doigts, frottement=None, force=None):
+    """Frottement doigts / objet et serrage VRAIMENT appliqués, sur un modèle déjà compilé (crash_prise.py, 27/12).
+    MuJoCo garde le plus grand des deux frottements : avec des doigts à 1,0, tirer celui de l'objet entre 0,4 et 0,9 n'avait
+    aucun effet. Ici les doigts passent à presque 0, donc c'est la valeur de l'objet qui compte. La table n'est pas changée."""
+    if frottement is not None:
+        for g in range(m.ngeom):
+            if m.geom_bodyid[g] in doigts:
+                m.geom_friction[g] = [.01, .005, .0001]
+            elif m.geom_bodyid[g] == objet:
+                m.geom_friction[g, 0] = frottement
+    if force is not None:
+        for n in ("a_finger_joint1", "a_finger_joint2"):
+            m.actuator(n).forcerange[:] = [-force, force]
+
+
 class Scene:
     """Un objet posé sur la table : photo D435 simulée, puis essais de prise (remis en place entre deux)."""
 
     def __init__(self, rng, inedit=False, famille=None, formes=None, xy=None, lacet=None, maillage=None, frottement=None,
-                 densite=None, bruit=1.0, quat=None):
+                 densite=None, bruit=1.0, quat=None, mu_reel=False):
         """inedit : False = familles v1, True = mug / spray / étoile, "v2" = mélange d'entraînement des v2 et v3,
         "v4" = idem avec plus de vrais objets, déformés au hasard,
-        "reels" = vrais objets scannés de test, "reels_app" = ceux de l'entraînement (mise au point). quat : orientation avant de laisser l'objet se poser."""
+        "reels" = vrais objets scannés de test, "reels_app" = ceux de l'entraînement (mise au point). quat : orientation avant de laisser l'objet se poser.
+        mu_reel : le frottement tiré (0,4 à 0,9) agit vraiment entre les doigts et l'objet, voir regler_contact(). Faux par défaut :
+        les versions v1 à v5 ont été entraînées et mesurées avec un frottement de 1,0."""
         self.rng = rng
         if inedit in ("v2", "v4", "reels", "reels_app") and formes is None and maillage is None and famille is None:
             if inedit in ("reels", "reels_app") or rng.random() < (PART_REELS if inedit == "v2" else PART_REELS_V4):
@@ -255,6 +272,8 @@ class Scene:
             self.m = m = construire(formes, mu, rho * 0.8 * rng.uniform(.4, 1) / m.body_mass[m.body("objet").id], maillage)
         self.d = d = mujoco.MjData(m)
         self.o = m.body("objet").id
+        if mu_reel:
+            regler_contact(m, self.o, {m.body(n).id for n in ("left_finger", "right_finger")}, mu)
         self.qo = m.jnt_qposadr[m.body_jntadr[self.o]]
         self.geoms_o = [g for g in range(m.ngeom) if m.geom_bodyid[g] == self.o]
         self.site = m.site("tcp").id

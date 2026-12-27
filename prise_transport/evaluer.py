@@ -1,4 +1,4 @@
-"""PARTIE 6 — Mesure de la chaîne prise + transport sur des scènes simulées, objets jamais vus.
+"""PARTIES 6 et 11 — Mesure de la chaîne prise + transport sur des scènes simulées, objets jamais vus.
 
     python prise_transport/evaluer.py --n 20                     compare 4 versions sur les mêmes scènes
     python prise_transport/evaluer.py --n 3 --versions "RL + RL" --viewer      regarder 3 scènes en 3D
@@ -31,6 +31,9 @@ SORTIE = os.path.join(HERE, "resultats_chaine.json")
 VERSIONS = {"RL + RL": ("rl", "rl"), "centre + RL": ("centre", "rl"), "RL + droit": ("rl", "droit"), "RL + RRT": ("rl", "rrt")}
 
 
+DEUX_PHOTOS = True          # PARTIE 11 ; --avant : False, et pince toujours verticale
+
+
 class Monde(BrasObjet):
     """La scène « vraie » : Panda, objet scanné mobile, obstacles."""
 
@@ -47,12 +50,19 @@ class Monde(BrasObjet):
             c.add_geom(name=f"obst{k}", type=mujoco.mjtGeom.mjGEOM_BOX, size=[hx, hy, h / 2], rgba=[.9, .6, .2, 1])
         super()._preparer(s, pose0)
 
-    def photo(self, rng, w=1280, h=720):
-        """Photo D435 simulée depuis la pose perchée, et pose (légèrement fausse) de la caméra."""
+    def photo(self, rng, w=1280, h=720, decale=0.0):
+        """Photo D435 simulée depuis la pose perchée, et pose (légèrement fausse) de la caméra.
+        decale : caméra déplacée de tant de mètres selon y (2e photo quand la 1re a une zone aveugle, PARTIE 11)."""
         m, d = self.m, mujoco.MjData(self.m)
         d.qpos[:] = self.d.qpos
         d.qpos[self.qa], d.qpos[self.f] = OBS_Q, .04
         mujoco.mj_forward(m, d)
+        if decale:
+            q = self.ik(d.site_xpos[self.tcp] + [0, decale, 0], d.site_xmat[self.tcp].reshape(3, 3).copy(), OBS_Q, OBS_Q)
+            if q is None:
+                return None, None
+            d.qpos[self.qa] = q
+            mujoco.mj_forward(m, d)
         m.vis.global_.offwidth, m.vis.global_.offheight = max(w, m.vis.global_.offwidth), max(h, m.vis.global_.offheight)
         r = mujoco.Renderer(m, h, w)
         r.update_scene(d, camera="d435")
@@ -138,7 +148,18 @@ def une_scene(g, outils, versions, voir=False):
     w = Monde(s, obst)
     z, T_bc = w.photo(rng)
     objets, _, _ = detecter_objets(z["prof_m"], z["couleur"], z["K"], T_bc)
-    r = {"g": g, "objet": s.famille, "n_obst": len(obst), "h_max": max(o[5] for o in obst)}
+    r = {"g": g, "objet": s.famille, "n_obst": len(obst), "h_max": max(o[5] for o in obst), "photo": 1}
+    if DEUX_PHOTOS and ch.j3.od.zone_aveugle(z["prof_m"], z["K"], T_bc, objets):
+        for dy in (.18, -.18):                             # une planche juste sous la caméra : on la regarde de côté
+            z2, T2 = w.photo(rng, decale=dy)
+            if z2 is None:
+                continue
+            o2, _, _ = detecter_objets(z2["prof_m"], z2["couleur"], z2["K"], T2)
+            if ch.j3.od.zone_aveugle(z2["prof_m"], z2["K"], T2, o2):
+                continue
+            if any(np.linalg.norm(np.array(o["centre_xyz"][:2]) - vrai_centre) < .05 for o in o2):
+                z, T_bc, objets, r["photo"] = z2, T2, o2, 2
+                break
     if not objets:
         return {**r, **{v: {"ok": False, "raison": "objet non détecté", "s": 0} for v in versions}}
     o = min(objets, key=lambda o: np.linalg.norm(np.array(o["centre_xyz"][:2]) - vrai_centre))
@@ -159,6 +180,7 @@ def une_scene(g, outils, versions, voir=False):
                      ok=bool(j["ok"]))
             if voir:
                 montrer(Monde(s, obst), p["pl"], cible, centre, v)
+        x["penche"] = p["pl"].get("penche", 0) if "pl" in p else 0
         r[v] = x
     return r
 
@@ -195,11 +217,15 @@ def main():
     ap.add_argument("--versions", nargs="+", default=list(VERSIONS), choices=list(VERSIONS))
     ap.add_argument("--modele", default="rl_objet.pt")
     ap.add_argument("--sortie")
+    ap.add_argument("--avant", action="store_true", help="version de la PARTIE 6 : pince toujours verticale, une seule photo, obstacle coupé par le bord non prolongé")
     ap.add_argument("--viewer", action="store_true", help="montre chaque plan en 3D")
     ap.add_argument("--bilan", action="store_true")
     a = ap.parse_args()
     if a.bilan:
         return bilan(json.load(open(SORTIE, encoding="utf-8")))
+    if a.avant:
+        global DEUX_PHOTOS
+        DEUX_PHOTOS, ch.INCLINAISONS, ch.HORS_PHOTO = False, (), 0
     torch.set_num_threads(1)
     outils = {"prise": PolitiquePrise(), "rl": ch.Transport("rl", a.modele)}
     env = outils["rl"].pol.env

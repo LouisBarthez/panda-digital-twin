@@ -21,7 +21,7 @@ JEUX = {"simples": {}, "mug": {"famille": "mug"}, "spray_etoile": None, "reels":
 
 
 def bloc(a):
-    jeu, graines, modeles = a
+    jeu, graines, modeles, mu_reel = a
     torch.set_num_threads(1)
     pol, R = {m: PolitiquePrise("+".join(f"prise_rl_{x}.pt" for x in m.split("+"))) for m in modeles}, []
     for g in graines:
@@ -29,7 +29,7 @@ def bloc(a):
         kw = JEUX[jeu] if JEUX[jeu] is not None else {"famille": ("spray", "etoile")[g // 2 % 2]}
         while True:
             try:
-                s = Scene(rng, **kw)
+                s = Scene(rng, mu_reel=mu_reel, **kw)
             except Exception:
                 continue
             if s.stable and s.centre is not None and (s.carte[0] > .012).sum() >= 6:
@@ -55,18 +55,20 @@ def main():
     ap.add_argument("--modeles", nargs="+", default=["v2", "v3"], help="v3 -> prise_rl_v3.pt ; v4+v5 -> moyenne des deux")
     ap.add_argument("--sortie", default="resultats_v3.json")
     ap.add_argument("--debut", type=int, default=0, help="premier tirage (0 à 599 déjà utilisés pour choisir la v4)")
+    ap.add_argument("--mu-reel", action="store_true", help="frottement de 0,4 à 0,9 réellement appliqué (PARTIE 10)")
+    ap.add_argument("--coeurs", type=int, default=2)
     a = ap.parse_args()
     B, f = {}, os.path.join(HERE, a.sortie)
-    with mp.get_context("spawn").Pool(2) as pool:
+    with mp.get_context("spawn").Pool(a.coeurs) as pool:
         for jeu in a.jeux:
-            R = sum(pool.map(bloc, [(jeu, list(range(a.debut + k, a.debut + a.n, 2)), a.modeles) for k in range(2)]), [])
+            R = sum(pool.map(bloc, [(jeu, list(range(a.debut + k, a.debut + a.n, 20)), a.modeles, a.mu_reel) for k in range(20)]), [])
             B[jeu] = R
             print(f"{jeu} ({len(R)} objets) : reposé dans la même position / au moins tenu")
             for nom in ("centre", "geometrique", *a.modeles):
                 x = np.array([r[nom][0] for r in R])
                 p = (x >= 1).mean()
                 print(f"  {nom:12s} {100 * p:5.1f} % (+/- {196 * np.sqrt(p * (1 - p) / len(x)):.0f}) / {100 * (x > 0).mean():5.1f} %", flush=True)
-            json.dump(B, open(f, "w"), ensure_ascii=False)
+            json.dump(B, open(f, "w", encoding="utf-8"), ensure_ascii=False)
 
 
 if __name__ == "__main__":

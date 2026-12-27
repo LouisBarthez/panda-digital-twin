@@ -61,6 +61,7 @@ class EnvLibre:
         for k in range(NOB):
             b = spec.worldbody.add_body(name=f"obs{k}", mocap=True, pos=[0, 0, -5 - k])
             b.add_geom(name=f"obs{k}", type=mujoco.mjtGeom.mjGEOM_BOX, size=[.05, .05, .05], contype=0, conaffinity=0)
+        spec.memory = 2 * 2 ** 20                      # 2 Mo par environnement au lieu de 14 : Windows réserve tout (3,6 Go pour 256)
         m = spec.compile()
         d = mujoco.MjData(m)
         ix = Indices(m)

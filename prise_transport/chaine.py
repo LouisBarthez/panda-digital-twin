@@ -38,6 +38,10 @@ from twin_scene import red_z  # noqa: E402
 HAUT = 0.08              # m : survol au-dessus de la prise et de la dépose
 MARGE = 0.01             # m : marge autour des obstacles, en plus des 2 cm du RL de transport
 TOUR_MAX = 250.0         # degrés de poignet au total (câble de la D435)
+# PARTIE 11 (27/12) : pince inclinée (degrés) quand aucune prise verticale ne passe. Elle penche autour de l'axe de serrage : les doigts
+# restent à plat sur l'objet, seul l'avant-bras se décale. () = version de la PARTIE 6
+INCLINAISONS = (20, -20, 35, -35)
+HORS_PHOTO = 0.12        # m : prolongement supposé d'un obstacle coupé par le bord de la photo (0 = version de la PARTIE 6)
 POSTURES = [np.zeros(7)] + [np.random.default_rng(k).uniform(-.6, .6, 7) * [1, .5, 1, .5, 1, .5, 0] for k in range(4)]
 
 
@@ -75,7 +79,25 @@ def completer(z, T_bc, objets, num):
         o["centre_xyz"] = [float(c[0]), float(c[1]), float(red_z(*c) + o["dims_m"][2] / 2)]
         out.append(o)
     # obstacles : même fonction que le jumeau 3D et la prise seule (scene_3d/objets_d435.py), tous les points sauf l'objet à prendre
-    return out + [o for o, *_ in j3.od.objets_manques(z["prof_m"], z["K"], T_bc, out[:1])]
+    M = j3.od.objets_manques(z["prof_m"], z["K"], T_bc, out[:1])
+    return out + [o for o, *_ in M] + ([b for m in M for b in hors_photo(*m, z["prof_m"].shape, T_bc)] if HORS_PHOTO else [])
+
+
+def hors_photo(o, sol, u, v, taille, T_bc):
+    """Obstacle coupé par le bord de la photo : la suite n'est pas visible. On suppose qu'il continue de HORS_PHOTO m vers l'extérieur
+    (sinon le bras passe dans la partie qu'on ne voit pas, scène 9006). Renvoie 0, 1 ou 2 boîtes en plus."""
+    (H, W), (bx, by), L = taille, j3.od.BANDE_BORD_PX, []
+    for k, (m, d) in enumerate(((u < bx + 3, (-1, 0, 0)), (u > W - bx - 4, (1, 0, 0)), (v < by + 3, (0, -1, 0)), (v > H - by - 4, (0, 1, 0)))):
+        if m.sum() < 15:
+            continue
+        e = T_bc[:2, :3] @ np.array(d, float)                  # vers l'extérieur de la photo, à plat sur la table
+        e /= np.linalg.norm(e)
+        f = np.array([-e[1], e[0]])
+        t, r = np.percentile(sol[m] @ f, (1, 99)), np.median(sol[m] @ e)
+        c, large = f * t.mean() + e * (r + HORS_PHOTO / 2), float(t[1] - t[0]) + .04
+        L.append({**o, "id": o["id"] + 100 * (k + 1), "centre_xyz": [float(c[0]), float(c[1]), float(red_z(*c) + o["dims_m"][2] / 2)],
+                  "dims_m": [HORS_PHOTO, large, o["dims_m"][2]], "lacet_deg": float(np.degrees(np.arctan2(e[1], e[0])))})
+    return L
 
 
 def rectangles(H, pas=.006):
@@ -164,14 +186,17 @@ def scene_vue(z, T_bc, objets, num):
 
 
 # ------------------------------------------------------------------------------- un plan complet pour une prise donnée
-def plan_complet(bras, tr, sc, xy, angle, z, ouv, cible, vitesse=0.1):
-    """Prise (xy, angle, z) -> dépose de l'objet centré sur `cible` -> retour. (plan ou None, raison)"""
+def plan_complet(bras, tr, sc, xy, angle, z, ouv, cible, vitesse=0.1, penche=0):
+    """Prise (xy, angle, z) -> dépose de l'objet centré sur `cible` -> retour. (plan ou None, raison)
+    penche : inclinaison de la pince en degrés, la même à la prise et à la dépose, donc l'objet reste droit."""
     o, raison = sc["objet"], "prise inaccessible"
     dims, c3 = np.array(o["dims_m"]) / 2, np.array(o["centre_xyz"], float)
     bras.ouv, bras.porte, pose0 = ouv, None, bras.pose0.copy()
-    R = bras.R(angle)
+    t = np.radians(penche)
+    R = bras.R(angle) @ np.array([[np.cos(t), 0, np.sin(t)], [0, 1, 0], [-np.sin(t), 0, np.cos(t)]])
+    monte = -HAUT * R[:, 2]                                   # on arrive et on repart le long de la main (verticale si penche = 0)
     for dq in POSTURES:
-        q1 = bras.ik(np.r_[xy, z + HAUT], R, OBS_Q if not dq.any() else HOME_Q + dq, None if not dq.any() else HOME_Q + dq)
+        q1 = bras.ik(np.r_[xy, z] + monte, R, OBS_Q if not dq.any() else HOME_Q + dq, None if not dq.any() else HOME_Q + dq)
         q2 = None if q1 is None or not bras.libre(q1, False) else bras.ik(np.r_[xy, z], R, q1, q1)
         if q2 is None or not bras.segment(q1, q2, True):
             continue
@@ -188,12 +213,14 @@ def plan_complet(bras, tr, sc, xy, angle, z, ouv, cible, vitesse=0.1):
             raison = "approche bloquée"
             continue
         # dépose : poignet libre d'abord (il tourne le moins), puis l'objet tourné de +-90 degrés
-        for tour in (None, 0.0, np.pi / 2, -np.pi / 2):
-            q3, R3 = q1.copy(), R2 if tour in (None, 0.0) else bras.R(angle + tour)
+        for tour in (None, 0.0, np.pi / 2, -np.pi / 2) if not penche else np.radians([0, 45, -45, 90, -90, 135, -135, 180]):
+            c_, s_ = np.cos(tour or 0), np.sin(tour or 0)
+            Rz = np.array([[c_, -s_, 0], [s_, c_, 0], [0, 0, 1]])
+            q3, R3 = q1.copy(), R2 if tour in (None, 0.0) else Rz @ R2 if penche else bras.R(angle + tour)
             for _ in range(3):
                 xy2 = np.asarray(cible) - (R3 @ R2.T @ np.r_[c3[:2] - xy, 0])[:2]
                 z2 = z + red_z(*xy2) - red_z(*xy) + .003
-                q3 = bras.ik(np.r_[xy2, z2 + HAUT], R3, q3, q1)
+                q3 = bras.ik(np.r_[xy2, z2] - HAUT * R3[:, 2], R3, q3, q1)
                 if q3 is None or tour is not None:
                     break
                 q3[6] = q1[6]
@@ -202,7 +229,7 @@ def plan_complet(bras, tr, sc, xy, angle, z, ouv, cible, vitesse=0.1):
             if q4 is None:
                 raison = "dépose inaccessible"
                 continue
-            q3 = bras.ik(np.r_[xy2, z2 + HAUT], R3, q4, q4)
+            q3 = bras.ik(np.r_[xy2, z2] - HAUT * R3[:, 2], R3, q4, q4)
             bras.porte = porte
             ok = q3 is not None and bras.libre(q3, False) and bras.segment(q3, q4, True)
             bras.porte = None
@@ -352,18 +379,25 @@ def planifier(z, T_bc, objets, scans, num, cible, pol_prise, tr, methode="rl", c
             R.append((jouer(b, pl, cible, centre), getattr(b, "largeur", np.nan)))
         return R
     meilleur, raisons, faits = None, [], set()
-    for q, xy, ang, zz, ouv in propositions(pol_prise, vue, methode, candidats, sc["objet"]):
-        cle = (*np.round(xy, 3), round((ang % np.pi), 2), round(zz, 3), ouv)
+    P_ = propositions(pol_prise, vue, methode, candidats, sc["objet"])
+    # d'abord toutes les prises verticales ; pince inclinée seulement si aucune ne marche bien
+    for penche, (q, xy, ang, zz, ouv) in [(t, x) for t in (0, *INCLINAISONS) for x in P_]:
+        if penche and meilleur is not None and meilleur[0] >= .6:
+            break
+        cle = (penche, *np.round(xy, 3), round((ang % np.pi), 2), round(zz, 3), ouv)
         if cle in faits:                                    # l'autre sens de la main a déjà marché
             continue
-        pl, raison = plan_complet(bras, tr, sc, xy, ang, zz, ouv, cible, vitesse)
+        pl, raison = plan_complet(bras, tr, sc, xy, ang, zz, ouv, cible, vitesse, penche)
         if pl is None:
-            raisons.append(raison)
+            if not penche:
+                raisons.append(raison)
             continue
+        pl["penche"] = penche
         faits.add(cle)
         n = np.mean([r["ok"] for r, _ in tester(pl, 0, 3)])
         if bavard:
-            print(f"  prise ({xy[0]:.3f}, {xy[1]:+.3f}), note {q:.2f} : {3 * n:.0f}/3 dans le jumeau, poignet {pl['poignet']:.0f}°", flush=True)
+            print(f"  prise ({xy[0]:.3f}, {xy[1]:+.3f}), note {q:.2f}{f', pince penchée de {penche}°' if penche else ''} : {3 * n:.0f}/3 dans le jumeau, "
+                  f"poignet {pl['poignet']:.0f}°", flush=True)
         if meilleur is None or n > meilleur[0]:
             meilleur = (n, pl)
         if n == 1:

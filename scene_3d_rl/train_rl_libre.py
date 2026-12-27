@@ -62,6 +62,7 @@ def main():
     ap.add_argument("--debout", type=float, default=0.3, help="part des scènes avec une planche debout")
     ap.add_argument("--varie", type=float, default=0.0, help="part des scènes avec un objet tenu quelconque, pas le cube (PARTIE 6)")
     ap.add_argument("--facile", type=float, default=0.3, help="part gardée des scènes où tout droit suffit")
+    ap.add_argument("--arret", type=float, help="s'arrêter à ce nombre de pas, sans changer les réglages prévus pour --pas (graines.py)")
     a = ap.parse_args()
     torch.manual_seed(a.graine)
     torch.set_flush_denormal(True)
@@ -83,7 +84,8 @@ def main():
     c, v, m = (torch.from_numpy(x.copy()) for x in env.obs())
     m = m > 0
     t0, codes, lons = time.time(), [], []
-    for maj in range(n_maj):
+    dernier = min(n_maj, int((a.arret or a.pas) // (N * T)))
+    for maj in range(dernier):
         f = 1 - maj / n_maj
         opt.param_groups[0]["lr"] = a.lr * max(f, 0.05)
         C, V, M, A, LP, VAL, R, F = [], [], [], [], [], [], [], []
@@ -121,7 +123,7 @@ def main():
                 perte.backward()
                 nn.utils.clip_grad_norm_(net.parameters(), 0.5)
                 opt.step()
-        if (maj + 1) % 10 == 0 or maj == n_maj - 1:
+        if (maj + 1) % 10 == 0 or maj == dernier - 1:
             k = np.array(codes[-3000:])
             l = [(maj + 1) * N * T, *(round(float((k == j).mean()), 3) for j in (1, 3)),
                  round(float(np.mean(lons[-2000:] or [0])), 2), round((time.time() - t0) / 60, 1)]

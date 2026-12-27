@@ -163,7 +163,8 @@ def zone_aveugle(prof_m, K, T_base_cam, objets):
         bord = (cv2.dilate(z, np.ones((21, 21), np.uint8)) - z)[1:-1, 1:-1] > 0
         if connu[bord].mean() < 0.2:
             y, x = np.argwhere(z)[:, 0].mean(), np.argwhere(z)[:, 1].mean()
-            return f"zone aveugle dans la photo (pixel {x:.0f}, {y:.0f}) : un objet est peut-être trop près de la caméra"
+            return (f"zone aveugle dans la photo (pixel {x:.0f}, {y:.0f}) : un objet est peut-être trop près de la caméra. "
+                    "Décaler la caméra d'environ 20 cm sur le côté et reprendre une photo")
     return ""
 
 
