@@ -116,7 +116,12 @@ def main():
         z = np.load(fdemo)
         C, D, n, vus = z["C"], z["D"], int(z["n"]), int(z["vus"])
     else:
-        C, D, n, vus, tour = [], [], 0, 0, 0
+        C, D, n, vus, tour, partiel = [], [], 0, 0, 0, fdemo.replace("_demos.npz", "_partiel.npz")
+        if os.path.exists(partiel):                        # calcul coupé : on reprend au dernier point sauvegardé
+            z = np.load(partiel)
+            C, D, n, vus, tour = list(z["C"]), list(z["D"]), int(z["n"]), int(z["vus"]), int(z["tour"])
+            t0 -= 60 * float(z["min"])
+            print(f"reprise à {n} essais", flush=True)
         with mp.get_context("spawn").Pool(a.coeurs) as pool:
             while n < a.essais:
                 for out in pool.map(travail, [((50 + a.graine) * 10 ** 7 + tour * 100 + k, 30) for k in range(a.coeurs)]):
@@ -131,8 +136,12 @@ def main():
                 tour += 1
                 if tour % 5 == 0:
                     print(f"{n} essais, {vus} objets, {len(C)} démonstrations, {(time.time() - t0) / 60:.0f} min", flush=True)
+                    np.savez_compressed(partiel + ".tmp.npz", C=np.array(C), D=np.array(D), n=n, vus=vus, tour=tour, min=(time.time() - t0) / 60)
+                    os.replace(partiel + ".tmp.npz", partiel)
         C, D = np.array(C), np.array(D)
         np.savez_compressed(fdemo, C=C, D=D, n=n, vus=vus)
+        if os.path.exists(partiel):
+            os.remove(partiel)
     print(f"expert : {len(C)} démonstrations sur {vus} objets ({100 * len(C) / vus:.0f} %), {n} essais", flush=True)
     rng = np.random.default_rng(a.graine)
     net = ReseauPrise((32, 64, 96), 256, 6)
